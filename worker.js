@@ -21,9 +21,19 @@ async function passwordHash(password,salt){
 const equal = (a,b) => a.length === b.length && !Array.from(a).reduce((diff,c,i)=>diff | (c.charCodeAt(0)^b.charCodeAt(i)),0);
 const validId = value => typeof value==='string' && /^[a-z0-9-]{1,64}$/.test(value);
 const string = (value,max,required=false) => typeof value==='string' && value.length<=max && (!required||value.trim().length>0);
+const timestamp = value => Number.isSafeInteger(value) && value>0 && value<=8640000000000000;
+const editionStatusSql = "json_extract(e.document,'$.status')";
+const opensAtSql = "json_extract(e.document,'$.opensAt')";
+const closesAtSql = "json_extract(e.document,'$.closesAt')";
+function publicStatus(edition,now){
+  if(edition.status!=='scheduled') return edition.status;
+  if(now<edition.opensAt) return 'closed';
+  return now<edition.closesAt ? 'open' : 'published';
+}
 function validEdition(doc){
   return doc && Number.isInteger(doc.year) && doc.year>=2000 && doc.year<=2200 &&
-    string(doc.title,100,true) && string(doc.intro,400) && ['closed','open','published'].includes(doc.status) &&
+    string(doc.title,100,true) && string(doc.intro,400) && ['closed','open','scheduled','published'].includes(doc.status) &&
+    (doc.status!=='scheduled' || (timestamp(doc.opensAt) && timestamp(doc.closesAt) && doc.opensAt<doc.closesAt)) &&
     Array.isArray(doc.categories) && doc.categories.length<=50 &&
     new Set(doc.categories.map(c=>c?.id)).size===doc.categories.length &&
     doc.categories.every(c=>c && validId(c.id) && string(c.name,100,true) && string(c.description,400) &&
@@ -33,6 +43,21 @@ function validEdition(doc){
         (!g.image || /^\/fotos\/[a-f0-9]{64}\.(png|jpg|webp|avif)$/.test(g.image))));
 }
 const normalize = doc => ({...doc,categories:doc.categories.map(c=>({...c,historicalResult:c.historicalResult??''}))});
+function countResults(edition,totals){
+  return edition.categories.map(category=>{
+    const ranking=category.games.map(({id,name,image})=>({
+      id,name,image,votes:totals.get(edition.year+'/'+category.id+'/'+id)??0
+    })).filter(game=>game.votes>0).sort((a,b)=>b.votes-a.votes || a.name.localeCompare(b.name,'pt-BR'));
+    const highest=ranking[0]?.votes??0;
+    return {
+      category:category.id,
+      winners:ranking.filter(game=>game.votes===highest),
+      totalVotes:ranking.reduce((sum,game)=>sum+game.votes,0),
+      ranking,
+      historicalResult:highest?'':category.historicalResult
+    };
+  });
+}
 const cookie = (value,age) => 'epa_session='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+age;
 async function handle(req,env){
   const url=new URL(req.url);
@@ -56,15 +81,41 @@ async function handle(req,env){
   const sessionHash=session ? await digest(session) : '';
   const user=session ? await q('SELECT u.id,u.username,u.is_admin FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token=? AND s.expires>?',sessionHash,Date.now()).first() : null;
   if(path==='/api/state' && req.method==='GET'){
+    const now=Date.now();
     const rows=(await q('SELECT year, revision, document FROM editions ORDER BY year DESC').all()).results;
     const docs=new Map(defaults.map(doc=>[doc.year,{...normalize(doc),revision:0}]));
-    for(const row of rows) docs.set(row.year,{...JSON.parse(row.document),revision:row.revision});
-    const editions=[...docs.values()].sort((a,b)=>b.year-a.year);
-    const tallies=(await q("SELECT v.year,v.category,v.game,count(*) AS total FROM votes v JOIN editions e ON e.year=v.year WHERE json_extract(e.document,'$.status')='published' OR ?=1 GROUP BY v.year,v.category,v.game",user?.is_admin??0).all()).results;
-    const votes=user ? (await q('SELECT year,category,game FROM votes WHERE user_id=?',user.id).all()).results : [];
-    if(!user?.is_admin) for(const doc of editions) if(doc.status!=='published') for(const c of doc.categories) c.historicalResult='';
+    for(const row of rows) docs.set(row.year,{...normalize(JSON.parse(row.document)),revision:row.revision});
+    const ordered=[...docs.values()].sort((a,b)=>b.year-a.year);
+    const tallies=(await q(`SELECT v.year,v.category,v.game,count(*) AS total
+      FROM votes v JOIN editions e ON e.year=v.year
+      WHERE ${editionStatusSql}='published' OR (${editionStatusSql}='scheduled' AND ${closesAtSql}<=?) OR ?=1
+      GROUP BY v.year,v.category,v.game`,now,user?.is_admin??0).all()).results
+      .filter(v=>user?.is_admin || publicStatus(docs.get(v.year),now)==='published');
+    const totals=new Map(tallies.map(v=>[v.year+'/'+v.category+'/'+v.game,v.total]));
+    const results=Object.fromEntries(ordered
+      .filter(doc=>publicStatus(doc,now)==='published')
+      .map(doc=>[doc.year,countResults(doc,totals)]));
+    const editions=ordered.map(doc=>{
+      const viewStatus=publicStatus(doc,now);
+      if(user?.is_admin) return {...doc,viewStatus};
+      const categories=viewStatus==='closed'?[]:doc.categories.map(c=>({
+        ...c,
+        historicalResult:viewStatus==='published'?c.historicalResult:'',
+        games:viewStatus==='open'?c.games:[]
+      }));
+      return {...doc,viewStatus,categories};
+    });
+    const voteRows=user ? (await q('SELECT year,category,game FROM votes WHERE user_id=? ORDER BY year DESC, category',user.id).all()).results : [];
+    const votes=voteRows.map(v=>{
+      const category=docs.get(v.year)?.categories.find(c=>c.id===v.category);
+      const game=category?.games.find(g=>g.id===v.game);
+      return {...v,categoryName:category?.name??v.category,gameName:game?.name??v.game};
+    });
+    const upcoming=ordered.filter(doc=>doc.status==='scheduled')
+      .flatMap(doc=>[doc.opensAt,doc.closesAt]).filter(value=>value>now);
+    const nextTransitionAt=upcoming.length?Math.min(...upcoming):null;
     const claimed=user ? await q("SELECT 1 FROM settings WHERE key='admin-claimed'").first() : true;
-    return json({editions,tallies,votes,user:user?{username:user.username,admin:!!user.is_admin}:null,canClaim:!claimed && !!env.EPA_ADMIN_CODE});
+    return json({editions,tallies,results,votes,nextTransitionAt,serverTime:now,user:user?{username:user.username,admin:!!user.is_admin}:null,canClaim:!claimed && !!env.EPA_ADMIN_CODE});
   }
   if(req.method!=='POST') return fail('Página não encontrada.',404);
   if(path==='/api/photo'){
@@ -125,18 +176,21 @@ async function handle(req,env){
   if(path==='/api/vote'){
     const {year,category,game}=body;
     if(!Number.isInteger(year)||!validId(category)||!validId(game)) return fail('Escolha inválida.');
+    const now=Date.now();
     const result=await q(`INSERT INTO votes(user_id,year,category,game)
       SELECT ?,e.year,?,? FROM editions e, json_each(e.document,'$.categories') c, json_each(c.value,'$.games') g
-      WHERE e.year=? AND json_extract(e.document,'$.status')='open'
+      WHERE e.year=? AND (${editionStatusSql}='open' OR
+        (${editionStatusSql}='scheduled' AND ${opensAtSql}<=? AND ${closesAtSql}>?))
         AND json_extract(c.value,'$.id')=? AND json_extract(g.value,'$.id')=?
-      ON CONFLICT(user_id,year,category) DO UPDATE SET game=excluded.game`,user.id,category,game,year,category,game).run();
+      ON CONFLICT(user_id,year,category) DO UPDATE SET game=excluded.game`,user.id,category,game,year,now,now,category,game).run();
     return result.meta.changes ? json({ok:true}) : fail('A votação está fechada ou essa opção saiu da categoria.',409);
   }
   if(!user.is_admin) return fail('Acesso restrito à administração.',403);
   if(path==='/api/edition'){
     const {doc,revision}=body;
+    if(doc?.status==='scheduled' && (!timestamp(doc.opensAt)||!timestamp(doc.closesAt)||doc.opensAt>=doc.closesAt)) return fail('Preencha as duas datas. O encerramento deve ser depois da abertura.');
     if(!Number.isInteger(revision)||revision<0||!validEdition(doc)) return fail('Preencha os dados da edição e mantenha nomes únicos por item.');
-    if(doc.status==='open' && (!doc.categories.length || doc.categories.some(c=>c.games.length<2))) return fail('Para abrir a votação, cadastre pelo menos dois jogos em cada categoria.');
+    if(['open','scheduled'].includes(doc.status) && (!doc.categories.length || doc.categories.some(c=>c.games.length<2))) return fail('Para abrir a votação, cadastre pelo menos dois jogos em cada categoria.');
     const result=await q(`INSERT INTO editions(year,revision,document) SELECT ?,1,? WHERE ?=0 OR EXISTS(SELECT 1 FROM editions WHERE year=?)
       ON CONFLICT(year) DO UPDATE SET revision=editions.revision+1, document=excluded.document
       WHERE editions.revision=? AND NOT EXISTS (

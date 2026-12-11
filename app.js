@@ -1,9 +1,15 @@
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels={closed:'Votação fechada',open:'Votação aberta',published:'Resultados publicados'};
+const adminLabels={closed:'Em preparação',open:'Abrir votação agora',scheduled:'Agendar votação',published:'Encerrar e publicar resultados'};
+const timezoneOffset=3*60*60*1000;
+const dateInput=value=>value?new Date(value-timezoneOffset).toISOString().slice(0,16):'';
+const voteCount=value=>value+' '+(value===1?'voto':'votos');
+const formatDate=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',dateStyle:'short',timeStyle:'short'});
 const dialog=$('dialog');
 const filePreview=location.protocol==='file:';
-let data,selectedYear=2026,draft,mode='login',observer,noticeTimer;
+const linkedYear=Number(new URLSearchParams(location.search).get('edicao'));
+let data,selectedYear=linkedYear,draft,mode='login',observer,noticeTimer,transitionTimer;
 let pendingVote=null,voting=false,dirty=false,uploading=false,saving=false;
 const edition=()=>data.editions.find(doc=>doc.year===selectedYear);
 const feedback=message=>{$('dialog-feedback').textContent=message||'';};
@@ -16,21 +22,52 @@ async function request(path,body){
   const options=body===undefined?{}:{method:'POST',headers:{'Content-Type':body instanceof File?body.type:'application/json'},body:body instanceof File?body:JSON.stringify(body)};
   const response=await fetch('/api/'+path,options).catch(()=>{throw new Error('Sem conexão com o EPA. Atualize a página para tentar novamente.');});
   const result=await response.json().catch(()=>{throw new Error('O servidor não respondeu como esperado. Tente novamente.');});
-  if(!response.ok) throw new Error(result.error||'Não foi possível concluir a operação.');
+  if(!response.ok) throw Object.assign(new Error(result.error||'Não foi possível concluir a operação.'),{status:response.status});
   return result;
 }
-async function refresh(){data=await request('state');render();}
+async function refresh(){
+  data=await request('state');
+  if(!edition()){
+    selectedYear=(data.editions.find(doc=>doc.viewStatus==='open') ??
+      data.editions.find(doc=>doc.viewStatus==='published') ?? data.editions[0]).year;
+  }
+  render();
+  clearTimeout(transitionTimer);
+  if(data.nextTransitionAt){
+    const delay=Math.min(2147483647,data.nextTransitionAt-data.serverTime+100);
+    transitionTimer=setTimeout(()=>refresh().catch(error=>notice(error.message)),delay);
+  }
+}
+function renderResult(result){
+  if(result?.historicalResult){
+    return '<p class="result"><strong>Resultado oficial</strong> · '+esc(result.historicalResult)+'</p>';
+  }
+  if(!result?.winners.length) return '<p class="empty">Nenhum voto registrado nesta categoria.</p>';
+  const label=result.winners.length>1?'Empate em primeiro lugar':'Vencedor';
+  const winners=result.winners.map(game=>'<li>'+
+    (game.image?'<img src="'+esc(game.image)+'" alt="" loading="lazy">':'')+
+    '<div><strong>'+esc(game.name)+'</strong><span>'+voteCount(game.votes)+'</span></div></li>').join('');
+  const ranking=result.ranking.map(game=>'<li><span>'+esc(game.name)+'</span><strong>'+voteCount(game.votes)+'</strong></li>').join('');
+  return '<div class="result result-tally"><strong>'+label+'</strong><ul class="winners">'+winners+'</ul>'+
+    '<details class="ranking"><summary>Ver apuração · '+voteCount(result.totalVotes)+'</summary><ul>'+ranking+'</ul></details></div>';
+}
 function render(){
   const doc=edition();
+  const status=doc.viewStatus;
+  const open=status==='open';
+  const published=status==='published';
   $('brand-year').textContent=doc.year;
   $('current-year').textContent=doc.year;
   const standardTitle=doc.title==='EPA '+doc.year;
   $('title').classList.toggle('custom-title',!standardTitle);
   $('title').innerHTML=standardTitle?'EPA <em>'+doc.year+'</em>':esc(doc.title);
   document.title=doc.title+' | Jogos de Tabuleiro';
-  $('intro').textContent=doc.intro;
-  $('status').textContent=labels[doc.status];
-  $('status').dataset.status=doc.status;
+  $('intro').textContent=open?doc.intro:published?'Confira os resultados desta edição.':'Veja os resultados das edições publicadas.';
+  $('status').textContent=labels[status];
+  $('status').dataset.status=status;
+  $('edition-link').textContent=open?'Votação':'Resultados';
+  $('edition-action').textContent=open?'Ir para votação':'Ver resultados';
+  $('category-title').textContent=open?'Categorias de votação':'Resultados';
   $('account').textContent=data.user?'Minha conta':'Entrar';
   $('account').disabled=filePreview;
   $('year').disabled=false;
@@ -38,38 +75,40 @@ function render(){
   const newestYear=data.editions[0].year;
   const archiveEditions=data.editions.filter(e=>e.year!==selectedYear);
   $('archives').innerHTML=archiveEditions.map(e=>{
-    const detail=e.status==='closed'&&e.year<newestYear?'Resultados em preparação':labels[e.status];
+    const detail=e.viewStatus==='closed'&&e.year<newestYear?'Resultados em preparação':labels[e.viewStatus];
     return '<button class="archive-card" type="button" data-year="'+e.year+'"><strong>'+esc(e.title)+'</strong><p>'+detail+
-      '</p><span>'+(e.status==='published'?'Ver resultados':'Ver edição')+'</span></button>';
+      '</p><span>'+(e.viewStatus==='published'?'Ver resultados':e.viewStatus==='open'?'Ir para votação':'Ver edição')+'</span></button>';
   }).join('');
-  const tallies=new Map(data.tallies.filter(v=>v.year===doc.year).map(v=>[v.category+'/'+v.game,v.total]));
+  const results=new Map((data.results[doc.year]??[]).map(result=>[result.category,result]));
   const choices=new Map(data.votes.filter(v=>v.year===doc.year).map(v=>[v.category,v.game]));
   const progress=$('ballot-progress');
-  progress.hidden=!data.user || doc.status!=='open' || !doc.categories.length;
+  progress.hidden=!data.user || !open || !doc.categories.length;
   const completed=doc.categories.filter(c=>choices.has(c.id)).length;
   progress.innerHTML=progress.hidden?'':'<strong>'+completed+' de '+doc.categories.length+
     ' categorias votadas</strong><progress aria-label="Progresso da votação" value="'+completed+'" max="'+doc.categories.length+'"></progress>';
   $('categories').setAttribute('aria-busy','false');
-  $('categories').innerHTML=doc.categories.map((category,index)=>{
+  const cards=status==='closed'?[]:doc.categories.map((category,index)=>{
+    const symbol=['✦','◆','✺'][index%3];
+    const heading='<div class="category-heading"><span class="category-mark" aria-hidden="true">'+symbol+
+      '</span><div><h3>'+esc(category.name)+'</h3>'+(category.description?'<p>'+esc(category.description)+'</p>':'')+'</div></div>';
+    if(published) return '<section class="category">'+heading+renderResult(results.get(category.id))+'</section>';
     const gameCards=category.games.map(game=>{
       const chosen=choices.get(category.id)===game.id;
-      const total=tallies.get(category.id+'/'+game.id)||0;
       const voteButton='<button class="'+(choices.has(category.id)?'outline':'primary')+'" type="button" data-category="'+esc(category.id)+
         '" data-game="'+esc(game.id)+'">'+(data.user?(choices.has(category.id)?'Trocar voto':'Votar'):'Entrar para votar')+'</button>';
       return '<article class="game '+(chosen?'selected':'')+'">'+
         (game.image?'<img class="game-image" loading="lazy" decoding="async" src="'+esc(game.image)+'" alt="">':
           '<div class="game-image game-placeholder" aria-hidden="true"></div>')+
         '<div class="game-copy"><h4>'+esc(game.name)+'</h4>'+(game.description?'<p>'+esc(game.description)+'</p>':'')+
-        '<div class="game-actions">'+(doc.status==='published'?'<p class="count">'+total+' '+(total===1?'voto':'votos')+'</p>':'')+
-        (chosen?'<p class="chosen" tabindex="-1" data-choice="'+esc(category.id)+'">✓ Seu voto</p>':doc.status==='open'?voteButton:'')+'</div></div></article>';
+        '<div class="game-actions">'+
+        (chosen?'<p class="chosen" tabindex="-1" data-choice="'+esc(category.id)+'">✓ Seu voto</p>':voteButton)+'</div></div></article>';
     }).join('');
-    const hasResult=doc.status==='published'&&category.historicalResult;
-    const symbol=['✦','◆','✺'][index%3];
-    return '<section class="category"><div class="category-heading"><span class="category-mark" aria-hidden="true">'+symbol+
-      '</span><div><h3>'+esc(category.name)+'</h3>'+(category.description?'<p>'+esc(category.description)+'</p>':'')+'</div></div>'+
-      (hasResult?'<p class="result"><strong>Resultado oficial</strong> · '+esc(category.historicalResult)+'</p>':'')+
-      (gameCards?'<div class="game-grid">'+gameCards+'</div>':!hasResult?'<p class="empty">'+(doc.status==='published'?'Aguardando resultado.':'Indicados ainda não divulgados.')+'</p>':'')+'</section>';
-  }).join('')||(doc.status==='published'?'<p class="empty">Esta edição ainda não tem resultados cadastrados.</p>':'<p class="empty">Esta edição ainda não tem categorias publicadas.</p>');
+    return '<section class="category">'+heading+'<div class="game-grid">'+gameCards+'</div></section>';
+  });
+  const opensLater=doc.status==='scheduled'&&doc.opensAt>data.serverTime;
+  const emptyMessage=opensLater?'A votação abre em '+formatDate.format(doc.opensAt)+' (UTC−03).':open?
+    'Esta edição ainda não tem categorias publicadas.':'Esta edição ainda não tem resultados publicados.';
+  $('categories').innerHTML=cards.join('')||'<p class="empty">'+esc(emptyMessage)+'</p>';
   observer?.disconnect();
   if('IntersectionObserver' in window){
     observer=new IntersectionObserver(entries=>{for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target);}}, {threshold:.12});
@@ -77,7 +116,11 @@ function render(){
   }
 }
 function choose(year,scroll=false){
-  selectedYear=year;render();
+  selectedYear=year;
+  const url=new URL(location.href);
+  url.searchParams.set('edicao',String(year));
+  history.replaceState(null,'',url);
+  render();
   if(scroll){
     $('category-title').setAttribute('tabindex','-1');
     $('category-title').focus({preventScroll:true});
@@ -102,12 +145,7 @@ function account(){
       (create?'<p class="muted">Use de 3 a 32 caracteres no usuário e pelo menos 10 na senha.</p>':'')+'<button class="primary">'+(create?'Criar conta':'Entrar')+'</button></form>');
     return;
   }
-  const list=data.votes.map(v=>{
-    const doc=data.editions.find(e=>e.year===v.year);
-    const category=doc?.categories.find(c=>c.id===v.category);
-    const game=category?.games.find(g=>g.id===v.game);
-    return '<li><strong>'+v.year+' · '+esc(category?.name)+'</strong> · '+esc(game?.name)+'</li>';
-  }).join('');
+  const list=data.votes.map(v=>'<li><strong>'+v.year+' · '+esc(v.categoryName)+'</strong> · '+esc(v.gameName)+'</li>').join('');
   show('Minha conta','<p>Você entrou como <strong>'+esc(data.user.username)+'</strong>.</p><div class="profile-actions">'+
     (data.user.admin?'<button class="primary" data-action="admin">Painel administrativo</button>':'')+
     '<button class="outline" data-action="logout">Sair</button></div><h3>Minhas escolhas</h3>'+
@@ -120,8 +158,9 @@ function field(label,path,value,max=100,required=false){
   return '<label>'+label+control+'</label>';
 }
 const button=(action,label,extra='',variant='')=>'<button class="outline '+variant+'" type="button" data-action="'+action+'" '+extra+'>'+label+'</button>';
-function admin(year=selectedYear){
-  draft=structuredClone(data.editions.find(e=>e.year===year)||{year,title:'EPA '+year,intro:'',status:'closed',categories:[],revision:0});
+function admin(year=data.editions[0].year){
+  const {viewStatus,...source}=data.editions.find(e=>e.year===year)||{year,title:'EPA '+year,intro:'',status:'closed',categories:[],revision:0};
+  draft=structuredClone(source);
   dirty=false;
   adminRender();
 }
@@ -142,14 +181,19 @@ function adminRender(focusPath){
     }).join('');
     return '<fieldset class="fields admin-category"><legend>'+esc(c.name||'Nova categoria')+'</legend>'+
       field('Nome da categoria',path+'.name',c.name,100,true)+field('Descrição',path+'.description',c.description,400)+
-      field('Resultado oficial ou vencedor',path+'.historicalResult',c.historicalResult,240)+games+
+      field('Resultado histórico (edições sem votos no site)',path+'.historicalResult',c.historicalResult,240)+games+
       '<div class="form-actions">'+button('add-game','Adicionar jogo','data-c="'+i+'"')+
       button('remove-category','Remover categoria','data-c="'+i+'"','danger')+'</div></fieldset>';
   }).join('');
   show('Painel administrativo',title+'<form class="fields" id="edition-form">'+field('Nome da edição','title',draft.title,100,true)+
     field('Apresentação','intro',draft.intro,400)+'<label>Situação da edição<select data-field="status">'+
-    Object.entries(labels).map(([v,label])=>'<option value="'+v+'" '+(draft.status===v?'selected':'')+'>'+label+'</option>').join('')+
-    '</select></label><p class="muted">Para abrir a votação, cadastre pelo menos dois jogos em cada categoria. Publique os resultados quando a contagem estiver pronta.</p>'+
+    Object.entries(adminLabels).map(([v,label])=>'<option value="'+v+'" '+(draft.status===v?'selected':'')+'>'+label+'</option>').join('')+
+    '</select></label><fieldset class="fields" id="voting-schedule" '+(draft.status==='scheduled'?'':'hidden disabled')+'>'+
+    '<legend>Período de votação (UTC−03)</legend>'+
+    '<label>Abre em<input type="datetime-local" data-field="opensAt" value="'+dateInput(draft.opensAt)+'" required></label>'+
+    '<label>Encerra em<input type="datetime-local" data-field="closesAt" value="'+dateInput(draft.closesAt)+'" required></label>'+
+    '<p class="muted">A apuração aparece para todos no horário de encerramento.</p></fieldset>'+
+    '<p class="muted">Para abrir a votação, cadastre pelo menos dois jogos em cada categoria.</p>'+
     groups+button('add-category','Adicionar categoria')+'<div class="admin-save"><button class="primary" type="submit">Salvar edição</button></div></form>');
   dialog.scrollTop=scroll;
   if(focusPath) dialog.querySelector('[data-field="'+focusPath+'"]')?.focus();
@@ -186,7 +230,10 @@ $('categories').addEventListener('click',async event=>{
     await refresh();
     if(selectedYear===year) document.querySelector('[data-choice="'+category+'"]')?.focus({preventScroll:true});
     notice('Voto registrado.');
-  }catch(error){notice(error.message);}
+  }catch(error){
+    if(error.status===409) await refresh().catch(()=>{});
+    notice(error.message);
+  }
   finally{voting=false;target.disabled=false;}
 });
 function mayLeaveDraft(){
@@ -197,7 +244,14 @@ dialog.addEventListener('cancel',event=>{if(!mayLeaveDraft())event.preventDefaul
 dialog.addEventListener('close',()=>{dirty=false;pendingVote=null;});
 dialog.addEventListener('input',event=>{
   if(event.target.dataset.field){
-    setField(event.target.dataset.field,event.target.value);
+    const target=event.target;
+    const path=target.dataset.field;
+    const value=target.type==='datetime-local' && target.value?Date.parse(target.value+'-03:00'):target.value;
+    setField(path,value);
+    if(path==='status'){
+      const schedule=$('voting-schedule');
+      schedule.hidden=schedule.disabled=value!=='scheduled';
+    }
     dirty=true;
   }
 });
@@ -312,6 +366,9 @@ if(filePreview){
   $('categories').innerHTML='<p class="empty">Você abriu a prévia visual. Para acessar categorias, contas e votos, execute <strong>INICIAR-EPA.cmd</strong> ou rode <strong>npm start</strong> na pasta do projeto.</p>';
   $('archives').innerHTML='<p class="empty">Abra o site pelo servidor local para consultar edições anteriores.</p>';
 }else{
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden && data && !saving && !voting) refresh().catch(()=>{});
+  });
   refresh().catch(error=>{
     $('categories').setAttribute('aria-busy','false');
     const message=document.createElement('p');

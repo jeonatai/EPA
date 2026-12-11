@@ -14,8 +14,9 @@ O arquivo `page.html` abre uma prévia visual. Use o endereço local para criar 
 
 1. Com o servidor aberto, crie sua conta em **Entrar → Criar conta**.
 2. Abra `.local/admin-code` com um editor de texto. Em **Minha conta**, cole o conteúdo em **Código de administração** e selecione **Ativar administração**. Só a primeira conta que usa o código assume a função.
-3. No **Painel administrativo**, cadastre pelo menos dois jogos em cada categoria e salve a edição com **Votação aberta**. Cada conta pode registrar uma escolha por categoria e trocá-la enquanto a votação estiver aberta.
-4. Selecione **Resultados publicados** e salve para mostrar a contagem. Para as edições antigas, você também pode preencher **Resultado oficial ou vencedor** em cada categoria. Use **Nova edição** para criar os próximos anos.
+3. No **Painel administrativo**, cadastre pelo menos dois jogos em cada categoria. Escolha **Abrir votação agora** ou **Agendar votação**. No agendamento, preencha a abertura e o encerramento no horário UTC−03. Cada conta pode registrar uma escolha por categoria e trocá-la enquanto a votação estiver aberta. A área **Minha conta** mostra os votos da pessoa.
+4. Se abrir manualmente, escolha **Encerrar e publicar resultados** ao final. Em uma edição agendada, a votação encerra e a apuração aparece automaticamente no horário configurado. O maior total vence em cada categoria. Em caso de empate na liderança, todos os jogos empatados aparecem. Categorias sem votos ficam sem vencedor.
+5. Para publicar resultados já apurados em 2024 ou 2025, cadastre as categorias e preencha **Resultado histórico** antes de publicar a edição. Use **Nova edição** para criar os próximos anos.
 
 ## Publicar a partir de um repositório no GitHub
 
@@ -28,5 +29,7 @@ Envie a pasta do projeto para um repositório do GitHub. O `.gitignore` exclui o
 5. Nas configurações do Worker, adicione um segredo `EPA_ADMIN_CODE` com um código forte. No endereço publicado, crie a conta que administrará o site e ative a função usando esse código.
 
 A publicação usa um banco separado. Contas, votos e fotos do teste local ficam na pasta `.local` e não são enviados pelo Git.
+
+Envie ao público o endereço `workers.dev` mostrado no painel do Cloudflare. Ao selecionar uma edição, você também pode copiar o endereço com o ano selecionado para compartilhar a votação ou os resultados daquela edição.
 
 [Configuração do Wrangler](https://developers.cloudflare.com/workers/wrangler/configuration/) · [Integração com GitHub](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/)
