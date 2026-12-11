@@ -1,0 +1,17 @@
+{
+  "name": "epa-2026",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-11",
+  "build": { "command": "npm run build" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "epa-2026",
+      "database_id": "COLE_O_ID_DO_BANCO_D1",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "IMAGES", "bucket_name": "epa-2026-imagens" }
+  ]
+}

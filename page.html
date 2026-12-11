@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A premiação anual de jogos de tabuleiro do EPA.">
+  <title>EPA 2026 | Jogos de Tabuleiro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inicio">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span> EPA <span id="brand-year">2026</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#votacao">Categorias</a>
+        <a href="#arquivo">Edições</a>
+        <button class="outline" id="account" type="button" disabled>Entrar</button>
+      </nav>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">Prêmio de jogos de tabuleiro</p>
+        <h1 id="title">EPA <em>2026</em></h1>
+        <p class="intro" id="intro">Vote nos jogos de tabuleiro que marcaram o seu ano.</p>
+        <div class="actions">
+          <a class="primary" href="#votacao">Explorar categorias</a>
+          <span class="status" id="status">Votação fechada</span>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="art-orbit"></div>
+        <div class="board"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="award-shadow"></div><div class="award"></div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+        <span class="art-die"></span>
+      </div>
+    </section>
+
+    <section class="section" id="votacao" aria-labelledby="category-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Edição <span id="current-year">2026</span></p><h2 id="category-title">Categorias</h2></div>
+        <label class="edition-picker">Edição <select id="year" disabled><option>2026</option></select></label>
+      </div>
+      <div id="ballot-progress" class="ballot-progress" hidden></div>
+      <div id="categories" aria-busy="true"><p class="empty" role="status">Carregando categorias…</p></div>
+      <noscript><p class="empty">Ative o JavaScript para consultar categorias e votar.</p></noscript>
+    </section>
+
+    <section class="section archive" id="arquivo" aria-labelledby="archive-title">
+      <div class="section-head"><div><p class="eyebrow">Histórico do EPA</p><h2 id="archive-title">Outras edições</h2></div></div>
+      <div class="archive-grid" id="archives"></div>
+    </section>
+  </main>
+  <footer><div><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span> EPA</a><span>Prêmio de Jogos de Tabuleiro</span></div></footer>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><h2 id="dialog-title"></h2><form method="dialog"><button class="outline" aria-label="Fechar janela">Fechar</button></form></div>
+    <p id="dialog-feedback" role="status"></p>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

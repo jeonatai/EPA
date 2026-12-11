@@ -1,0 +1,157 @@
+const hour = 3600000;
+const defaults = [
+  {year:2026, title:'EPA 2026', intro:'Vote nos jogos de tabuleiro que marcaram o seu ano.', status:'closed', categories:[
+    {id:'jogo-do-ano',name:'Jogo do Ano',description:'O jogo que mais marcou suas mesas em 2026.',games:[]},
+    {id:'jogo-familia',name:'Melhor Jogo em Família',description:'O favorito para reunir gente de todas as idades.',games:[]},
+    {id:'arte',name:'Melhor Arte',description:'A direção artística que mais chamou sua atenção.',games:[]}
+  ]},
+  ...[2025,2024].map(year=>({year,title:'EPA '+year,intro:'Resultados históricos em preparação.',status:'closed',categories:[]}))
+];
+const json = (data, status=200, headers={}) => Response.json(data,{status,headers:{'Cache-Control':'no-store',...headers}});
+const fail = (message,status=400) => json({error:message},status);
+const token = () => bytesHex(crypto.getRandomValues(new Uint8Array(32)));
+const bytesHex = bytes => Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+const encoder = new TextEncoder();
+const digest = async value => bytesHex(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(value))));
+async function passwordHash(password,salt){
+  const key = await crypto.subtle.importKey('raw',encoder.encode(password),'PBKDF2',false,['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:encoder.encode(salt),iterations:100000},key,256);
+  return bytesHex(new Uint8Array(bits));
+}
+const equal = (a,b) => a.length === b.length && !Array.from(a).reduce((diff,c,i)=>diff | (c.charCodeAt(0)^b.charCodeAt(i)),0);
+const validId = value => typeof value==='string' && /^[a-z0-9-]{1,64}$/.test(value);
+const string = (value,max,required=false) => typeof value==='string' && value.length<=max && (!required||value.trim().length>0);
+function validEdition(doc){
+  return doc && Number.isInteger(doc.year) && doc.year>=2000 && doc.year<=2200 &&
+    string(doc.title,100,true) && string(doc.intro,400) && ['closed','open','published'].includes(doc.status) &&
+    Array.isArray(doc.categories) && doc.categories.length<=50 &&
+    new Set(doc.categories.map(c=>c?.id)).size===doc.categories.length &&
+    doc.categories.every(c=>c && validId(c.id) && string(c.name,100,true) && string(c.description,400) &&
+      string(c.historicalResult,240) && Array.isArray(c.games) && c.games.length<=50 &&
+      new Set(c.games.map(g=>g?.id)).size===c.games.length && c.games.every(g=>g && validId(g.id) &&
+        string(g.name,130,true) && string(g.description,400) && string(g.image,300) &&
+        (!g.image || /^\/fotos\/[a-f0-9]{64}\.(png|jpg|webp|avif)$/.test(g.image))));
+}
+const normalize = doc => ({...doc,categories:doc.categories.map(c=>({...c,historicalResult:c.historicalResult??''}))});
+const cookie = (value,age) => 'epa_session='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+age;
+async function handle(req,env){
+  const url=new URL(req.url);
+  const path=url.pathname;
+  const db=env.DB;
+  const q=(sql,...params)=>db.prepare(sql).bind(...params);
+  if(path==='/' && req.method==='GET') return new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'",'X-Content-Type-Options':'nosniff'}});
+  if(path.startsWith('/fotos/') && req.method==='GET'){
+    const key=path.slice(7);
+    if(!/^[a-f0-9]{64}\.(png|jpg|webp|avif)$/.test(key)) return fail('Foto não encontrada.',404);
+    const photo=await env.IMAGES.get(key);
+    if(!photo) return fail('Foto não encontrada.',404);
+    const headers=new Headers({'Cache-Control':'public,max-age=31536000,immutable','X-Content-Type-Options':'nosniff'});
+    photo.writeHttpMetadata(headers);
+    return new Response(photo.body,{headers});
+  }
+  if(!path.startsWith('/api/')) return fail('Página não encontrada.',404);
+  if(req.method!=='GET' && req.method!=='POST') return fail('Método inválido.',405);
+  if(req.method==='POST' && req.headers.get('Origin')!==url.origin) return fail('Origem inválida.',403);
+  const session=req.headers.get('Cookie')?.match(/(?:^|;\s*)epa_session=([a-f0-9]{64})(?:;|$)/)?.[1];
+  const sessionHash=session ? await digest(session) : '';
+  const user=session ? await q('SELECT u.id,u.username,u.is_admin FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token=? AND s.expires>?',sessionHash,Date.now()).first() : null;
+  if(path==='/api/state' && req.method==='GET'){
+    const rows=(await q('SELECT year, revision, document FROM editions ORDER BY year DESC').all()).results;
+    const docs=new Map(defaults.map(doc=>[doc.year,{...normalize(doc),revision:0}]));
+    for(const row of rows) docs.set(row.year,{...JSON.parse(row.document),revision:row.revision});
+    const editions=[...docs.values()].sort((a,b)=>b.year-a.year);
+    const tallies=(await q("SELECT v.year,v.category,v.game,count(*) AS total FROM votes v JOIN editions e ON e.year=v.year WHERE json_extract(e.document,'$.status')='published' OR ?=1 GROUP BY v.year,v.category,v.game",user?.is_admin??0).all()).results;
+    const votes=user ? (await q('SELECT year,category,game FROM votes WHERE user_id=?',user.id).all()).results : [];
+    if(!user?.is_admin) for(const doc of editions) if(doc.status!=='published') for(const c of doc.categories) c.historicalResult='';
+    const claimed=user ? await q("SELECT 1 FROM settings WHERE key='admin-claimed'").first() : true;
+    return json({editions,tallies,votes,user:user?{username:user.username,admin:!!user.is_admin}:null,canClaim:!claimed && !!env.EPA_ADMIN_CODE});
+  }
+  if(req.method!=='POST') return fail('Página não encontrada.',404);
+  if(path==='/api/photo'){
+    if(!user?.is_admin) return fail('Acesso restrito à administração.',403);
+    const types={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'};
+    const type=req.headers.get('Content-Type');
+    const size=Number(req.headers.get('Content-Length'));
+    if(!Object.hasOwn(types,type??'')||!size||size>5*1024*1024) return fail('Escolha uma foto JPG, PNG, WebP ou AVIF de até 5 MB.');
+    const data=await req.arrayBuffer();
+    if(data.byteLength!==size) return fail('Tamanho inválido.');
+    const key=bytesHex(new Uint8Array(await crypto.subtle.digest('SHA-256',data)))+'.'+types[type];
+    await env.IMAGES.put(key,data,{httpMetadata:{contentType:type}});
+    return json({url:'/fotos/'+key});
+  }
+  if(!req.headers.get('Content-Type')?.startsWith('application/json') || Number(req.headers.get('Content-Length'))>2000000) return fail('Envie um JSON válido.');
+  const raw=await req.text();
+  if(raw.length>2000000) return fail('Dados muito grandes.',413);
+  let body;
+  try {body=JSON.parse(raw);} catch {return fail('Dados inválidos.');}
+  if(!body || typeof body!=='object' || Array.isArray(body)) return fail('Dados inválidos.');
+  if(path==='/api/register'||path==='/api/login'){
+    const username=typeof body.username==='string'?body.username.trim().toLowerCase():'';
+    const password=body.password;
+    if(!/^[a-z0-9_.-]{3,32}$/.test(username)||!string(password,128)||password.length<10) return fail('Use um usuário de 3 a 32 caracteres e uma senha de pelo menos 10 caracteres.');
+    let account=await q('SELECT id,password FROM users WHERE username=?',username).first();
+    if(path==='/api/register'){
+      if(account) return fail('Esse nome de usuário já está em uso.',409);
+      const salt=token();
+      const id=crypto.randomUUID();
+      const stored=salt+':'+await passwordHash(password,salt);
+      const result=await q('INSERT OR IGNORE INTO users(id,username,password) VALUES(?,?,?)',id,username,stored).run();
+      if(!result.meta.changes) return fail('Esse nome de usuário já está em uso.',409);
+      account={id};
+    }else{
+      const [salt,expected]=(account?.password??(username+':'+username)).split(':');
+      if(!equal(await passwordHash(password,salt),expected)||!account) return fail('Usuário ou senha inválidos.',401);
+    }
+    const newToken=token();
+    await db.batch([
+      q('DELETE FROM sessions WHERE expires<=? OR token=?',Date.now(),sessionHash),
+      q('INSERT INTO sessions VALUES(?,?,?)',await digest(newToken),account.id,Date.now()+168*hour)
+    ]);
+    return json({ok:true},200,{'Set-Cookie':cookie(newToken,604800)});
+  }
+  if(path==='/api/logout'){
+    await q('DELETE FROM sessions WHERE token=?',sessionHash).run();
+    return json({ok:true},200,{'Set-Cookie':cookie('',0)});
+  }
+  if(!user) return fail('Entre na sua conta para continuar.',401);
+  if(path==='/api/claim'){
+    if(!env.EPA_ADMIN_CODE || typeof body.code!=='string' || body.code.length>100 || !equal(body.code,env.EPA_ADMIN_CODE)) return fail('Código inválido.',403);
+    const [claim]=await db.batch([
+      q("INSERT OR IGNORE INTO settings VALUES('admin-claimed',?)",user.id),
+      q("UPDATE users SET is_admin=1 WHERE id=? AND EXISTS(SELECT 1 FROM settings WHERE key='admin-claimed' AND value=?)",user.id,user.id)
+    ]);
+    return claim.meta.changes ? json({ok:true}) : fail('A administração já foi ativada.',409);
+  }
+  if(path==='/api/vote'){
+    const {year,category,game}=body;
+    if(!Number.isInteger(year)||!validId(category)||!validId(game)) return fail('Escolha inválida.');
+    const result=await q(`INSERT INTO votes(user_id,year,category,game)
+      SELECT ?,e.year,?,? FROM editions e, json_each(e.document,'$.categories') c, json_each(c.value,'$.games') g
+      WHERE e.year=? AND json_extract(e.document,'$.status')='open'
+        AND json_extract(c.value,'$.id')=? AND json_extract(g.value,'$.id')=?
+      ON CONFLICT(user_id,year,category) DO UPDATE SET game=excluded.game`,user.id,category,game,year,category,game).run();
+    return result.meta.changes ? json({ok:true}) : fail('A votação está fechada ou essa opção saiu da categoria.',409);
+  }
+  if(!user.is_admin) return fail('Acesso restrito à administração.',403);
+  if(path==='/api/edition'){
+    const {doc,revision}=body;
+    if(!Number.isInteger(revision)||revision<0||!validEdition(doc)) return fail('Preencha os dados da edição e mantenha nomes únicos por item.');
+    if(doc.status==='open' && (!doc.categories.length || doc.categories.some(c=>c.games.length<2))) return fail('Para abrir a votação, cadastre pelo menos dois jogos em cada categoria.');
+    const result=await q(`INSERT INTO editions(year,revision,document) SELECT ?,1,? WHERE ?=0 OR EXISTS(SELECT 1 FROM editions WHERE year=?)
+      ON CONFLICT(year) DO UPDATE SET revision=editions.revision+1, document=excluded.document
+      WHERE editions.revision=? AND NOT EXISTS (
+        SELECT 1 FROM votes v WHERE v.year=editions.year AND NOT EXISTS(
+          SELECT 1 FROM json_each(excluded.document,'$.categories') c, json_each(c.value,'$.games') g
+          WHERE json_extract(c.value,'$.id')=v.category AND json_extract(g.value,'$.id')=v.game
+        )
+      )`,doc.year,JSON.stringify(doc),revision,doc.year,revision).run();
+    return result.meta.changes ? json({ok:true}) : fail('A edição foi alterada em outra sessão ou há votos em um jogo que você tentou remover.',409);
+  }
+  return fail('Página não encontrada.',404);
+}
+export default {async fetch(req,env){
+  try{return await handle(req,env);}catch(error){
+    console.error(error);
+    return fail('Não foi possível concluir a operação. Tente novamente.',500);
+  }
+}};
