@@ -1,5 +1,5 @@
 {
-  "name": "epa-2026",
+  "name": "epa-votacao",
   "main": "dist/server/index.js",
   "compatibility_date": "2026-12-11",
   "build": { "command": "npm run build" },
