@@ -1,0 +1,680 @@
+{
+  "year": 2025,
+  "title": "EPA 2025",
+  "intro": "Resultados oficiais do Estação Plus Awards 2025.",
+  "status": "published",
+  "categories": [
+    {
+      "id": "melhor-party-game-do-ano",
+      "name": "Melhor Party Game do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "ready-set-bet",
+          "name": "Ready Set Bet",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/27ae20b1f_Capturadetela2025-12-29140955.png",
+          "historicalPercent": 44,
+          "historicalWinner": true
+        },
+        {
+          "id": "hitster",
+          "name": "Hitster",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b0648c0f4_Capturadetela2025-12-29141015.png",
+          "historicalPercent": 33,
+          "historicalWinner": false
+        },
+        {
+          "id": "flip-7",
+          "name": "Flip 7",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/1db12eb7c_Capturadetela2025-12-29141039.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-em-equipe-do-ano",
+      "name": "Melhor Jogo em Equipe do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "tichu",
+          "name": "Tichu",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b55ac48a9_Capturadetela2025-12-29141125.png",
+          "historicalPercent": 89,
+          "historicalWinner": true
+        },
+        {
+          "id": "dog",
+          "name": "DOG",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/66c24694f_Capturadetela2025-12-29141151.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-familia-do-ano",
+      "name": "Melhor Jogo Família do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "ubongo",
+          "name": "Ubongo",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/535578183_Capturadetela2025-12-29141125.png",
+          "historicalPercent": 44,
+          "historicalWinner": true
+        },
+        {
+          "id": "hitster",
+          "name": "Hitster",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/eb00fa89e_Capturadetela2025-12-29141015.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "tapple",
+          "name": "Tapple",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/e4d388c60_Capturadetela2025-12-29141525.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "cores-com-dicas",
+          "name": "Cores com Dicas",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b34fd2fdc_Capturadetela2025-12-29141300.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "that-s-not-a-hat",
+          "name": "That's Not a Hat",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2302c05e8_Capturadetela2025-12-29141550.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-de-testar-a-sorte-do-ano",
+      "name": "Melhor Jogo de \"Testar a Sorte\" do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "flip-7",
+          "name": "Flip 7",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/867304302_Capturadetela2025-12-29141039.png",
+          "historicalPercent": 44,
+          "historicalWinner": true
+        },
+        {
+          "id": "quacks",
+          "name": "Quacks",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/fb82776d9_Capturadetela2025-12-29141629.png",
+          "historicalPercent": 33,
+          "historicalWinner": false
+        },
+        {
+          "id": "pickomino",
+          "name": "Pickomino",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/1986549ff_Capturadetela2025-12-29141653.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "carnavalesco",
+          "name": "Carnavalesco",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/4f38f585c_Capturadetela2025-12-29141721.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-ja-feito-do-ano",
+      "name": "Melhor \"Jogo já feito\" do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "duplo-risco",
+          "name": "Duplo Risco",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b68721c85_Capturadetela2025-12-29141934.png",
+          "historicalPercent": 44,
+          "historicalWinner": true
+        },
+        {
+          "id": "hitster",
+          "name": "Hitster",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/98805d557_Capturadetela2025-12-29141015.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "spellbook",
+          "name": "SpellBook",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/86c0a2aa5_Capturadetela2025-12-29141945.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "cv",
+          "name": "CV",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/8702799d5_Capturadetela2025-12-29141939.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-pedoca-game-do-ano",
+      "name": "Melhor \"Pedoca Game\" do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "seas-of-strife",
+          "name": "Seas of Strife",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/a6e72fd7a_Capturadetela2025-12-29142055.png",
+          "historicalPercent": 33,
+          "historicalWinner": true
+        },
+        {
+          "id": "acquire",
+          "name": "Acquire",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/320691086_Capturadetela2025-12-29142112.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "dog",
+          "name": "DOG",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/cfda92e94_Capturadetela2025-12-29141151.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "duplo-risco",
+          "name": "Duplo Risco",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/9469d3904_Capturadetela2025-12-29141934.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "fuji-flush",
+          "name": "Fuji Flush",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/d4e389f40_Capturadetela2025-12-29142126.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "pior-jogo-do-ano",
+      "name": "Pior jogo do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "zona-magica",
+          "name": "Zona Mágica",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/71aed7533_Capturadetela2025-12-29142222.png",
+          "historicalPercent": 33,
+          "historicalWinner": true
+        },
+        {
+          "id": "marvel-spider-web",
+          "name": "Marvel Spider-Web",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b7e05cbb4_Capturadetela2025-12-29142236.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "good-face-bad-face",
+          "name": "Good Face Bad Face",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/8b0082213_Capturadetela2025-12-29142249.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "super-mario-kart",
+          "name": "Super Mario Kart",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2e9f58583_Capturadetela2025-12-29142301.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "cv",
+          "name": "CV",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/d365001b8_Capturadetela2025-12-29141939.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "revelacao-do-ano",
+      "name": "Revelação do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "tichu",
+          "name": "Tichu",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/33efd2a0f_Capturadetela2025-12-29141125.png",
+          "historicalPercent": 56,
+          "historicalWinner": true
+        },
+        {
+          "id": "coffee-rush",
+          "name": "Coffee Rush",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/56f397cdc_Capturadetela2025-12-29142401.png",
+          "historicalPercent": 33,
+          "historicalWinner": false
+        },
+        {
+          "id": "hitster",
+          "name": "Hitster",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/a3abd6b7f_Capturadetela2025-12-29141015.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-de-gerenciamento-de-recurso-do-ano",
+      "name": "Melhor Jogo de Gerenciamento de Recurso do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "coffee-rush",
+          "name": "Coffee Rush",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2073e4b43_Capturadetela2025-12-29142401.png",
+          "historicalPercent": 44,
+          "historicalWinner": true
+        },
+        {
+          "id": "barrage",
+          "name": "Barrage",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/0b86ecfeb_Capturadetela2025-12-29142433.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "tapestry",
+          "name": "Tapestry",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/4697398a0_Capturadetela2025-12-29142452.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "messina-1347",
+          "name": "Messina 1347",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/c9e25d0a1_Capturadetela2025-12-29142505.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "wyrmspan",
+          "name": "Wyrmspan",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/79510d484_Capturadetela2025-12-29142534.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-de-controle-de-area-do-ano",
+      "name": "Melhor Jogo de Controle de Área do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "tapestry",
+          "name": "Tapestry",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/62abeb4b3_Capturadetela2025-12-29142452.png",
+          "historicalPercent": 33,
+          "historicalWinner": true
+        },
+        {
+          "id": "pan-am",
+          "name": "Pan Am",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/e9dad567d_Capturadetela2025-12-29142626.png",
+          "historicalPercent": 33,
+          "historicalWinner": false
+        },
+        {
+          "id": "bosk",
+          "name": "Bosk",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/c48543dd1_Capturadetela2025-12-29142636.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "blood-rage",
+          "name": "Blood Rage",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/0b149334f_Capturadetela2025-12-29142656.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "root",
+          "name": "Root",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2960200a6_Capturadetela2025-12-29142647.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-pesado-do-ano",
+      "name": "Melhor Jogo Pesado do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "tapestry",
+          "name": "Tapestry",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/6b310b709_Capturadetela2025-12-29142452.png",
+          "historicalPercent": 22,
+          "historicalWinner": true
+        },
+        {
+          "id": "ark-nova",
+          "name": "Ark Nova",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/ce29fc0ed_Capturadetela2025-12-29142810.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "root",
+          "name": "Root",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/e1c184feb_Capturadetela2025-12-29142647.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "wyrmspan",
+          "name": "Wyrmspan",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2458a67ce_Capturadetela2025-12-29142534.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "cidades-submersas",
+          "name": "Cidades submersas",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2104b90fd_Capturadetela2025-12-29142757.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "jogo-mais-bonito-do-ano",
+      "name": "Jogo mais bonito do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "coffee-rush",
+          "name": "Coffee Rush",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/df6a7dbd8_Capturadetela2025-12-29142401.png",
+          "historicalPercent": 44,
+          "historicalWinner": true
+        },
+        {
+          "id": "blood-rage",
+          "name": "Blood Rage",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/332c04c07_Capturadetela2025-12-29142656.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "vale-dos-moinhos",
+          "name": "Vale dos Moinhos",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b2e48b975_Capturadetela2025-12-29142855.png",
+          "historicalPercent": 22,
+          "historicalWinner": false
+        },
+        {
+          "id": "tapestry",
+          "name": "Tapestry",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/c75779997_Capturadetela2025-12-29142452.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-carteado-do-ano",
+      "name": "Melhor Carteado do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "tichu",
+          "name": "Tichu",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/71dd60a6f_Capturadetela2025-12-29141125.png",
+          "historicalPercent": 89,
+          "historicalWinner": true
+        },
+        {
+          "id": "duplo-risco",
+          "name": "Duplo Risco",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/a2027445e_Capturadetela2025-12-29141934.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-dice-game-do-ano",
+      "name": "Melhor Dice Game do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "sagrada",
+          "name": "Sagrada",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/f8825d795_Capturadetela2025-12-29143007.png",
+          "historicalPercent": 44,
+          "historicalWinner": true
+        },
+        {
+          "id": "carnavalesco",
+          "name": "Carnavalesco",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/eb533ccd7_Capturadetela2025-12-29141721.png",
+          "historicalPercent": 33,
+          "historicalWinner": false
+        },
+        {
+          "id": "pickomino",
+          "name": "Pickomino",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/af4800ccf_Capturadetela2025-12-29141653.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "era-idade-medieval",
+          "name": "Era: Idade Medieval",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/3608d19b6_Capturadetela2025-12-29143020.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-deck-building-do-ano",
+      "name": "Melhor Deck Building do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "clank-catacombs",
+          "name": "Clank!: Catacombs",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/1396ff04e_Capturadetela2025-12-29143101.png",
+          "historicalPercent": 67,
+          "historicalWinner": true
+        },
+        {
+          "id": "dominion",
+          "name": "Dominion",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/6bc95374e_Capturadetela2025-12-29143111.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "fishing",
+          "name": "Fishing",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/9fb81e6a6_Capturadetela2025-12-29143125.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "it-s-a-wonderful-world",
+          "name": "It's a Wonderful World",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/52330f818_Capturadetela2025-12-29143155.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-vaza-do-ano",
+      "name": "Melhor Vaza do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "seas-of-strife",
+          "name": "Seas of Strife",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2c5e174f2_Capturadetela2025-12-29142055.png",
+          "historicalPercent": 78,
+          "historicalWinner": true
+        },
+        {
+          "id": "fishing",
+          "name": "Fishing",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/f0772eacc_Capturadetela2025-12-29143125.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "3-capitulos",
+          "name": "3 Capítulos",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b96fcf896_Capturadetela2025-12-29143249.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-do-ano",
+      "name": "Melhor Jogo do Ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "tichu",
+          "name": "Tichu",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/35bfae2e3_Capturadetela2025-12-29141125.png",
+          "historicalPercent": 67,
+          "historicalWinner": true
+        },
+        {
+          "id": "coffee-rush",
+          "name": "Coffee Rush",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/af8a3536e_Capturadetela2025-12-29142401.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "hitster",
+          "name": "Hitster",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/5cbc22f92_Capturadetela2025-12-29141015.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        },
+        {
+          "id": "heat-pedal-to-the-metal",
+          "name": "Heat: Pedal to the Metal",
+          "description": "",
+          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/868466e92_Capturadetela2025-12-29143333.png",
+          "historicalPercent": 11,
+          "historicalWinner": false
+        }
+      ]
+    }
+  ]
+}

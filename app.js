@@ -5,6 +5,7 @@ const adminLabels={closed:'Em preparação',open:'Abrir votação agora',schedul
 const timezoneOffset=3*60*60*1000;
 const dateInput=value=>value?new Date(value-timezoneOffset).toISOString().slice(0,16):'';
 const voteCount=value=>value+' '+(value===1?'voto':'votos');
+const percentLabel=value=>value.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
 const formatDate=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',dateStyle:'short',timeStyle:'short'});
 const dialog=$('dialog');
 const filePreview=location.protocol==='file:';
@@ -40,6 +41,16 @@ async function refresh(){
   }
 }
 function renderResult(result){
+  if(result?.historical){
+    const winners=result.winners.map(game=>'<li>'+gameCover(game)+'<div><strong>'+esc(game.name)+
+      '</strong><span>'+percentLabel(game.percent)+'</span></div></li>').join('');
+    const official=result.historicalResult?'<p>'+esc(result.historicalResult)+'</p>':'';
+    const ranking=result.ranking.map(game=>'<li><div class="ranking-game">'+gameCover(game)+
+      '<span>'+esc(game.name)+'</span></div><strong>'+percentLabel(game.percent)+'</strong></li>').join('');
+    const label=result.winners.length>1?'Vencedores oficiais':'Vencedor oficial';
+    return '<div class="result result-tally">'+(winners?'<strong>'+label+'</strong><ul class="winners">'+winners+'</ul>':'')+
+      official+'<details class="ranking"><summary>Ver classificação oficial</summary><ul>'+ranking+'</ul></details></div>';
+  }
   if(result?.historicalResult){
     return '<p class="result"><strong>Resultado oficial</strong> · '+esc(result.historicalResult)+'</p>';
   }
@@ -51,6 +62,9 @@ function renderResult(result){
   const ranking=result.ranking.map(game=>'<li><span>'+esc(game.name)+'</span><strong>'+voteCount(game.votes)+'</strong></li>').join('');
   return '<div class="result result-tally"><strong>'+label+'</strong><ul class="winners">'+winners+'</ul>'+
     '<details class="ranking"><summary>Ver apuração · '+voteCount(result.totalVotes)+'</summary><ul>'+ranking+'</ul></details></div>';
+}
+function gameCover(game){
+  return game.image?'<img src="'+esc(game.image)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'';
 }
 function render(){
   const doc=edition();
@@ -246,6 +260,11 @@ function adminRender(focusPath){
         '<label>Foto do jogo<input type="file" accept="image/png,image/jpeg,image/webp,image/avif" data-photo="'+gp+'"></label>'+
         '<span class="muted" role="status">'+(g.image?'Foto cadastrada':'')+'</span>'+
         (g.image?'<img class="photo-preview" src="'+esc(g.image)+'" alt="Foto cadastrada">':'')+
+        '<details class="historical-fields"><summary>Classificação histórica</summary>'+
+        '<label>Percentual publicado<input type="number" min="0" max="100" step="0.01" data-field="'+gp+
+        '.historicalPercent" value="'+esc(g.historicalPercent)+'"></label>'+
+        '<label class="check-field"><input type="checkbox" data-field="'+gp+'.historicalWinner"'+
+        (g.historicalWinner?' checked':'')+'>Vencedor oficial</label></details>'+
         '<div class="form-actions">'+(g.image?button('remove-photo','Remover foto','data-path="'+gp+'"'):'')+
         button('remove-game','Remover jogo','data-c="'+i+'" data-g="'+j+'"','danger')+'</div></fieldset>';
     }).join('');
@@ -316,7 +335,10 @@ dialog.addEventListener('input',event=>{
   if(event.target.dataset.field){
     const target=event.target;
     const path=target.dataset.field;
-    const value=target.type==='datetime-local' && target.value?Date.parse(target.value+'-03:00'):target.value;
+    let value=target.value;
+    if(target.type==='datetime-local'&&value) value=Date.parse(value+'-03:00');
+    if(target.type==='number') value=value===''?null:Number(value);
+    if(target.type==='checkbox') value=target.checked;
     setField(path,value);
     if(path==='status'){
       const schedule=$('voting-schedule');

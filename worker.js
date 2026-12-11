@@ -1,13 +1,15 @@
 const hour = 3600000;
 const photoTypes = {jpg:'image/jpeg',png:'image/png',webp:'image/webp',avif:'image/avif'};
 const photoExtensions = Object.fromEntries(Object.entries(photoTypes).map(([ext,mime])=>[mime,ext]));
+const archiveCoverSource = 'https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/';
 const defaults = [
   {year:2026, title:'EPA 2026', intro:'Vote nos jogos de tabuleiro que marcaram o seu ano.', status:'closed', categories:[
     {id:'jogo-do-ano',name:'Jogo do Ano',description:'O jogo que mais marcou suas mesas em 2026.',games:[]},
     {id:'jogo-familia',name:'Melhor Jogo em Família',description:'O favorito para reunir gente de todas as idades.',games:[]},
     {id:'arte',name:'Melhor Arte',description:'A direção artística que mais chamou sua atenção.',games:[]}
   ]},
-  ...[2025,2024].map(year=>({year,title:'EPA '+year,intro:'Resultados históricos em preparação.',status:'closed',categories:[]}))
+  epa2025,
+  {year:2024,title:'EPA 2024',intro:'Resultados históricos em preparação.',status:'closed',categories:[]}
 ];
 const json = (data, status=200, headers={}) => Response.json(data,{status,headers:{'Cache-Control':'no-store',...headers}});
 const fail = (message,status=400) => json({error:message},status);
@@ -24,6 +26,10 @@ const equal = (a,b) => a.length === b.length && !Array.from(a).reduce((diff,c,i)
 const validId = value => typeof value==='string' && /^[a-z0-9-]{1,64}$/.test(value);
 const validUsername = value => typeof value==='string' && /^[a-z0-9_.-]{3,32}$/.test(value);
 const string = (value,max,required=false) => typeof value==='string' && value.length<=max && (!required||value.trim().length>0);
+const validPercent = value => Number.isFinite(value) && value>=0 && value<=100;
+const validImage = value => string(value,300) && (!value ||
+  /^\/fotos\/[a-f0-9]{64}\.(png|jpg|webp|avif)$/.test(value) ||
+  (value.startsWith(archiveCoverSource) && /^[a-zA-Z0-9_-]+\.png$/.test(value.slice(archiveCoverSource.length))));
 const timestamp = value => Number.isSafeInteger(value) && value>0 && value<=8640000000000000;
 const editionStatusSql = "json_extract(e.document,'$.status')";
 const opensAtSql = "json_extract(e.document,'$.opensAt')";
@@ -42,8 +48,9 @@ function validEdition(doc){
     doc.categories.every(c=>c && validId(c.id) && string(c.name,100,true) && string(c.description,400) &&
       string(c.historicalResult,240) && Array.isArray(c.games) && c.games.length<=50 &&
       new Set(c.games.map(g=>g?.id)).size===c.games.length && c.games.every(g=>g && validId(g.id) &&
-        string(g.name,130,true) && string(g.description,400) && string(g.image,300) &&
-        (!g.image || /^\/fotos\/[a-f0-9]{64}\.(png|jpg|webp|avif)$/.test(g.image))));
+        string(g.name,130,true) && string(g.description,400) && validImage(g.image) &&
+        (g.historicalPercent==null||validPercent(g.historicalPercent)) &&
+        (g.historicalWinner===undefined||typeof g.historicalWinner==='boolean')));
 }
 const normalize = doc => ({...doc,categories:doc.categories.map(c=>({...c,historicalResult:c.historicalResult??''}))});
 function countResults(edition,totals){
@@ -52,11 +59,16 @@ function countResults(edition,totals){
       id,name,image,votes:totals.get(edition.year+'/'+category.id+'/'+id)??0
     })).filter(game=>game.votes>0).sort((a,b)=>b.votes-a.votes || a.name.localeCompare(b.name,'pt-BR'));
     const highest=ranking[0]?.votes??0;
+    const archive=highest?[]:category.games.filter(game=>validPercent(game.historicalPercent))
+      .map(({id,name,image,historicalPercent,historicalWinner})=>({
+        id,name,image,percent:historicalPercent,winner:historicalWinner===true
+      })).sort((a,b)=>Number(b.winner)-Number(a.winner)||b.percent-a.percent);
     return {
       category:category.id,
-      winners:ranking.filter(game=>game.votes===highest),
+      winners:archive.length?archive.filter(game=>game.winner):ranking.filter(game=>game.votes===highest),
       totalVotes:ranking.reduce((sum,game)=>sum+game.votes,0),
-      ranking,
+      ranking:archive.length?archive:ranking,
+      historical:archive.length>0,
       historicalResult:highest?'':category.historicalResult
     };
   });
@@ -67,7 +79,7 @@ async function handle(req,env){
   const path=url.pathname;
   const db=env.DB;
   const q=(sql,...params)=>db.prepare(sql).bind(...params);
-  if(path==='/' && req.method==='GET') return new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'",'X-Content-Type-Options':'nosniff'}});
+  if(path==='/' && req.method==='GET') return new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':`default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' ${archiveCoverSource}; connect-src 'self'; base-uri 'none'; form-action 'self'`,'X-Content-Type-Options':'nosniff'}});
   if(path.startsWith('/fotos/') && req.method==='GET'){
     const key=path.slice(7);
     const extension=/^[a-f0-9]{64}\.(png|jpg|webp|avif)$/.exec(key)?.[1];
