@@ -18,6 +18,8 @@ O arquivo `page.html` abre uma prévia visual. Use o endereço local para criar 
 4. Se abrir manualmente, escolha **Encerrar e publicar resultados** ao final. Em uma edição agendada, a votação encerra e a apuração aparece automaticamente no horário configurado. O maior total vence em cada categoria. Em caso de empate na liderança, todos os jogos empatados aparecem. Categorias sem votos ficam sem vencedor.
 5. Para publicar resultados já apurados em 2024 ou 2025, cadastre as categorias e preencha **Resultado histórico** antes de publicar a edição. Use **Nova edição** para criar os próximos anos.
 
+A conta que ativou a administração é a titular. Em **Painel administrativo → Usuários cadastrados**, ela pode buscar contas e usar **Tornar admin**. Os administradores promovidos podem gerir as edições e votações. A gestão de usuários fica com a conta titular.
+
 ## Publicar a partir de um repositório no GitHub
 
 Envie a pasta do projeto para um repositório do GitHub. O `.gitignore` exclui o banco e as fotos locais, o código de administração e os arquivos gerados.

@@ -22,6 +22,7 @@ async function passwordHash(password,salt){
 }
 const equal = (a,b) => a.length === b.length && !Array.from(a).reduce((diff,c,i)=>diff | (c.charCodeAt(0)^b.charCodeAt(i)),0);
 const validId = value => typeof value==='string' && /^[a-z0-9-]{1,64}$/.test(value);
+const validUsername = value => typeof value==='string' && /^[a-z0-9_.-]{3,32}$/.test(value);
 const string = (value,max,required=false) => typeof value==='string' && value.length<=max && (!required||value.trim().length>0);
 const timestamp = value => Number.isSafeInteger(value) && value>0 && value<=8640000000000000;
 const editionStatusSql = "json_extract(e.document,'$.status')";
@@ -85,6 +86,28 @@ async function handle(req,env){
   const session=req.headers.get('Cookie')?.match(/(?:^|;\s*)epa_session=([a-f0-9]{64})(?:;|$)/)?.[1];
   const sessionHash=session ? await digest(session) : '';
   const user=session ? await q('SELECT u.id,u.username,u.is_admin FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token=? AND s.expires>?',sessionHash,Date.now()).first() : null;
+  const accountManagement=path==='/api/admin/users'||path==='/api/admin/promote';
+  const claim=user && (path==='/api/state'||accountManagement)
+    ? await q("SELECT value FROM settings WHERE key='admin-claimed'").first()
+    : null;
+  const canManageUsers=Boolean(user?.is_admin && claim?.value===user.id);
+  if(accountManagement){
+    if(!user) return fail('Entre na sua conta para continuar.',401);
+    if(!canManageUsers) return fail('Apenas o titular pode gerenciar usuários.',403);
+  }
+  if(path==='/api/admin/users' && req.method==='GET'){
+    const search=(url.searchParams.get('q')??'').trim().toLowerCase();
+    const after=url.searchParams.get('after')??'';
+    if(!/^[a-z0-9_.-]{0,32}$/.test(search)||(after!==''&&!validUsername(after))) return fail('Digite um nome de usuário válido.');
+    const pageSize=30;
+    const rows=(await q('SELECT username,is_admin FROM users WHERE username>? AND instr(username,?)>0 ORDER BY username LIMIT ?',after,search,pageSize+1).all()).results;
+    const users=rows.slice(0,pageSize).map(row=>({
+      username:row.username,
+      admin:!!row.is_admin,
+      owner:row.username===user.username
+    }));
+    return json({users,nextCursor:rows.length>pageSize?users.at(-1).username:null});
+  }
   if(path==='/api/state' && req.method==='GET'){
     const now=Date.now();
     const rows=(await q('SELECT year, revision, document FROM editions ORDER BY year DESC').all()).results;
@@ -119,8 +142,7 @@ async function handle(req,env){
     const upcoming=ordered.filter(doc=>doc.status==='scheduled')
       .flatMap(doc=>[doc.opensAt,doc.closesAt]).filter(value=>value>now);
     const nextTransitionAt=upcoming.length?Math.min(...upcoming):null;
-    const claimed=user ? await q("SELECT 1 FROM settings WHERE key='admin-claimed'").first() : true;
-    return json({editions,tallies,results,votes,nextTransitionAt,serverTime:now,user:user?{username:user.username,admin:!!user.is_admin}:null,canClaim:!claimed && !!env.EPA_ADMIN_CODE});
+    return json({editions,tallies,results,votes,nextTransitionAt,serverTime:now,user:user?{username:user.username,admin:!!user.is_admin}:null,canClaim:!!user && !claim && !!env.EPA_ADMIN_CODE,canManageUsers});
   }
   if(req.method!=='POST') return fail('Página não encontrada.',404);
   if(path==='/api/photo'){
@@ -144,7 +166,7 @@ async function handle(req,env){
   if(path==='/api/register'||path==='/api/login'){
     const username=typeof body.username==='string'?body.username.trim().toLowerCase():'';
     const password=body.password;
-    if(!/^[a-z0-9_.-]{3,32}$/.test(username)||!string(password,128)||password.length<10) return fail('Use um usuário de 3 a 32 caracteres e uma senha de pelo menos 10 caracteres.');
+    if(!validUsername(username)||!string(password,128)||password.length<10) return fail('Use um usuário de 3 a 32 caracteres e uma senha de pelo menos 10 caracteres.');
     let account=await q('SELECT id,password FROM users WHERE username=?',username).first();
     if(path==='/api/register'){
       if(account) return fail('Esse nome de usuário já está em uso.',409);
@@ -170,6 +192,11 @@ async function handle(req,env){
     return json({ok:true},200,{'Set-Cookie':cookie('',0)});
   }
   if(!user) return fail('Entre na sua conta para continuar.',401);
+  if(path==='/api/admin/promote'){
+    if(!validUsername(body.username)) return fail('Informe um nome de usuário válido.');
+    const updated=await q('UPDATE users SET is_admin=1 WHERE username=? RETURNING username',body.username).first();
+    return updated ? json({username:updated.username,admin:true}) : fail('Usuário não encontrado.',404);
+  }
   if(path==='/api/claim'){
     if(!env.EPA_ADMIN_CODE || typeof body.code!=='string' || body.code.length>100 || !equal(body.code,env.EPA_ADMIN_CODE)) return fail('Código inválido.',403);
     const [claim]=await db.batch([

@@ -11,6 +11,7 @@ const filePreview=location.protocol==='file:';
 const linkedYear=Number(new URLSearchParams(location.search).get('edicao'));
 let data,selectedYear=linkedYear,draft,mode='login',observer,noticeTimer,transitionTimer;
 let pendingVote=null,voting=false,dirty=false,uploading=false,saving=false;
+let usersRequest=0;
 const edition=()=>data.editions.find(doc=>doc.year===selectedYear);
 const feedback=message=>{$('dialog-feedback').textContent=message||'';};
 function notice(message){
@@ -158,6 +159,74 @@ function field(label,path,value,max=100,required=false){
   return '<label>'+label+control+'</label>';
 }
 const button=(action,label,extra='',variant='')=>'<button class="outline '+variant+'" type="button" data-action="'+action+'" '+extra+'>'+label+'</button>';
+function showRegisteredUsers(){
+  show('Usuários cadastrados',
+    '<div class="profile-actions">'+button('admin','Voltar ao painel','data-year="'+draft.year+'"')+'</div>'+
+    '<form class="user-search" id="user-search-form"><label>Nome de usuário'+
+    '<input name="q" type="search" maxlength="32" autocapitalize="none" spellcheck="false"></label>'+
+    '<button type="submit" class="outline">Buscar</button></form>'+
+    '<ul class="registered-users" id="registered-users" aria-label="Contas do EPA"></ul>'+
+    '<p class="muted" id="users-status" role="status"></p><div id="users-more"></div>');
+  return loadRegisteredUsers();
+}
+async function loadRegisteredUsers(search='',after=''){
+  const list=$('registered-users');
+  const status=$('users-status');
+  const more=$('users-more');
+  const requestId=++usersRequest;
+  const isCurrent=()=>$('registered-users')===list&&requestId===usersRequest;
+  if(!after){
+    list.replaceChildren();
+    more.replaceChildren();
+  }
+  const moreButton=more.querySelector('button');
+  if(moreButton) moreButton.disabled=true;
+  list.setAttribute('aria-busy','true');
+  status.textContent='Carregando usuários…';
+  try{
+    const params=new URLSearchParams({q:search,after});
+    const page=await request('admin/users?'+params);
+    if(!isCurrent())return;
+    const rows=page.users.map(user=>{
+      const label=user.owner?'Titular':user.admin?'Admin':'Votante';
+      const promote=user.admin?'':button('promote-user','Tornar admin',
+        'aria-label="Tornar '+esc(user.username)+' admin" data-username="'+esc(user.username)+'"');
+      return '<li><div><strong>'+esc(user.username)+'</strong><span class="user-role muted" tabindex="-1">'+label+
+        '</span></div>'+promote+'</li>';
+    });
+    list.insertAdjacentHTML('beforeend',rows.join(''));
+    status.textContent=list.childElementCount?'':'Nenhum usuário encontrado.';
+    more.innerHTML=page.nextCursor?button('more-users','Ver mais',
+      'data-after="'+esc(page.nextCursor)+'" data-search="'+esc(search)+'"'):'';
+    if(after) (more.querySelector('button')??list.lastElementChild?.querySelector('.user-role'))?.focus();
+  }catch(error){
+    if(isCurrent()){
+      status.textContent=error.message;
+      if(moreButton) moreButton.disabled=false;
+    }
+  }finally{
+    if(isCurrent())list.setAttribute('aria-busy','false');
+  }
+}
+async function promoteUser(target){
+  const username=target.dataset.username;
+  const role=target.closest('li').querySelector('.user-role');
+  target.disabled=true;
+  try{
+    await request('admin/promote',{username});
+    if(role.isConnected){
+      role.textContent='Admin';
+      role.focus();
+      target.remove();
+      feedback(username+' agora é admin.');
+    }else notice(username+' agora é admin.');
+  }catch(error){
+    if(role.isConnected){
+      feedback(error.message);
+      target.disabled=false;
+    }else notice(error.message);
+  }
+}
 function admin(year=data.editions[0].year){
   const {viewStatus,...source}=data.editions.find(e=>e.year===year)||{year,title:'EPA '+year,intro:'',status:'closed',categories:[],revision:0};
   draft=structuredClone(source);
@@ -167,7 +236,8 @@ function admin(year=data.editions[0].year){
 function adminRender(focusPath){
   const scroll=dialog.scrollTop;
   const options=data.editions.map(e=>'<option value="'+e.year+'" '+(e.year===draft.year?'selected':'')+'>'+esc(e.title)+'</option>').join('');
-  const title='<div class="profile-actions"><label>Editar edição<select id="admin-year">'+options+(data.editions.some(e=>e.year===draft.year)?'':'<option selected>'+draft.year+'</option>')+'</select></label>'+button('new-year','Nova edição')+button('profile','Minha conta')+'</div>';
+  const title='<div class="profile-actions"><label>Editar edição<select id="admin-year">'+options+(data.editions.some(e=>e.year===draft.year)?'':'<option selected>'+draft.year+'</option>')+'</select></label>'+button('new-year','Nova edição')+
+    (data.canManageUsers?button('registered-users','Usuários cadastrados'):'')+button('profile','Minha conta')+'</div>';
   const groups=draft.categories.map((c,i)=>{
     const path='categories.'+i;
     const games=c.games.map((g,j)=>{
@@ -291,7 +361,13 @@ dialog.addEventListener('click',async event=>{
   const {c,g,path}=target.dataset;
   try{
     if(action==='logout'){await request('logout',{});await refresh();dialog.close();return;}
-    if(action==='admin'){admin();return;}
+    if(action==='admin'){admin(target.dataset.year?Number(target.dataset.year):undefined);return;}
+    if(action==='registered-users'){
+      if(mayLeaveDraft()){dirty=false;await showRegisteredUsers();}
+      return;
+    }
+    if(action==='more-users'){await loadRegisteredUsers(target.dataset.search,target.dataset.after);return;}
+    if(action==='promote-user'){await promoteUser(target);return;}
     if(action==='profile'){
       if(mayLeaveDraft()){dirty=false;account();}
       return;
@@ -333,6 +409,10 @@ dialog.addEventListener('submit',async event=>{
   const values=Object.fromEntries(new FormData(form));
   feedback('');
   try{
+    if(form.id==='user-search-form'){
+      await loadRegisteredUsers(values.q);
+      return;
+    }
     if(form.id==='auth-form'){
       await request(mode,values);
       await refresh();

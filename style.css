@@ -148,6 +148,14 @@ dialog::backdrop { background: #100b17bc; backdrop-filter: blur(5px); }
 .admin-save { position: sticky; bottom: 0; z-index: 1; margin: 0 -1.15rem -1.3rem; padding: .65rem 1.15rem; background: var(--surface); border-top: 1px solid var(--line); }
 .profile-votes { padding-left: 1.28rem; }
 .profile-votes li { margin: .4rem 0; }
+.user-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .55rem; }
+.user-search label { display: grid; gap: .27rem; font-weight: 620; }
+.registered-users { list-style: none; margin: .9rem 0; padding: 0; }
+.registered-users li { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
+.registered-users strong { overflow-wrap: anywhere; }
+.registered-users .user-role { display: block; font-size: .9rem; }
+.registered-users button { flex-shrink: 0; }
+#users-more:not(:empty) { margin-top: .75rem; }
 #claim-form { margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid var(--line); }
 #notice { position: fixed; z-index: 4; bottom: 1rem; right: 1rem; max-width: calc(100% - 2rem); padding: .7rem 1rem; color: var(--ink); background: var(--accent); border: 1px solid #ffe687; border-radius: .55rem; box-shadow: 0 5px 20px #0a0714a0; }
 
