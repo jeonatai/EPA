@@ -11,7 +11,7 @@
       "migrations_dir": "drizzle"
     }
   ],
-  "r2_buckets": [
-    { "binding": "IMAGES", "bucket_name": "epa-2026-imagens" }
+  "kv_namespaces": [
+    { "binding": "IMAGES_KV", "id": "COLE_O_ID_DO_WORKERS_KV" }
   ]
 }

@@ -22,8 +22,8 @@ O arquivo `page.html` abre uma prévia visual. Use o endereço local para criar 
 
 Envie a pasta do projeto para um repositório do GitHub. O `.gitignore` exclui o banco e as fotos locais, o código de administração e os arquivos gerados.
 
-1. No Cloudflare, crie um banco D1 chamado `epa-2026` e um bucket R2 chamado `epa-2026-imagens`. Se usar outros nomes, ajuste os nomes na configuração.
-2. Copie `wrangler.example.jsonc` para `wrangler.jsonc` e preencha o ID do banco D1. Envie esse arquivo de configuração ao GitHub. Mantenha o código de administrador fora do repositório.
+1. O `wrangler.jsonc` configura o D1 para as contas e os votos e o Workers KV para as fotos. Para publicar em outra conta Cloudflare, crie um banco D1 e um namespace KV. Use `wrangler.example.jsonc` como modelo para inserir os IDs dos dois recursos.
+2. Envie o `wrangler.jsonc` ao GitHub. Cadastre o código de administrador apenas como segredo do Worker.
 3. Com o Wrangler autenticado na sua conta Cloudflare, inicialize o banco com `npx wrangler d1 migrations apply DB --remote`.
 4. Conecte o repositório ao Cloudflare Workers, selecione a branch `main` e use `npx wrangler deploy` como comando de deploy. O Wrangler já executa `npm run build` antes do deploy.
 5. Nas configurações do Worker, adicione um segredo `EPA_ADMIN_CODE` com um código forte. No endereço publicado, crie a conta que administrará o site e ative a função usando esse código.

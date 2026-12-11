@@ -1,0 +1,17 @@
+{
+  "name": "epa-2026",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-11",
+  "build": { "command": "npm run build" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "epa-2026",
+      "database_id": "089af392-13bd-4661-b890-aacc2c80c6ec",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "kv_namespaces": [
+    { "binding": "IMAGES_KV", "id": "a0d23de620974d508d8e1e2e439179b2" }
+  ]
+}

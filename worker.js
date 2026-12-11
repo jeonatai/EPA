@@ -1,4 +1,6 @@
 const hour = 3600000;
+const photoTypes = {jpg:'image/jpeg',png:'image/png',webp:'image/webp',avif:'image/avif'};
+const photoExtensions = Object.fromEntries(Object.entries(photoTypes).map(([ext,mime])=>[mime,ext]));
 const defaults = [
   {year:2026, title:'EPA 2026', intro:'Vote nos jogos de tabuleiro que marcaram o seu ano.', status:'closed', categories:[
     {id:'jogo-do-ano',name:'Jogo do Ano',description:'O jogo que mais marcou suas mesas em 2026.',games:[]},
@@ -67,12 +69,15 @@ async function handle(req,env){
   if(path==='/' && req.method==='GET') return new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'",'X-Content-Type-Options':'nosniff'}});
   if(path.startsWith('/fotos/') && req.method==='GET'){
     const key=path.slice(7);
-    if(!/^[a-f0-9]{64}\.(png|jpg|webp|avif)$/.test(key)) return fail('Foto não encontrada.',404);
-    const photo=await env.IMAGES.get(key);
-    if(!photo) return fail('Foto não encontrada.',404);
-    const headers=new Headers({'Cache-Control':'public,max-age=31536000,immutable','X-Content-Type-Options':'nosniff'});
-    photo.writeHttpMetadata(headers);
-    return new Response(photo.body,{headers});
+    const extension=/^[a-f0-9]{64}\.(png|jpg|webp|avif)$/.exec(key)?.[1];
+    if(!extension) return fail('Foto não encontrada.',404);
+    const body=env.IMAGES_KV ? await env.IMAGES_KV.get(key,'stream') : (await env.IMAGES.get(key))?.body;
+    if(!body) return fail('Foto não encontrada.',404);
+    return new Response(body,{headers:{
+      'Cache-Control':'public,max-age=31536000,immutable',
+      'X-Content-Type-Options':'nosniff',
+      'Content-Type':photoTypes[extension]
+    }});
   }
   if(!path.startsWith('/api/')) return fail('Página não encontrada.',404);
   if(req.method!=='GET' && req.method!=='POST') return fail('Método inválido.',405);
@@ -120,14 +125,14 @@ async function handle(req,env){
   if(req.method!=='POST') return fail('Página não encontrada.',404);
   if(path==='/api/photo'){
     if(!user?.is_admin) return fail('Acesso restrito à administração.',403);
-    const types={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'};
     const type=req.headers.get('Content-Type');
     const size=Number(req.headers.get('Content-Length'));
-    if(!Object.hasOwn(types,type??'')||!size||size>5*1024*1024) return fail('Escolha uma foto JPG, PNG, WebP ou AVIF de até 5 MB.');
+    if(!Object.hasOwn(photoExtensions,type??'')||!size||size>5*1024*1024) return fail('Escolha uma foto JPG, PNG, WebP ou AVIF de até 5 MB.');
     const data=await req.arrayBuffer();
     if(data.byteLength!==size) return fail('Tamanho inválido.');
-    const key=bytesHex(new Uint8Array(await crypto.subtle.digest('SHA-256',data)))+'.'+types[type];
-    await env.IMAGES.put(key,data,{httpMetadata:{contentType:type}});
+    const key=bytesHex(new Uint8Array(await crypto.subtle.digest('SHA-256',data)))+'.'+photoExtensions[type];
+    if(env.IMAGES_KV) await env.IMAGES_KV.put(key,data);
+    else await env.IMAGES.put(key,data,{httpMetadata:{contentType:type}});
     return json({url:'/fotos/'+key});
   }
   if(!req.headers.get('Content-Type')?.startsWith('application/json') || Number(req.headers.get('Content-Length'))>2000000) return fail('Envie um JSON válido.');
