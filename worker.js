@@ -102,28 +102,10 @@ function withArchive(doc){
   return {...doc,categories,historyVersion:archive.historyVersion};
 }
 function mergeBallot(doc){
-  const importedIds=new Set(ballot2026.categories.map(category=>category.id));
-  const categories=ballot2026.categories.map(category=>{
-    const previous=doc.categories.find(item=>item.id===category.id) ??
-      doc.categories.find(item=>!importedIds.has(item.id) && comparableName(item.name)===comparableName(category.name));
-    if(!previous) return category;
-    importedIds.add(previous.id);
-    const additions=category.games.filter(game=>!previous.games.some(item=>sameGame(item,game)));
-    const games=previous.games.map(item=>{
-      const preset=category.games.find(game=>sameGame(item,game));
-      if(!preset) return item;
-      return {...preset,...item,description:item.description||preset.description,image:item.image||preset.image};
-    });
-    return {...previous,name:doc.ballotVersion?previous.name:category.name,description:previous.description||category.description,games:[...games,...additions]};
-  });
-  const complete=[...categories,...doc.categories.filter(category=>!importedIds.has(category.id))];
-  if(!doc.ballotVersion) return {...doc,ballotVersion:ballot2026.version,categories:complete};
-  const previousIds=new Set(doc.categories.map(category=>category.id));
-  const updated=new Map(complete.map(category=>[category.id,category]));
-  return {...doc,ballotVersion:ballot2026.version,categories:[
-    ...doc.categories.map(category=>updated.get(category.id)??category),
-    ...complete.filter(category=>!previousIds.has(category.id))
-  ]};
+  const unmatched=ballot2026.categories.find(category=>category.id==='melhor-caixa-unmatched-do-ano');
+  const exists=doc.categories.some(category=>category.id===unmatched.id||
+    comparableName(category.name)===comparableName(unmatched.name));
+  return {...doc,ballotVersion:ballot2026.version,categories:exists?doc.categories:[...doc.categories,unmatched]};
 }
 async function installBallot(q){
   const row=await q("SELECT revision,document FROM editions WHERE year=2026 AND coalesce(json_extract(document,'$.ballotVersion'),0)<?",ballot2026.version).first();
@@ -272,6 +254,10 @@ async function handle(req,env){
   const path=url.pathname;
   const db=env.DB;
   const q=(sql,...params)=>db.prepare(sql).bind(...params);
+  const recovering=env.EPA_RECOVERY_READ_ONLY==='1';
+  if(recovering&&req.method!=='GET'&&req.method!=='HEAD'){
+    return json({error:'O EPA está restaurando a edição. Tente novamente em alguns minutos.'},503,{'Retry-After':'60'});
+  }
   if(path==='/robots.txt'&&req.method==='GET') return new Response('User-agent: *\nDisallow: /api/\nSitemap: '+publicOrigin+'/sitemap.xml\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}});
   if(path==='/sitemap.xml'&&req.method==='GET') return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
     defaults.map(doc=>'<url><loc>'+landingUrl(doc.year)+'</loc></url>').join('')+'</urlset>',{headers:{'Content-Type':'application/xml; charset=utf-8'}});
@@ -331,7 +317,7 @@ async function handle(req,env){
     })});
   }
   if(path==='/api/state' && req.method==='GET'){
-    await installBallot(q);
+    if(!recovering) await installBallot(q);
     const now=Date.now();
     const rows=(await q('SELECT year, revision, document FROM editions ORDER BY year DESC').all()).results;
     const docs=new Map(defaults.map(doc=>[doc.year,{...normalize(doc),revision:0}]));
