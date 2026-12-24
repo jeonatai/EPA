@@ -24,6 +24,8 @@ A conta que ativou a administração é a titular. Em **Painel administrativo �
 
 O EPA usa o Worker `epa-votacao`, com publicação automática pela branch `votacao-e-resultados` de `jeonatai/EPA`. O `.gitignore` exclui o banco e as fotos locais, o código de administração e os arquivos gerados.
 
+O endereço público é [epa.jeonatacarlos300.workers.dev](https://epa.jeonatacarlos300.workers.dev). O Worker `epa` encaminha todas as requisições ao Worker principal pelo binding de serviço `EPA`, então as duas URLs usam a mesma aplicação e o mesmo banco.
+
 Contas e votos ficam no D1 `epa-2026`, com senhas armazenadas como hashes. O **Time Travel** do D1 permite restaurar o banco a um ponto dos últimos sete dias no plano gratuito. Confira a janela de recuperação em Cloudflare → D1 → epa-2026 → Time Travel. Os uploads administrativos ficam no Workers KV.
 
 Para uma instalação nova, use `wrangler.example.jsonc` como modelo, aplique a migração remota com `npx wrangler d1 migrations apply DB --remote` e configure `EPA_ADMIN_CODE` como segredo do Worker.
