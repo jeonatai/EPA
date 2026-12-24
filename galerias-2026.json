@@ -1,0 +1,887 @@
+{
+  "a-feast-for-odin": {
+    "players": "1 a 4",
+    "minutes": 120,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d070a_312705.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e5279_328723.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e71eb_328724.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f2ae1_328725.jpeg"
+    ]
+  },
+  "akropolis": {
+    "players": "1 a 4",
+    "minutes": 25,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/74688_318841.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/6ee12_354422.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/fd690_354423.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ec519_354424.jpg"
+    ]
+  },
+  "arboretum": {
+    "players": "2 a 4",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/5c7f8_28315.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/2b7ce_51747.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/c68a7_51748.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d8a56_112610.jpg"
+    ]
+  },
+  "arcs": {
+    "players": "2 a 4",
+    "minutes": 90,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e3121_323531.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f6ee1_331997.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ed8f2_332922.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/40529_332923.jpg"
+    ]
+  },
+  "brass-lancashire": {
+    "players": "2 a 4",
+    "minutes": 180,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f6c17_192848.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/9e2c2_262301.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/a8f46_269084.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b8820_269085.jpg"
+    ]
+  },
+  "brick-like-this": {
+    "players": "2 a 8",
+    "minutes": 15,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/56bac_318607.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/0a4de_320032.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7f1c7_320033.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/9b55b_320034.jpg"
+    ]
+  },
+  "brigadeiro": {
+    "players": "2 a 4",
+    "minutes": 10,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/06623_311548.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e3115_320399.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/53f0b_325524.png"
+    ]
+  },
+  "campy-creatures": {
+    "players": "2 a 5",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/2c611_110782.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7e49d_110783.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7bb0e_110784.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/af60d_134020.jpg"
+    ]
+  },
+  "challengers": {
+    "players": "1 a 8",
+    "minutes": 45,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/de8ed_257446.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/a7cd8_257447.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d2f59_257448.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d4c3e_257449.jpg"
+    ]
+  },
+  "come-sail-away": {
+    "players": "1 a 4",
+    "minutes": 25,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/07f18_351374.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/8c8ba_351375.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/cfcbd_351376.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/4932b_354414.jpg"
+    ]
+  },
+  "concordia": {
+    "players": "2 a 5",
+    "minutes": 100,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/9efe7_200172.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/6bf82_200173.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/0b730_200174.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d7559_261913.jpg"
+    ]
+  },
+  "cthulhu-seven-seals": {
+    "players": "2 a 4",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b95c1_282186.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/0d27c_282187.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/27c38_282188.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d454a_282189.jpg"
+    ]
+  },
+  "cthulhu-wars": {
+    "players": "3 a 4",
+    "minutes": 90,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/951e0_257949.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ccce5_271075.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/14706_271331.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f42de_271332.jpeg"
+    ]
+  },
+  "dnup": {
+    "players": "2 a 5",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/bedcd_344189.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b9f0d_344190.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/c360e_344191.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/da85d_344192.jpg"
+    ]
+  },
+  "dobro-pixar": {
+    "players": "2 a 6",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/cadb0_270183.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e1b3d_285500.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b082f_289365.jpg"
+    ]
+  },
+  "double-donkey": {
+    "players": "2 a 5",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f4ad6_321419.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/dcfbf_321420.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/73d4e_321421.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/c321e_321480.jpg"
+    ]
+  },
+  "dune-imperium-uprising": {
+    "players": "1 a 6",
+    "minutes": 120,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/89398_347588.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/88bd8_347589.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f6a0f_347590.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/72d22_347591.jpg"
+    ]
+  },
+  "elephant-rally": {
+    "players": "2 a 6",
+    "minutes": 60,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d08a8_165036.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/79f9d_165037.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/dfa7c_258412.jpg"
+    ]
+  },
+  "endeavor-deep-sea": {
+    "players": "1 a 4",
+    "minutes": 120,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/9f8ab_351531.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/99216_351532.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/5b280_351533.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/24664_351534.jpg"
+    ]
+  },
+  "endless-winter-paleoamericans": {
+    "players": "1 a 4",
+    "minutes": 120,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f2d22_251782.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7da15_251783.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/46f7c_251784.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/a31a9_331584.jpeg"
+    ]
+  },
+  "estalinho": {
+    "players": "1 a 4",
+    "minutes": 10,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/a7333_340813.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/6204e_340814.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/61b71_340815.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/8c2d7_340816.jpeg"
+    ]
+  },
+  "ethnos": {
+    "players": "2 a 6",
+    "minutes": 60,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/8b99d_147072.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/70d8b_183392.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/27496_183393.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/adf51_183394.jpg"
+    ]
+  },
+  "expeditions": {
+    "players": "1 a 5",
+    "minutes": 90,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e334d_333179.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/04bc2_333180.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d416d_333181.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/bffc1_333182.jpg"
+    ]
+  },
+  "famiglia": {
+    "players": "1 a 2",
+    "minutes": 30,
+    "photos": [
+      "https://cf.geekdo-images.com/7CfkxhwUIAsOVq7GsAHcKg__original/img/dUxV137jGbqpHtH8Ck7PyoK_Ph0=/0x0/filters:format(jpeg)/pic836260.jpg",
+      "https://cf.geekdo-images.com/-h4W9BXoofdCBSfAQoVEnA__original/img/Lr8tfBSLr663fmme4yGUKxvu1aI=/0x0/filters:format(jpeg)/pic885315.jpg",
+      "https://cf.geekdo-images.com/P1RBcqoeyrh9KicGhPI3SA__original/img/wdAZLozlaCd8aOcb2iVzb7cCfUo=/0x0/filters:format(jpeg)/pic903998.jpg"
+    ],
+    "photoSource": "https://boardgamegeek.com/boardgame/81453"
+  },
+  "finspan": {
+    "players": "1 a 5",
+    "minutes": 60,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d0423_305255.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/97e77_309020.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/0da63_327278.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/5edfa_342795.jpeg"
+    ]
+  },
+  "flick-em-up": {
+    "players": "2 a 10",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/4d182_357130.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b5da3_357131.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ed275_357132.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/207ca_357133.jpg"
+    ]
+  },
+  "fliptoons": {
+    "players": "1 a 4",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/dbec6_312922.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e7bf7_329590.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/3e4b2_333526.jpg"
+    ]
+  },
+  "flotilla": {
+    "players": "3 a 5",
+    "minutes": 90,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7254d_188169.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ce589_188170.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b0319_188171.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7030c_188172.jpg"
+    ]
+  },
+  "food-chain-magnate": {
+    "players": "2 a 5",
+    "minutes": 240,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ba3e4_309454.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/21844_317886.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/4f714_318121.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/5eec6_318122.jpg"
+    ]
+  },
+  "formidable-farm": {
+    "players": "1 a 4",
+    "minutes": 45,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/9c5f8_335137.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/83516_335138.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/9e966_335139.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/54b73_335140.jpg"
+    ]
+  },
+  "formula-d": {
+    "players": "2 a 10",
+    "minutes": 60,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/9a2a0_199533.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ad701_239684.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/2bc1c_304324.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f0938_304325.jpg"
+    ]
+  },
+  "ghost-blitz": {
+    "players": "2 a 8",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/6337b_124988.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/0d361_124989.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/fe9fb_124990.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/01e2c_222895.jpg"
+    ]
+  },
+  "golem": {
+    "players": "1 a 4",
+    "minutes": 120,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/604b1_214848.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/23452_214849.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d2526_214850.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ba896_217147.jpg"
+    ]
+  },
+  "goodcritters": {
+    "players": "4 a 8",
+    "minutes": 45,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/75e70_213018.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/146a1_213019.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/66008_213020.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/2360e_213021.jpeg"
+    ]
+  },
+  "great-western-trail-new-zealand": {
+    "players": "1 a 4",
+    "minutes": 150,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/53896_274318.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/4c557_274319.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/4d3c8_274320.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f7d03_309927.jpg"
+    ]
+  },
+  "hanamikoji": {
+    "players": "2",
+    "minutes": 15,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/794f9_241042.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d3638_241043.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/c0a6a_339671.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/02084_348013.jpg"
+    ]
+  },
+  "how-dare-you": {
+    "players": "2 a 10",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/1817a_241128.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/edd51_270649.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/62e67_270650.png"
+    ]
+  },
+  "hungry-monkey": {
+    "players": "2 a 6",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/729e1_201192.jpg",
+      "https://cf.geekdo-images.com/j2Z55b8O8Jk2h9tj_kxaUA__original/img/13XqhwXpNpETcSbRy6JGtBassGA=/0x0/filters:format(jpeg)/pic7864989.jpg",
+      "https://cf.geekdo-images.com/zZSiNlS6ITz77to7Xtehog__original/img/5JYhF-tyKJ_oipR-xKjWl0wzaNg=/0x0/filters:format(png)/pic6649428.png"
+    ],
+    "photoSource": "https://boardgamegeek.com/boardgame/355735"
+  },
+  "in-the-year-of-the-dragon": {
+    "players": "2 a 5",
+    "minutes": 75,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d0c79_89030.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f51c1_117911.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e7445_124882.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/0a221_124883.jpg"
+    ]
+  },
+  "isso-e-meu": {
+    "players": "2 a 4",
+    "minutes": 45,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/2b1ed_243488.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/98271_243489.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/91b71_243490.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/811f7_243491.jpg"
+    ]
+  },
+  "lemur": {
+    "players": "2 a 4",
+    "minutes": 10,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/3d691_327824.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ef535_327825.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/00b77_327826.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ae2b6_327827.png"
+    ]
+  },
+  "llama-llama": {
+    "players": "2 a 4",
+    "minutes": 15,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d4515_342327.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f5990_343270.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/1c037_343271.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/94a72_343272.jpg"
+    ]
+  },
+  "lost-ruins-of-arnak": {
+    "players": "1 a 4",
+    "minutes": 120,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/262a8_352397.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/20084_352398.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/51301_354398.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/13982_354399.jpg"
+    ]
+  },
+  "luna-maris": {
+    "players": "1 a 4",
+    "minutes": 120,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7567e_241666.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/da128_241667.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/2f379_241668.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/44cd4_338291.jpeg"
+    ]
+  },
+  "lure": {
+    "players": "2 a 5",
+    "minutes": 15,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/42eb3_323820.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/bdae6_323821.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/a825e_323822.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/aa29b_323823.jpg"
+    ]
+  },
+  "magical-athlete-2nd-edition": {
+    "players": "2 a 6",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f09c7_356169.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d3752_356170.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e4f2a_356171.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/22b3b_356172.jpg"
+    ]
+  },
+  "mariposas": {
+    "players": "2 a 5",
+    "minutes": 75,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/824ad_299345.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b8709_299346.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/73973_299347.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/a29d4_299348.jpg"
+    ]
+  },
+  "mistureba-magica": {
+    "players": "2 a 4",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e29e5_312418.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e1a6f_336427.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ecdf5_336428.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/585f0_336429.png"
+    ]
+  },
+  "mogel-motte-cheating-moth": {
+    "players": "3 a 5",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/fd8d5_99992.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d2088_99993.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/88630_99994.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b81f3_99995.jpg"
+    ]
+  },
+  "monster-trick": {
+    "players": "2 a 5",
+    "minutes": 40,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b67bd_236884.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/6e9ab_236885.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/aec03_236886.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/361f2_320598.png"
+    ]
+  },
+  "mountain-goats": {
+    "players": "2 a 4",
+    "minutes": 10,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/01b42_309077.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/330d6_309081.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/33bce_319030.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ee8ab_319031.jpg"
+    ]
+  },
+  "nevasca": {
+    "players": "2 a 5",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/10dc5_335333.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/aef0e_335334.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/4bb4d_335335.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/81e60_335336.jpg"
+    ]
+  },
+  "nucleum": {
+    "players": "1 a 4",
+    "minutes": 150,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/488ab_266225.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/967dd_314978.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/fbeb1_314979.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/0387c_337295.jpeg"
+    ]
+  },
+  "panda-panda": {
+    "players": "2 a 4",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/86b05_263168.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d8c35_274351.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d7b6c_280664.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/76dd7_280665.jpg"
+    ]
+  },
+  "panda-royale": {
+    "players": "2 a 10",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/1a1b6_261276.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/51681_318509.jpg",
+      "https://cf.geekdo-images.com/lg-hJA2WXlxw5bGDSHFJrQ__original/img/wzngWRNjIRiYYUmRcjle7RwERt4=/0x0/filters:format(jpeg)/pic8319339.jpg"
+    ],
+    "photoSource": "https://boardgamegeek.com/boardgame/398996"
+  },
+  "paper-tales": {
+    "players": "2 a 5",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/372df_331365.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f951d_331366.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/3bc29_331367.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/04515_331368.jpg"
+    ]
+  },
+  "photograph": {
+    "players": "2 a 4",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b72bf_279783.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/5d72b_309014.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7138a_315566.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/c00ea_315567.jpg"
+    ]
+  },
+  "pinatas": {
+    "players": "2 a 5",
+    "minutes": 40,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/3846e_309574.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/42c52_309575.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/1995b_309576.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7b2a7_309577.png"
+    ]
+  },
+  "prey-another-day": {
+    "players": "2 a 5",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/c9a50_245359.jpg",
+      "https://cf.geekdo-images.com/SNttKXOjGZdDjdodBFKkJQ__original/img/rQzomoQnVTNobXAllstZVlV0en8=/0x0/filters:format(jpeg)/pic7782059.jpg",
+      "https://cf.geekdo-images.com/T40qvjin9F8OxKH8V1ITQA__original/img/FNbKNVAOk8wCfLLkqPXdBlXjR04=/0x0/filters:format(png)/pic8161006.png"
+    ],
+    "photoSource": "https://boardgamegeek.com/boardgame/234260"
+  },
+  "quadropolis": {
+    "players": "2 a 4",
+    "minutes": 60,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b7b47_194934.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d4292_196269.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/6da1a_214791.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/9b2f8_214792.jpeg"
+    ]
+  },
+  "qual-e-a-palavra-i": {
+    "players": "2 a 6",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/686e8_178135.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7b2a0_178136.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/8b203_178137.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e8f8b_178138.jpeg"
+    ]
+  },
+  "quest-inc": {
+    "players": "2 a 5",
+    "minutes": 45,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/9e593_336468.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7066d_344711.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/81b30_344712.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b4435_344713.jpg"
+    ]
+  },
+  "rainbow-ii": {
+    "players": "2 a 6",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/2e2f0_277638.jpg",
+      "https://cf.geekdo-images.com/Fv_skYQrtWWw6cvEDtCOJQ__original/img/Y-imUhvQVEcvysJtny8WCBdHxFk=/0x0/filters:format(jpeg)/pic8503838.jpg",
+      "https://cf.geekdo-images.com/B0tlbnNNch03Fja-vtK7Bw__original/img/2pRLtKjogqcTZPAq5D_BoJrP0Uk=/0x0/filters:format(jpeg)/pic8637775.jpg"
+    ],
+    "photoSource": "https://boardgamegeek.com/boardgame/415090"
+  },
+  "ratjack": {
+    "players": "2 a 4",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/8fa2a_275560.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/40675_275561.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/be236_275562.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f8dce_304096.png"
+    ]
+  },
+  "regicide": {
+    "players": "1 a 4",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/6b680_216920.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/767dd_222826.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/69421_222827.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d3949_224113.jpg"
+    ]
+  },
+  "rising-sun": {
+    "players": "3 a 5",
+    "minutes": 120,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d95d7_283946.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f6d1b_283947.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/87560_283948.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/08bc9_283949.jpeg"
+    ]
+  },
+  "ruins-i": {
+    "players": "2 a 5",
+    "minutes": 40,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/60167_323786.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/0e65a_323787.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/235e2_334144.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/dff0b_351905.png"
+    ]
+  },
+  "salty": {
+    "players": "3 a 4",
+    "minutes": 25,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b8bc7_245860.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/925d6_309426.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/089c4_309427.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/81b0c_309428.jpg"
+    ]
+  },
+  "sea-dragons": {
+    "players": "2 a 5",
+    "minutes": 45,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/cdb37_271553.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/a5217_271554.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/057e4_290032.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/1db24_291946.jpeg"
+    ]
+  },
+  "setup": {
+    "players": "2 a 4",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/894c0_333788.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/16d68_333789.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/16b32_333790.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/641fa_333791.jpg"
+    ]
+  },
+  "shackleton-base-a-journey-to-the-moon": {
+    "players": "1 a 4",
+    "minutes": 120,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/3ad61_312451.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d4587_312452.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/575dd_346940.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/8d21c_346941.jpg"
+    ]
+  },
+  "shock-knights-poisons": {
+    "players": "3 a 5",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/a7ecf_248500.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/a935f_314745.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ff0b8_314746.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/6c836_335159.jpg"
+    ]
+  },
+  "skull-king": {
+    "players": "2 a 8",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/cbe39_58794.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ecafa_58795.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/355ea_260847.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/c4de7_283286.png"
+    ]
+  },
+  "slapburger": {
+    "players": "2 a 6",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/51ce9_291046.jpg",
+      "https://cf.geekdo-images.com/sMjYXPGI8e2HwI79v_n3KQ__original/img/WLceRskloIUb5s48a4lJeH8aoBU=/0x0/filters:format(jpeg)/pic7504562.jpg",
+      "https://cf.geekdo-images.com/5P9MCGwMr6VLpdmfqbc_XQ__original/img/OK5JAe43XoMRkC96HgbAQAjye8o=/0x0/filters:format(jpeg)/pic7504561.jpg"
+    ],
+    "photoSource": "https://boardgamegeek.com/boardgame/381510"
+  },
+  "splurt": {
+    "players": "2 a 99",
+    "minutes": 15,
+    "photos": [
+      "https://cf.geekdo-images.com/oo7dRrxJTemmzzLJgD8uCA__original/img/-752XrVk06QVNEJ_Ief9cOIcI4s=/0x0/filters:format(jpeg)/pic4116159.jpg",
+      "https://cf.geekdo-images.com/yM7dTe-BefaWXO_EJSiqNA__original/img/qqwTN7mbjfaMR4asL3verJC13hE=/0x0/filters:format(jpeg)/pic6527293.jpg",
+      "https://cf.geekdo-images.com/ngazmthwsH8lVKtBWUmSnA__original/img/uGcd5SZzT70qkm95phBWvcT129U=/0x0/filters:format(jpeg)/pic5268086.jpg"
+    ],
+    "photoSource": "https://boardgamegeek.com/boardgame/251697"
+  },
+  "survive-the-island": {
+    "players": "2 a 5",
+    "minutes": 45,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/8c833_334923.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f6cf1_342399.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/263eb_346828.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f8c54_346829.jpg"
+    ]
+  },
+  "taco-loco": {
+    "players": "2 a 5",
+    "minutes": 15,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/fd09f_315648.jpg",
+      "https://cf.geekdo-images.com/lpv-SBCnN6qi5wjrncpcsA__original/img/quXb8W0rmHK2NNJ4YHpjfSZLD8A=/0x0/filters:format(jpeg)/pic9483066.jpg",
+      "https://cf.geekdo-images.com/yPlZFkbDRW0V449QPqskcw__original/img/9cOYOvIpyyAmsmjMGwHq_Osj0BM=/0x0/filters:format(jpeg)/pic8686534.jpg"
+    ],
+    "photoSource": "https://boardgamegeek.com/boardgame/438465"
+  },
+  "tacta": {
+    "players": "2 a 6",
+    "minutes": 20,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e5347_341034.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/0ec42_343234.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/729bd_343235.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/c4715_343236.jpg"
+    ]
+  },
+  "tag-team": {
+    "players": "2",
+    "minutes": 10,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d4c61_347061.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/38bcc_347062.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7ab11_347063.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/9783d_347064.jpg"
+    ]
+  },
+  "that-sound-game": {
+    "players": "4 a 99",
+    "minutes": 60,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/72de4_251942.jpg",
+      "https://cf.geekdo-images.com/iKDqcacVLxfmnuuO7OGSEA__original/img/sUYMcY3nV42dpMjo4nyJr_3lo8o=/0x0/filters:format(png)/pic8613179.png",
+      "https://cf.geekdo-images.com/ZL53dd0IODJdWeVVedapUw__original/img/iccV41NpXJlGXnMI-xxZ_sIf-HM=/0x0/filters:format(png)/pic8613074.png"
+    ],
+    "photoSource": "https://boardgamegeek.com/boardgame/367601"
+  },
+  "thunder-road-vendetta": {
+    "players": "2 a 4",
+    "minutes": 75,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/667ab_349099.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/32857_349100.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/af0e6_349101.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/c1bd4_349102.jpg"
+    ]
+  },
+  "ticket-to-ride": {
+    "players": "2 a 5",
+    "minutes": 45,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/99fd8_332002.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/0dcc4_332003.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/033e4_332004.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/a86c9_347748.jpg"
+    ]
+  },
+  "treasure-island": {
+    "players": "2 a 5",
+    "minutes": 45,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/1d1ec_154147.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f5707_154148.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f4944_154149.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/adbd4_252153.jpg"
+    ]
+  },
+  "tzolk-in-the-mayan-calendar": {
+    "players": "2 a 4",
+    "minutes": 90,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/b9798_326163.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/02c4b_326164.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/9d968_326165.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/35f4d_326166.jpg"
+    ]
+  },
+  "unconscious-mind": {
+    "players": "1 a 4",
+    "minutes": 120,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ed55c_298062.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/26196_350700.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/7dc8d_350701.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/fc042_350702.jpg"
+    ]
+  },
+  "verdant": {
+    "players": "1 a 5",
+    "minutes": 60,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/12b24_357404.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/5c562_357405.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ee093_357406.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/1b665_357407.jpg"
+    ]
+  },
+  "wandering-towers": {
+    "players": "2 a 6",
+    "minutes": 30,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ed9ae_334477.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e7f9f_334933.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/a6396_334934.jpg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/4266e_335036.jpg"
+    ]
+  },
+  "whoosh-bounty-hunters": {
+    "players": "2 a 8",
+    "minutes": 10,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/e4a06_102668.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/dc88d_102669.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/1a851_102670.png",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/ce2d1_155150.jpg"
+    ]
+  },
+  "yokohama": {
+    "players": "2 a 4",
+    "minutes": 90,
+    "photos": [
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/d40c7_260886.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/f34c6_260887.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/44af8_260888.jpeg",
+      "https://storage.googleapis.com/ludopedia-imagens-jogo/36c70_264014.jpg"
+    ]
+  }
+}

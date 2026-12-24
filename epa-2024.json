@@ -1,0 +1,939 @@
+{
+  "year": 2024,
+  "title": "EPA 2024",
+  "intro": "Resultados oficiais da edição de 2024.",
+  "status": "published",
+  "historyVersion": 1,
+  "categories": [
+    {
+      "id": "melhor-jogo-de-economia-do-ano",
+      "name": "Melhor jogo de economia do ano!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "altiplano",
+          "name": "Altiplano",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/15189.jpg",
+          "source": "https://ludopedia.com.br/jogo/altiplano",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "as-viagens-de-marco-polo",
+          "name": "As Viagens de Marco Polo",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/7333.jpg",
+          "source": "https://ludopedia.com.br/jogo/the-voyages-of-marco-polo",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": false
+        },
+        {
+          "id": "la-granja-deluxe-master-set",
+          "name": "La Granja: Deluxe Master Set",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/32873.jpg",
+          "source": "https://ludopedia.com.br/jogo/la-granja-deluxe-master-set",
+          "historicalVotes": 6,
+          "historicalPercent": 75,
+          "historicalWinner": true
+        },
+        {
+          "id": "mombasa",
+          "name": "Mombasa",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/8424.jpg",
+          "source": "https://ludopedia.com.br/jogo/mombasa",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-familia-do-ano",
+      "name": "Melhor jogo família do ano!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "azul-mestre-chocolatier",
+          "name": "Azul Mestre Chocolatier",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/36126.jpg",
+          "source": "https://ludopedia.com.br/jogo/azul-master-chocolatier",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "codigo-secreto",
+          "name": "Código Secreto",
+          "description": "",
+          "image": "https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__original/img/Id-jjIer_61ZbvI2_RVRCeBZFY4=/0x0/filters:format(jpeg)/pic8907965.jpg",
+          "source": "https://boardgamegeek.com/boardgame/178900",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": true
+        },
+        {
+          "id": "e-top-variedades",
+          "name": "É top! Variedades",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/31739.jpg",
+          "source": "https://ludopedia.com.br/jogo/e-top-variedades",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": true
+        },
+        {
+          "id": "palpite-certo",
+          "name": "Palpite certo",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/61381.jpg",
+          "source": "https://ludopedia.com.br/jogo/palpite-certo",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": true
+        },
+        {
+          "id": "salada-de-pontos",
+          "name": "Salada de Pontos",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/22349.jpg",
+          "source": "https://ludopedia.com.br/jogo/point-salad",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-em-grupos-do-ano",
+      "name": "Melhor jogo em grupos do ano!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "codigo-secreto",
+          "name": "Código Secreto",
+          "description": "",
+          "image": "https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__original/img/Id-jjIer_61ZbvI2_RVRCeBZFY4=/0x0/filters:format(jpeg)/pic8907965.jpg",
+          "source": "https://boardgamegeek.com/boardgame/178900",
+          "historicalVotes": 3,
+          "historicalPercent": 37.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "decrypto",
+          "name": "Decrypto",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/14553.jpg",
+          "source": "https://ludopedia.com.br/jogo/decrypto",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "perfil-express-filmes-e-series",
+          "name": "Perfil Express - Filmes e séries",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/46856.jpg",
+          "source": "https://ludopedia.com.br/jogo/perfil-express-filmes-e-series",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "unmatched",
+          "name": "Unmatched",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/21686.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-battle-of-legends-volume-1",
+          "historicalVotes": 4,
+          "historicalPercent": 50,
+          "historicalWinner": true
+        },
+        {
+          "id": "times-up-party",
+          "name": "Time's up! Party",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/41162.jpg",
+          "source": "https://ludopedia.com.br/jogo/time-s-up-party",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-de-blefe-do-ano",
+      "name": "Melhor jogo de Blefe do ano!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "cabo",
+          "name": "Cabo",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/76254.jpg",
+          "source": "https://ludopedia.com.br/jogo/cabo",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "spicy",
+          "name": "Spicy",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25219.jpg",
+          "source": "https://ludopedia.com.br/jogo/spicy",
+          "historicalVotes": 6,
+          "historicalPercent": 75,
+          "historicalWinner": true
+        },
+        {
+          "id": "mascarade-2nd-edition",
+          "name": "Mascarade 2nd Edition",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/35149.jpg",
+          "source": "https://ludopedia.com.br/jogo/mascarade-second-edition",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "sheriff-of-nottingham-2-edicao",
+          "name": "Sheriff of Nottingham (2ª Edição)",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/24699.jpg",
+          "source": "https://ludopedia.com.br/jogo/sheriff-of-nottingham-2nd-edition",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": false
+        },
+        {
+          "id": "skull",
+          "name": "Skull",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/9637.jpg",
+          "source": "https://ludopedia.com.br/jogo/skull",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-de-vaza-do-ano",
+      "name": "Melhor jogo de Vaza do ano!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "os-pilares-da-terra-o-jogo-de-cartas",
+          "name": "Os Pilares da Terra: O Jogo de Cartas",
+          "description": "",
+          "image": "https://cf.geekdo-images.com/R6FR8BKl_RAEKRehB-gMXw__original/img/jvjTNYS-UFzykpOSo2AqyGbLzbQ=/0x0/filters:format(jpeg)/pic806588.jpg",
+          "source": "https://boardgamegeek.com/boardgame/67593",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "pescado-novo",
+          "name": "Pescado Novo",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/45186.jpg",
+          "source": "https://ludopedia.com.br/jogo/pescado-novo",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "rebel-princess",
+          "name": "Rebel Princess",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56624.jpg",
+          "source": "https://ludopedia.com.br/jogo/rebel-princess",
+          "historicalVotes": 7,
+          "historicalPercent": 87.5,
+          "historicalWinner": true
+        },
+        {
+          "id": "stonks",
+          "name": "Stonks",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/52442.jpg",
+          "source": "https://ludopedia.com.br/jogo/stonks",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "spicy",
+          "name": "Spicy",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25219.jpg",
+          "source": "https://ludopedia.com.br/jogo/spicy",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "premio-pedoca-games",
+      "name": "Prêmio Pedoca Games!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "pescado-novo",
+          "name": "Pescado Novo",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/45186.jpg",
+          "source": "https://ludopedia.com.br/jogo/pescado-novo",
+          "historicalVotes": 4,
+          "historicalPercent": 50,
+          "historicalWinner": true
+        },
+        {
+          "id": "rebel-princess",
+          "name": "Rebel Princess",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56624.jpg",
+          "source": "https://ludopedia.com.br/jogo/rebel-princess",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": false
+        },
+        {
+          "id": "sheriff-of-nottingham-2-edicao",
+          "name": "Sheriff of Nottingham (2ª Edição)",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/24699.jpg",
+          "source": "https://ludopedia.com.br/jogo/sheriff-of-nottingham-2nd-edition",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": false
+        },
+        {
+          "id": "startups",
+          "name": "Startups",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/14770.jpg",
+          "source": "https://ludopedia.com.br/jogo/startups",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "spicy",
+          "name": "Spicy",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25219.jpg",
+          "source": "https://ludopedia.com.br/jogo/spicy",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "jogo-que-nao-davamos-nada-mas-surpreendeu",
+      "name": "Jogo que não dávamos nada, mas surpreendeu!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "7-wonders-arquitetos",
+          "name": "7 Wonders Arquitetos",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/32808.jpg",
+          "source": "https://ludopedia.com.br/jogo/7-wonders-architects",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": false
+        },
+        {
+          "id": "e-top-variedades",
+          "name": "É top! Variedades",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/31739.jpg",
+          "source": "https://ludopedia.com.br/jogo/e-top-variedades",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "civilization-um-novo-amanhecer",
+          "name": "Civilization - Um novo amanhecer",
+          "description": "",
+          "image": "https://cf.geekdo-images.com/S0GM2Mxfh8Tmvsdeog0W0g__original/img/VAuHAXQZXWYFXlwbPqbwmmiSv_w=/0x0/filters:format(jpeg)/pic3764168.jpg",
+          "source": "https://boardgamegeek.com/boardgame/233247",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "century-maravilhas-do-oriente",
+          "name": "Century Maravilhas do Oriente",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/16669.jpg",
+          "source": "https://ludopedia.com.br/jogo/century-eastern-wonders",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "fornalha",
+          "name": "Fornalha",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25643.jpg",
+          "source": "https://ludopedia.com.br/jogo/furnace",
+          "historicalVotes": 4,
+          "historicalPercent": 50,
+          "historicalWinner": true
+        },
+        {
+          "id": "innovation",
+          "name": "Innovation",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/1078.jpg",
+          "source": "https://ludopedia.com.br/jogo/innovation",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-para-duas-pessoas",
+      "name": "Melhor jogo para duas pessoas!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "azul-mestre-chocolatier",
+          "name": "Azul Mestre Chocolatier",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/36126.jpg",
+          "source": "https://ludopedia.com.br/jogo/azul-master-chocolatier",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "camisa-12",
+          "name": "Camisa 12",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/12717.jpg",
+          "source": "https://ludopedia.com.br/jogo/camisa-12",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "district-noir",
+          "name": "District Noir",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/42394.jpg",
+          "source": "https://ludopedia.com.br/jogo/district-noir",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "radlands",
+          "name": "Radlands",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/29054.jpg",
+          "source": "https://ludopedia.com.br/jogo/radlands",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "sonar",
+          "name": "Sonar",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/14669.jpg",
+          "source": "https://ludopedia.com.br/jogo/sonar",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "unmatched",
+          "name": "Unmatched",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/21686.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-battle-of-legends-volume-1",
+          "historicalVotes": 6,
+          "historicalPercent": 75,
+          "historicalWinner": true
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-de-controle-de-area-do-ano",
+      "name": "Melhor jogo de controle de área do ano!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "ankh-deuses-do-egito",
+          "name": "Ankh - Deuses do Egito",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/22852.jpg",
+          "source": "https://ludopedia.com.br/jogo/ankh-gods-of-egypt",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "civilization-um-novo-amanhecer",
+          "name": "Civilization - Um novo amanhecer",
+          "description": "",
+          "image": "https://cf.geekdo-images.com/S0GM2Mxfh8Tmvsdeog0W0g__original/img/VAuHAXQZXWYFXlwbPqbwmmiSv_w=/0x0/filters:format(jpeg)/pic3764168.jpg",
+          "source": "https://boardgamegeek.com/boardgame/233247",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "hansa-teutonica-big-box",
+          "name": "Hansa Teutonica - Big Box",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/24553.jpg",
+          "source": "https://ludopedia.com.br/jogo/hansa-teutonica-big-box",
+          "historicalVotes": 4,
+          "historicalPercent": 50,
+          "historicalWinner": true
+        },
+        {
+          "id": "new-york-1901",
+          "name": "New York 1901",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/8101.jpg",
+          "source": "https://ludopedia.com.br/jogo/new-york-1901",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "tiranos-da-umbreterna",
+          "name": "Tiranos da Umbreterna",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/9611.jpg",
+          "source": "https://ludopedia.com.br/jogo/tyrants-of-the-underdark",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "small-world-of-warcraft",
+          "name": "Small World of Warcraft",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25258.jpg",
+          "source": "https://ludopedia.com.br/jogo/small-world-of-warcraft",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-de-dados-do-ano",
+      "name": "Melhor jogo de dados do ano!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "as-viagens-de-marco-polo",
+          "name": "As Viagens de Marco Polo",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/7333.jpg",
+          "source": "https://ludopedia.com.br/jogo/the-voyages-of-marco-polo",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": false
+        },
+        {
+          "id": "la-granja-deluxe-master-set",
+          "name": "La Granja: Deluxe Master Set",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/32873.jpg",
+          "source": "https://ludopedia.com.br/jogo/la-granja-deluxe-master-set",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": false
+        },
+        {
+          "id": "space-cantina",
+          "name": "Space Cantina",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/9678.jpg",
+          "source": "https://ludopedia.com.br/jogo/space-cantina",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "quarriors",
+          "name": "Quarriors",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/112.jpg",
+          "source": "https://ludopedia.com.br/jogo/quarriors",
+          "historicalVotes": 3,
+          "historicalPercent": 37.5,
+          "historicalWinner": true
+        },
+        {
+          "id": "the-red-cathedral",
+          "name": "The Red Cathedral",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25605.jpg",
+          "source": "https://ludopedia.com.br/jogo/the-red-cathedral",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "pior-jogo-do-ano",
+      "name": "Pior jogo do ano",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "a-lenda-da-princesa",
+          "name": "A Lenda da Princesa",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/16841.jpg",
+          "source": "https://ludopedia.com.br/jogo/tofu-kingdom",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "animix",
+          "name": "Animix",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/26508.jpg",
+          "source": "https://ludopedia.com.br/jogo/animix",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "century-o-novo-mundo",
+          "name": "Century - O Novo Mundo",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/21191.jpg",
+          "source": "https://ludopedia.com.br/jogo/century-a-new-world",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "northgard",
+          "name": "Northgard",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25364.jpg",
+          "source": "https://ludopedia.com.br/jogo/northgard-uncharted-lands",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": true
+        },
+        {
+          "id": "red-rising",
+          "name": "Red Rising",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/29115.jpg",
+          "source": "https://ludopedia.com.br/jogo/red-rising",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": true
+        },
+        {
+          "id": "tiny-epic-pirates",
+          "name": "Tiny Epic Pirates",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/24784.jpg",
+          "source": "https://ludopedia.com.br/jogo/tiny-epic-pirates",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": true
+        }
+      ]
+    },
+    {
+      "id": "melhor-jogo-abstrato-do-ano",
+      "name": "Melhor jogo Abstrato do ano!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "cascadia",
+          "name": "Cascadia",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25894.jpg",
+          "source": "https://ludopedia.com.br/jogo/cascadia",
+          "historicalVotes": 3,
+          "historicalPercent": 37.5,
+          "historicalWinner": true
+        },
+        {
+          "id": "coatl",
+          "name": "Coatl",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25840.jpg",
+          "source": "https://ludopedia.com.br/jogo/coatl",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "harmonies",
+          "name": "Harmonies",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/63306.jpg",
+          "source": "https://ludopedia.com.br/jogo/harmonies",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": false
+        },
+        {
+          "id": "mandala-stones",
+          "name": "Mandala Stones",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/31497.jpg",
+          "source": "https://ludopedia.com.br/jogo/mandala-stones",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "nova-luna",
+          "name": "Nova luna",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/23031.jpg",
+          "source": "https://ludopedia.com.br/jogo/nova-luna",
+          "historicalVotes": 3,
+          "historicalPercent": 37.5,
+          "historicalWinner": true
+        }
+      ]
+    },
+    {
+      "id": "jogo-mais-bonito-do-ano",
+      "name": "Jogo mais bonito do ano!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "ankh-deuses-do-egito",
+          "name": "Ankh - Deuses do Egito",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/22852.jpg",
+          "source": "https://ludopedia.com.br/jogo/ankh-gods-of-egypt",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": false
+        },
+        {
+          "id": "harmonies",
+          "name": "Harmonies",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/63306.jpg",
+          "source": "https://ludopedia.com.br/jogo/harmonies",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "honey-buzz",
+          "name": "Honey Buzz",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/22650.jpg",
+          "source": "https://ludopedia.com.br/jogo/honey-buzz",
+          "historicalVotes": 3,
+          "historicalPercent": 37.5,
+          "historicalWinner": true
+        },
+        {
+          "id": "la-granja-deluxe-master-set",
+          "name": "La Granja: Deluxe Master Set",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/32873.jpg",
+          "source": "https://ludopedia.com.br/jogo/la-granja-deluxe-master-set",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "unmatched",
+          "name": "Unmatched",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/21686.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-battle-of-legends-volume-1",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "world-wonders",
+          "name": "World Wonders",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/36707.jpg",
+          "source": "https://ludopedia.com.br/jogo/world-wonders",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-card-game-do-ano",
+      "name": "Melhor Card Game do ano!",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "clank",
+          "name": "Clank!",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/11178.jpg",
+          "source": "https://ludopedia.com.br/jogo/clank-a-deck-building-adventure",
+          "historicalVotes": 4,
+          "historicalPercent": 50,
+          "historicalWinner": true
+        },
+        {
+          "id": "innovation",
+          "name": "Innovation",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/1078.jpg",
+          "source": "https://ludopedia.com.br/jogo/innovation",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "maskmen",
+          "name": "Maskmen",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/12103.jpg",
+          "source": "https://ludopedia.com.br/jogo/maskmen",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "salada-de-pontos",
+          "name": "Salada de Pontos",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/22349.jpg",
+          "source": "https://ludopedia.com.br/jogo/point-salad",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "spicy",
+          "name": "Spicy",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25219.jpg",
+          "source": "https://ludopedia.com.br/jogo/spicy",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "trio",
+          "name": "Trio",
+          "description": "",
+          "image": "https://cf.geekdo-images.com/d9F0ZDqcN3J7J92WckyraQ__original/img/3OAIArHm3Z_j5bAJeJlU5LKQie0=/0x0/filters:format(jpeg)/pic7605785.jpg",
+          "source": "https://boardgamegeek.com/boardgame/352515",
+          "historicalVotes": 2,
+          "historicalPercent": 25,
+          "historicalWinner": false
+        }
+      ]
+    },
+    {
+      "id": "melhor-boardgame-de-2024",
+      "name": "Melhor Boardgame de 2024",
+      "description": "",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "caverna-the-cave-farmers",
+          "name": "Caverna: The Cave Farmers",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/1860.jpg",
+          "source": "https://ludopedia.com.br/jogo/caverna-the-cave-farmers",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        },
+        {
+          "id": "clank",
+          "name": "Clank!",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/11178.jpg",
+          "source": "https://ludopedia.com.br/jogo/clank-a-deck-building-adventure",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "honey-buzz",
+          "name": "Honey Buzz",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/22650.jpg",
+          "source": "https://ludopedia.com.br/jogo/honey-buzz",
+          "historicalVotes": 1,
+          "historicalPercent": 12.5,
+          "historicalWinner": false
+        },
+        {
+          "id": "la-granja-deluxe-master-set",
+          "name": "La Granja: Deluxe Master Set",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/32873.jpg",
+          "source": "https://ludopedia.com.br/jogo/la-granja-deluxe-master-set",
+          "historicalVotes": 3,
+          "historicalPercent": 37.5,
+          "historicalWinner": true
+        },
+        {
+          "id": "unmatched",
+          "name": "Unmatched",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/21686.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-battle-of-legends-volume-1",
+          "historicalVotes": 3,
+          "historicalPercent": 37.5,
+          "historicalWinner": true
+        },
+        {
+          "id": "world-wonders",
+          "name": "World Wonders",
+          "description": "",
+          "image": "https://storage.googleapis.com/ludopedia-capas/36707.jpg",
+          "source": "https://ludopedia.com.br/jogo/world-wonders",
+          "historicalVotes": 0,
+          "historicalPercent": 0,
+          "historicalWinner": false
+        }
+      ]
+    }
+  ]
+}

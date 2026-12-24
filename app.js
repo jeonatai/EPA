@@ -8,11 +8,14 @@ const voteCount=value=>value+' '+(value===1?'voto':'votos');
 const percentLabel=value=>value.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
 const formatDate=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',dateStyle:'short',timeStyle:'short'});
 const dialog=$('dialog');
+const photoDialog=$('photo-dialog');
 const filePreview=location.protocol==='file:';
 const linkedYear=Number(new URLSearchParams(location.search).get('edicao'));
 let data,selectedYear=linkedYear,draft,mode='login',observer,noticeTimer,transitionTimer;
 let pendingVote=null,voting=false,dirty=false,uploading=false,saving=false;
 let usersRequest=0;
+let dragged=null;
+let gallery=null;
 const edition=()=>data.editions.find(doc=>doc.year===selectedYear);
 const feedback=message=>{$('dialog-feedback').textContent=message||'';};
 function notice(message){
@@ -31,6 +34,7 @@ async function refresh(){
   data=await request('state');
   if(!edition()){
     selectedYear=(data.editions.find(doc=>doc.viewStatus==='open') ??
+      data.editions.find(doc=>doc.year===2026 && doc.categories.length) ??
       data.editions.find(doc=>doc.viewStatus==='published') ?? data.editions[0]).year;
   }
   render();
@@ -42,14 +46,16 @@ async function refresh(){
 }
 function renderResult(result){
   if(result?.historical){
+    const score=game=>percentLabel(game.percent)+(result.counted?' · '+voteCount(game.votes):'');
     const winners=result.winners.map(game=>'<li>'+gameCover(game)+'<div><strong>'+esc(game.name)+
-      '</strong><span>'+percentLabel(game.percent)+'</span></div></li>').join('');
+      '</strong><span>'+score(game)+'</span></div></li>').join('');
     const official=result.historicalResult?'<p>'+esc(result.historicalResult)+'</p>':'';
     const ranking=result.ranking.map(game=>'<li><div class="ranking-game">'+gameCover(game)+
-      '<span>'+esc(game.name)+'</span></div><strong>'+percentLabel(game.percent)+'</strong></li>').join('');
-    const label=result.winners.length>1?'Vencedores oficiais':'Vencedor oficial';
+      '<span>'+esc(game.name)+'</span></div><strong>'+score(game)+'</strong></li>').join('');
+    const label=result.winners.length>1?'Empate em primeiro lugar':'Vencedor oficial';
+    const total=result.counted?' · '+result.totalVotes+(result.totalVotes===1?' resposta':' respostas'):'';
     return '<div class="result result-tally">'+(winners?'<strong>'+label+'</strong><ul class="winners">'+winners+'</ul>':'')+
-      official+'<details class="ranking"><summary>Ver classificação oficial</summary><ul>'+ranking+'</ul></details></div>';
+      official+'<details class="ranking"><summary>Ver classificação oficial'+total+'</summary><ul>'+ranking+'</ul></details></div>';
   }
   if(result?.historicalResult){
     return '<p class="result"><strong>Resultado oficial</strong> · '+esc(result.historicalResult)+'</p>';
@@ -59,30 +65,103 @@ function renderResult(result){
   const winners=result.winners.map(game=>'<li>'+
     (game.image?'<img src="'+esc(game.image)+'" alt="" loading="lazy">':'')+
     '<div><strong>'+esc(game.name)+'</strong><span>'+voteCount(game.votes)+'</span></div></li>').join('');
-  const ranking=result.ranking.map(game=>'<li><span>'+esc(game.name)+'</span><strong>'+voteCount(game.votes)+'</strong></li>').join('');
+  const ranking=result.ranking.map(game=>'<li><div class="ranking-game">'+gameCover(game)+'<span>'+esc(game.name)+
+    '</span></div><strong>'+voteCount(game.votes)+'</strong></li>').join('');
   return '<div class="result result-tally"><strong>'+label+'</strong><ul class="winners">'+winners+'</ul>'+
     '<details class="ranking"><summary>Ver apuração · '+voteCount(result.totalVotes)+'</summary><ul>'+ranking+'</ul></details></div>';
 }
 function gameCover(game){
   return game.image?'<img src="'+esc(game.image)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'';
 }
+function coverFrame(game,large=false){
+  return '<span class="cover-frame game-placeholder">'+(game.image?'<img loading="'+(large?'eager':'lazy')+'" decoding="async" src="'+
+    esc(game.image)+'" alt="'+(large?'Capa de '+esc(game.name):'')+'" referrerpolicy="no-referrer">':'')+'</span>';
+}
+function galleryControls(){
+  return '<div class="gallery-controls"><button class="outline gallery-prev" type="button" data-gallery-step="-1" aria-label="Foto anterior">‹</button>'+
+    '<span class="gallery-position" aria-live="polite" aria-atomic="true"></span>'+
+    '<button class="outline gallery-next" type="button" data-gallery-step="1" aria-label="Próxima foto">›</button></div>';
+}
+function galleryMarkup(expanded=false){
+  const frame='<div class="gallery-frame"><img alt="" referrerpolicy="no-referrer" decoding="async"></div>';
+  const expand=expanded?'':'<button class="outline gallery-expand" type="button" data-expand-photo aria-label="Ampliar foto" title="Ampliar foto"><span aria-hidden="true"></span></button>';
+  return '<div class="gallery" aria-label="Fotos de '+esc(gallery.name)+'">'+frame+expand+
+    (gallery.photos.length>1?galleryControls():'')+'</div>';
+}
+function renderGallery(){
+  if(!gallery) return;
+  const {photos,index,name,hasCover}=gallery;
+  for(const root of [$('game-carousel'),$('expanded-gallery')]){
+    const image=root?.querySelector('img');
+    if(!image) continue;
+    const url=photos[index];
+    if(image.getAttribute('src')!==url){
+      image.hidden=false;
+      image.src=url;
+    }
+    image.alt=hasCover&&index===0?'Capa de '+name:'Foto '+(index+1)+' de '+name;
+    const count=root.querySelector('.gallery-position');
+    if(count) count.textContent=(index+1)+' de '+photos.length;
+  }
+}
+function moveGallery(step){
+  if(!gallery) return;
+  gallery.index=(gallery.index+step+gallery.photos.length)%gallery.photos.length;
+  renderGallery();
+}
+function activateGallery(event){
+  const step=event.target.closest('[data-gallery-step]');
+  if(step) moveGallery(Number(step.dataset.galleryStep));
+  if(event.target.closest('[data-expand-photo]')&&gallery){
+    $('photo-dialog-title').textContent=gallery.name;
+    $('expanded-gallery').innerHTML=galleryMarkup(true);
+    renderGallery();
+    photoDialog.showModal();
+  }
+}
+function handleGalleryKeys(event){
+  if(!gallery||!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  if(event.currentTarget===dialog&&!event.target.closest('#game-carousel')) return;
+  event.preventDefault();
+  moveGallery(event.key==='ArrowLeft'?-1:1);
+}
+for(const element of [dialog,photoDialog]){
+  element.addEventListener('click',activateGallery);
+  element.addEventListener('keydown',handleGalleryKeys);
+}
+photoDialog.addEventListener('close',()=>{$('expanded-gallery').replaceChildren();});
+document.addEventListener('error',event=>{
+  if(event.target.matches?.('img')) event.target.hidden=true;
+},true);
+function animateSections(){
+  observer?.disconnect();
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      entry.target.classList.toggle('in-view',entry.isIntersecting);
+      entry.target.classList.add('scroll-animated');
+    }
+  },{rootMargin:'-24px 0px -24px 0px',threshold:0});
+  document.querySelectorAll('.category-heading,.game,.result,.archive-card').forEach(element=>observer.observe(element));
+}
 function render(){
   const doc=edition();
   const status=doc.viewStatus;
   const open=status==='open';
   const published=status==='published';
+  const nominees=!published&&doc.categories.length>0&&(open||doc.year===2026);
   $('brand-year').textContent=doc.year;
   $('current-year').textContent=doc.year;
   const standardTitle=doc.title==='EPA '+doc.year;
   $('title').classList.toggle('custom-title',!standardTitle);
   $('title').innerHTML=standardTitle?'EPA <em>'+doc.year+'</em>':esc(doc.title);
   document.title=doc.title+' | Jogos de Tabuleiro';
-  $('intro').textContent=open?doc.intro:published?'Confira os resultados desta edição.':'Veja os resultados das edições publicadas.';
+  $('intro').textContent=nominees?doc.intro:published?'Confira os resultados desta edição.':'Veja os resultados das edições publicadas.';
   $('status').textContent=labels[status];
   $('status').dataset.status=status;
-  $('edition-link').textContent=open?'Votação':'Resultados';
-  $('edition-action').textContent=open?'Ir para votação':'Ver resultados';
-  $('category-title').textContent=open?'Categorias de votação':'Resultados';
+  $('edition-link').textContent=open?'Votação':nominees?'Indicados':'Resultados';
+  $('edition-action').textContent=open?'Ir para votação':nominees?'Ver indicados':'Ver resultados';
+  $('category-title').textContent=open?'Categorias de votação':nominees?'Jogos indicados':'Resultados';
   $('account').textContent=data.user?'Minha conta':'Entrar';
   $('account').disabled=filePreview;
   $('year').disabled=false;
@@ -102,33 +181,26 @@ function render(){
   progress.innerHTML=progress.hidden?'':'<strong>'+completed+' de '+doc.categories.length+
     ' categorias votadas</strong><progress aria-label="Progresso da votação" value="'+completed+'" max="'+doc.categories.length+'"></progress>';
   $('categories').setAttribute('aria-busy','false');
-  const cards=status==='closed'?[]:doc.categories.map((category,index)=>{
-    const symbol=['✦','◆','✺'][index%3];
-    const heading='<div class="category-heading"><span class="category-mark" aria-hidden="true">'+symbol+
-      '</span><div><h3>'+esc(category.name)+'</h3>'+(category.description?'<p>'+esc(category.description)+'</p>':'')+'</div></div>';
-    if(published) return '<section class="category">'+heading+renderResult(results.get(category.id))+'</section>';
+  const cards=!nominees&&!published?[]:doc.categories.map(category=>{
+    const heading='<div class="category-heading"><div><h3>'+esc(category.name)+'</h3>'+(category.description?'<p>'+esc(category.description)+'</p>':'')+'</div></div>';
+    if(published) return '<section class="category" id="categoria-'+esc(category.id)+'">'+heading+renderResult(results.get(category.id))+'</section>';
     const gameCards=category.games.map(game=>{
       const chosen=choices.get(category.id)===game.id;
-      const voteButton='<button class="'+(choices.has(category.id)?'outline':'primary')+'" type="button" data-category="'+esc(category.id)+
-        '" data-game="'+esc(game.id)+'">'+(data.user?(choices.has(category.id)?'Trocar voto':'Votar'):'Entrar para votar')+'</button>';
-      return '<article class="game '+(chosen?'selected':'')+'">'+
-        (game.image?'<img class="game-image" loading="lazy" decoding="async" src="'+esc(game.image)+'" alt="">':
-          '<div class="game-image game-placeholder" aria-hidden="true"></div>')+
-        '<div class="game-copy"><h4>'+esc(game.name)+'</h4>'+(game.description?'<p>'+esc(game.description)+'</p>':'')+
-        '<div class="game-actions">'+
-        (chosen?'<p class="chosen" tabindex="-1" data-choice="'+esc(category.id)+'">✓ Seu voto</p>':voteButton)+'</div></div></article>';
+      return '<button class="game '+(chosen?'selected':'')+'" type="button" data-category="'+esc(category.id)+
+        '" data-game="'+esc(game.id)+'"'+(chosen?' data-choice="'+esc(category.id)+'"':'')+'>'+
+        coverFrame(game)+'<span class="game-copy"><strong>'+esc(game.name)+'</strong>'+
+        '<span class="game-status">'+(chosen?'Seu voto':'Ver jogo')+'</span></span></button>';
     }).join('');
-    return '<section class="category">'+heading+'<div class="game-grid">'+gameCards+'</div></section>';
+    return '<section class="category" id="categoria-'+esc(category.id)+'">'+heading+'<div class="game-grid">'+gameCards+'</div></section>';
   });
   const opensLater=doc.status==='scheduled'&&doc.opensAt>data.serverTime;
   const emptyMessage=opensLater?'A votação abre em '+formatDate.format(doc.opensAt)+' (UTC−03).':open?
     'Esta edição ainda não tem categorias publicadas.':'Esta edição ainda não tem resultados publicados.';
-  $('categories').innerHTML=cards.join('')||'<p class="empty">'+esc(emptyMessage)+'</p>';
-  observer?.disconnect();
-  if('IntersectionObserver' in window){
-    observer=new IntersectionObserver(entries=>{for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target);}}, {threshold:.12});
-    document.querySelectorAll('.category,.archive-card').forEach(element=>observer.observe(element));
-  }
+  $('categories').innerHTML=cards.length?(opensLater?'<p class="empty opens-later">'+esc(emptyMessage)+'</p>':'')+cards.join(''):'<p class="empty">'+esc(emptyMessage)+'</p>';
+  const categoryIndex=$('category-index');
+  categoryIndex.hidden=(!nominees&&!published)||!doc.categories.length;
+  $('category-links').innerHTML=categoryIndex.hidden?'':doc.categories.map(category=>'<a href="#categoria-'+esc(category.id)+'">'+esc(category.name)+'</a>').join('');
+  animateSections();
 }
 function choose(year,scroll=false){
   selectedYear=year;
@@ -147,8 +219,38 @@ function show(title,html){
   $('dialog-body').innerHTML=html;
   feedback('');
   if(!dialog.open) dialog.showModal();
+  dialog.scrollTop=0;
   const firstField=$('dialog-body').querySelector('input:not([type="file"]), select, button, textarea');
   firstField?.focus({preventScroll:true});
+}
+function reviewGame(selection){
+  const {year,category,game}=selection;
+  const doc=data.editions.find(item=>item.year===year);
+  const group=doc?.categories.find(item=>item.id===category);
+  const nominee=group?.games.find(item=>item.id===game);
+  if(!nominee) return false;
+  const media=year===2026?data.media2026?.[nominee.source?.split('/').at(-1)]:null;
+  const photos=[...new Set([nominee.image,...(media?.photos??[])].filter(Boolean))];
+  gallery=photos.length?{photos,index:0,name:nominee.name,hasCover:Boolean(nominee.image)}:null;
+  const imageArea=gallery?'<div id="game-carousel">'+galleryMarkup()+'</div>':coverFrame(nominee,true);
+  const stats=media?'<dl class="game-facts"><div><dt>Jogadores</dt><dd>'+esc(media.players)+'</dd></div>'+
+    '<div><dt>Duração estimada</dt><dd>'+esc(media.minutes)+' min</dd></div></dl>':'';
+  const chosen=data.votes.some(v=>v.year===year&&v.category===category&&v.game===game);
+  const canVote=doc.viewStatus==='open'&&!chosen;
+  const source=nominee.source?'<div class="game-sources"><a class="game-source" href="'+esc(nominee.source)+'" target="_blank" rel="noopener noreferrer">'+
+    (nominee.source.includes('ludopedia.com.br')?'Ludopedia':'BoardGameGeek')+'</a>'+
+    (media?.photoSource?'<a class="game-source" href="'+esc(media.photoSource)+'" target="_blank" rel="noopener noreferrer">Fotos no BGG</a>':'')+'</div>':'';
+  const action=canVote?(data.user?
+    '<form id="vote-form"><button class="primary" type="submit">Confirmar voto</button></form>':
+    '<button type="button" class="primary" data-action="vote-login">Entrar para votar</button>'):
+    '<p class="muted">'+(chosen?'Seu voto nesta categoria':'Votação fechada')+'</p>';
+  show(nominee.name,'<article class="game-review">'+imageArea+
+    '<div class="game-review-copy"><p class="eyebrow">'+esc(group.name)+'</p>'+
+    stats+'<p>'+esc(nominee.description||'Resumo ainda não cadastrado.')+'</p>'+source+action+'</div></article>');
+  renderGallery();
+  pendingVote=selection;
+  dialog.querySelector('.dialog-top button').focus({preventScroll:true});
+  return true;
 }
 function account(){
   if(!data) return;
@@ -245,34 +347,44 @@ function admin(year=data.editions[0].year){
   const {viewStatus,...source}=data.editions.find(e=>e.year===year)||{year,title:'EPA '+year,intro:'',status:'closed',categories:[],revision:0};
   draft=structuredClone(source);
   dirty=false;
-  adminRender();
+  adminRender(null,false);
 }
-function adminRender(focusPath){
+function adminRender(focusPath,preserve=true){
   const scroll=dialog.scrollTop;
+  const expanded=new Set(preserve?[...dialog.querySelectorAll('details[data-sort-key][open]')].map(item=>item.dataset.sortKey):[]);
+  const openFor=key=>expanded.has(key)?' open':'';
   const options=data.editions.map(e=>'<option value="'+e.year+'" '+(e.year===draft.year?'selected':'')+'>'+esc(e.title)+'</option>').join('');
   const title='<div class="profile-actions"><label>Editar edição<select id="admin-year">'+options+(data.editions.some(e=>e.year===draft.year)?'':'<option selected>'+draft.year+'</option>')+'</select></label>'+button('new-year','Nova edição')+
     (data.canManageUsers?button('registered-users','Usuários cadastrados'):'')+button('profile','Minha conta')+'</div>';
   const groups=draft.categories.map((c,i)=>{
     const path='categories.'+i;
+    const categoryKey=c.id;
     const games=c.games.map((g,j)=>{
       const gp=path+'.games.'+j;
-      return '<fieldset class="fields admin-game"><legend>'+esc(g.name||'Novo jogo')+'</legend>'+field('Nome do jogo',gp+'.name',g.name,130,true)+field('Descrição',gp+'.description',g.description,400)+
+      const gameKey=c.id+'/'+g.id;
+      return '<details class="admin-game admin-sort-item" data-sort-key="'+esc(gameKey)+'" data-position="'+j+'"'+openFor(gameKey)+'>'+
+        '<summary draggable="true" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"><span>'+esc(g.name||'Novo jogo')+'</span></summary>'+
+        '<div class="fields admin-item-body">'+field('Nome do jogo',gp+'.name',g.name,130,true)+field('Resumo do jogo',gp+'.description',g.description,400)+
         '<label>Foto do jogo<input type="file" accept="image/png,image/jpeg,image/webp,image/avif" data-photo="'+gp+'"></label>'+
         '<span class="muted" role="status">'+(g.image?'Foto cadastrada':'')+'</span>'+
-        (g.image?'<img class="photo-preview" src="'+esc(g.image)+'" alt="Foto cadastrada">':'')+
+        (g.image?'<img class="photo-preview" loading="lazy" src="'+esc(g.image)+'" alt="Foto cadastrada">':'')+
         '<details class="historical-fields"><summary>Classificação histórica</summary>'+
         '<label>Percentual publicado<input type="number" min="0" max="100" step="0.01" data-field="'+gp+
         '.historicalPercent" value="'+esc(g.historicalPercent)+'"></label>'+
+        '<label>Votos publicados<input type="number" min="0" step="1" data-field="'+gp+
+        '.historicalVotes" value="'+esc(g.historicalVotes)+'"></label>'+
         '<label class="check-field"><input type="checkbox" data-field="'+gp+'.historicalWinner"'+
         (g.historicalWinner?' checked':'')+'>Vencedor oficial</label></details>'+
         '<div class="form-actions">'+(g.image?button('remove-photo','Remover foto','data-path="'+gp+'"'):'')+
-        button('remove-game','Remover jogo','data-c="'+i+'" data-g="'+j+'"','danger')+'</div></fieldset>';
+        button('remove-game','Remover jogo','data-c="'+i+'" data-g="'+j+'"','danger')+'</div></div></details>';
     }).join('');
-    return '<fieldset class="fields admin-category"><legend>'+esc(c.name||'Nova categoria')+'</legend>'+
+    return '<details class="admin-category admin-sort-item" data-sort-key="'+esc(categoryKey)+'" data-position="'+i+'"'+openFor(categoryKey)+'>'+
+      '<summary draggable="true" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"><span>'+esc(c.name||'Nova categoria')+'</span><small>'+c.games.length+' jogos</small></summary><div class="fields admin-item-body">'+
       field('Nome da categoria',path+'.name',c.name,100,true)+field('Descrição',path+'.description',c.description,400)+
-      field('Resultado histórico (edições sem votos no site)',path+'.historicalResult',c.historicalResult,240)+games+
+      field('Resultado histórico (edições sem votos no site)',path+'.historicalResult',c.historicalResult,240)+
+      '<div class="admin-sort-list" data-category-index="'+i+'">'+games+'</div>'+
       '<div class="form-actions">'+button('add-game','Adicionar jogo','data-c="'+i+'"')+
-      button('remove-category','Remover categoria','data-c="'+i+'"','danger')+'</div></fieldset>';
+      button('remove-category','Remover categoria','data-c="'+i+'"','danger')+'</div></div></details>';
   }).join('');
   show('Painel administrativo',title+'<form class="fields" id="edition-form">'+field('Nome da edição','title',draft.title,100,true)+
     field('Apresentação','intro',draft.intro,400)+'<label>Situação da edição<select data-field="status">'+
@@ -282,11 +394,81 @@ function adminRender(focusPath){
     '<label>Abre em<input type="datetime-local" data-field="opensAt" value="'+dateInput(draft.opensAt)+'" required></label>'+
     '<label>Encerra em<input type="datetime-local" data-field="closesAt" value="'+dateInput(draft.closesAt)+'" required></label>'+
     '<p class="muted">A apuração aparece para todos no horário de encerramento.</p></fieldset>'+
-    '<p class="muted">Para abrir a votação, cadastre pelo menos dois jogos em cada categoria.</p>'+
-    groups+button('add-category','Adicionar categoria')+'<div class="admin-save"><button class="primary" type="submit">Salvar edição</button></div></form>');
+    '<p class="muted">Arraste os nomes para reordenar. Pelo teclado, use Alt e as teclas para cima ou para baixo.</p>'+
+    '<div class="admin-sort-list">'+groups+'</div>'+button('add-category','Adicionar categoria')+
+    '<div class="admin-save"><button class="primary" type="submit">Salvar edição</button></div></form>');
   dialog.scrollTop=scroll;
-  if(focusPath) dialog.querySelector('[data-field="'+focusPath+'"]')?.focus();
+  if(focusPath){
+    const field=dialog.querySelector('[data-field="'+focusPath+'"]');
+    for(let parent=field?.parentElement;parent&&parent!==dialog;parent=parent.parentElement){
+      if(parent instanceof HTMLDetailsElement) parent.open=true;
+    }
+    field?.focus();
+  }
 }
+function sortEntry(target){
+  return target.closest('summary[draggable]')?.parentElement;
+}
+function moveEntry(item,destination){
+  const list=item.parentElement;
+  const group=list.dataset.categoryIndex;
+  const entries=group===undefined?draft.categories:draft.categories[Number(group)].games;
+  const from=Number(item.dataset.position);
+  if(destination===from||destination<0||destination>=entries.length) return;
+  const [entry]=entries.splice(from,1);
+  entries.splice(destination,0,entry);
+  dirty=true;
+  const key=item.dataset.sortKey;
+  adminRender();
+  const moved=dialog.querySelector('[data-sort-key="'+CSS.escape(key)+'"] > summary');
+  moved?.focus({preventScroll:true});
+  feedback(entry.name+' · posição '+(destination+1)+' de '+entries.length+'. Salve a edição para aplicar.');
+}
+function clearDropMarker(){
+  dialog.querySelector('.drop-before,.drop-after')?.classList.remove('drop-before','drop-after');
+}
+function dropPosition(item,event){
+  const bounds=item.querySelector('summary').getBoundingClientRect();
+  return event.clientY>=bounds.top+bounds.height/2;
+}
+dialog.addEventListener('dragstart',event=>{
+  const item=sortEntry(event.target);
+  if(!item||uploading||saving) return;
+  dragged=item;
+  item.classList.add('dragging');
+  event.dataTransfer.effectAllowed='move';
+  event.dataTransfer.setData('text/plain',item.querySelector('summary span').textContent);
+});
+dialog.addEventListener('dragover',event=>{
+  const item=sortEntry(event.target);
+  clearDropMarker();
+  if(!dragged||!item||item===dragged||item.parentElement!==dragged.parentElement) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect='move';
+  item.classList.add(dropPosition(item,event)?'drop-after':'drop-before');
+});
+dialog.addEventListener('drop',event=>{
+  const item=sortEntry(event.target);
+  clearDropMarker();
+  if(!dragged||!item||item===dragged||item.parentElement!==dragged.parentElement) return;
+  event.preventDefault();
+  const from=Number(dragged.dataset.position);
+  const to=Number(item.dataset.position);
+  dragged.classList.remove('dragging');
+  moveEntry(dragged,to+Number(dropPosition(item,event))-Number(from<to));
+  dragged=null;
+});
+dialog.addEventListener('dragend',()=>{
+  dragged?.classList.remove('dragging');
+  dragged=null;
+  clearDropMarker();
+});
+dialog.addEventListener('keydown',event=>{
+  const item=sortEntry(event.target);
+  if(!item||!event.altKey||!['ArrowUp','ArrowDown'].includes(event.key)||uploading||saving) return;
+  event.preventDefault();
+  moveEntry(item,Number(item.dataset.position)+(event.key==='ArrowUp'?-1:1));
+});
 const getField=path=>path.split('.').reduce((value,key)=>value[key],draft);
 function setField(path,value){
   const segments=path.split('.');
@@ -302,35 +484,18 @@ $('archives').addEventListener('click',event=>{
   const target=event.target.closest('[data-year]');
   if(target) choose(Number(target.dataset.year),true);
 });
-$('categories').addEventListener('click',async event=>{
+$('categories').addEventListener('click',event=>{
   const target=event.target.closest('[data-game]');
-  if(!target || voting)return;
+  if(!target || voting) return;
   const {category,game}=target.dataset;
-  if(!data.user){
-    pendingVote={category,game};
-    account();
-    return;
-  }
-  const year=selectedYear;
-  voting=true;
-  target.disabled=true;
-  try{
-    await request('vote',{year,category,game});
-    await refresh();
-    if(selectedYear===year) document.querySelector('[data-choice="'+category+'"]')?.focus({preventScroll:true});
-    notice('Voto registrado.');
-  }catch(error){
-    if(error.status===409) await refresh().catch(()=>{});
-    notice(error.message);
-  }
-  finally{voting=false;target.disabled=false;}
+  reviewGame({year:selectedYear,category,game});
 });
 function mayLeaveDraft(){
-  if(uploading||saving){feedback('Aguarde a operação terminar.');return false;}
+  if(uploading||saving||voting){feedback('Aguarde a operação terminar.');return false;}
   return !dirty || confirm('Sair sem salvar as alterações desta edição?');
 }
 dialog.addEventListener('cancel',event=>{if(!mayLeaveDraft())event.preventDefault();});
-dialog.addEventListener('close',()=>{dirty=false;pendingVote=null;});
+dialog.addEventListener('close',()=>{dirty=false;pendingVote=null;gallery=null;});
 dialog.addEventListener('input',event=>{
   if(event.target.dataset.field){
     const target=event.target;
@@ -340,6 +505,19 @@ dialog.addEventListener('input',event=>{
     if(target.type==='number') value=value===''?null:Number(value);
     if(target.type==='checkbox') value=target.checked;
     setField(path,value);
+    if(path.endsWith('.name')){
+      const label=target.closest('.admin-sort-item')?.querySelector('summary span');
+      if(label) label.textContent=value||'Sem nome';
+    }
+    if(path.endsWith('.description')&&path.includes('.games.')){
+      const game=getField(path.slice(0,-'.description'.length));
+      if(game.source) draft.categories.forEach((category,i)=>category.games.forEach((other,j)=>{
+        if(other===game||other.source!==game.source) return;
+        other.description=value;
+        const input=dialog.querySelector('[data-field="categories.'+i+'.games.'+j+'.description"]');
+        if(input) input.value=value;
+      }));
+    }
     if(path==='status'){
       const schedule=$('voting-schedule');
       schedule.hidden=schedule.disabled=value!=='scheduled';
@@ -382,6 +560,7 @@ dialog.addEventListener('click',async event=>{
   if(uploading||saving){feedback('Aguarde a operação terminar.');return;}
   const {c,g,path}=target.dataset;
   try{
+    if(action==='vote-login'){account();return;}
     if(action==='logout'){await request('logout',{});await refresh();dialog.close();return;}
     if(action==='admin'){admin(target.dataset.year?Number(target.dataset.year):undefined);return;}
     if(action==='registered-users'){
@@ -418,6 +597,11 @@ dialog.addEventListener('click',async event=>{
     adminRender(focusPath);
   }catch(error){feedback(error.message);}
 });
+dialog.addEventListener('invalid',event=>{
+  for(let parent=event.target.parentElement;parent&&parent!==dialog;parent=parent.parentElement){
+    if(parent instanceof HTMLDetailsElement) parent.open=true;
+  }
+},true);
 dialog.addEventListener('submit',async event=>{
   const form=event.target;
   if(!form.id){
@@ -425,12 +609,31 @@ dialog.addEventListener('submit',async event=>{
     return;
   }
   event.preventDefault();
-  if(uploading||saving)return;
+  if(uploading||saving||voting)return;
   const submit=event.submitter;
   if(submit)submit.disabled=true;
   const values=Object.fromEntries(new FormData(form));
   feedback('');
   try{
+    if(form.id==='vote-form'){
+      const selection=pendingVote;
+      if(!selection||!data.user) return;
+      voting=true;
+      try{
+        await request('vote',selection);
+        dialog.close();
+        notice('Voto registrado.');
+        await refresh().catch(()=>notice('Voto registrado. Atualize a página para ver sua escolha.'));
+        if(selectedYear===selection.year) document.querySelector('[data-choice="'+selection.category+'"]')?.focus({preventScroll:true});
+      }catch(error){
+        if(error.status===409){
+          await refresh().catch(()=>{});
+          reviewGame(selection);
+        }
+        feedback(error.message);
+      }finally{voting=false;}
+      return;
+    }
     if(form.id==='user-search-form'){
       await loadRegisteredUsers(values.q);
       return;
@@ -438,14 +641,7 @@ dialog.addEventListener('submit',async event=>{
     if(form.id==='auth-form'){
       await request(mode,values);
       await refresh();
-      if(pendingVote){
-        const {category,game}=pendingVote;
-        pendingVote=null;
-        dialog.close();
-        const voteButton=document.querySelector('[data-category="'+category+'"][data-game="'+game+'"]');
-        voteButton?.focus();
-        notice(voteButton?'Conta conectada. Confirme seu voto no jogo.':'Conta conectada.');
-      }else account();
+      if(!pendingVote||!reviewGame(pendingVote)) account();
     }
     if(form.id==='claim-form'){await request('claim',values);await refresh();account();feedback('Administração ativada.');}
     if(form.id==='new-year-form'){

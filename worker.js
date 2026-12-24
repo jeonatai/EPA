@@ -3,14 +3,16 @@ const photoTypes = {jpg:'image/jpeg',png:'image/png',webp:'image/webp',avif:'ima
 const photoExtensions = Object.fromEntries(Object.entries(photoTypes).map(([ext,mime])=>[mime,ext]));
 const archiveCoverSource = 'https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/';
 const defaults = [
-  {year:2026, title:'EPA 2026', intro:'Vote nos jogos de tabuleiro que marcaram o seu ano.', status:'closed', categories:[
-    {id:'jogo-do-ano',name:'Jogo do Ano',description:'O jogo que mais marcou suas mesas em 2026.',games:[]},
-    {id:'jogo-familia',name:'Melhor Jogo em Família',description:'O favorito para reunir gente de todas as idades.',games:[]},
-    {id:'arte',name:'Melhor Arte',description:'A direção artística que mais chamou sua atenção.',games:[]}
-  ]},
+  {year:2026, title:'EPA 2026', intro:'Conheça os jogos indicados ao prêmio deste ano.', status:'closed', ballotVersion:ballot2026.version, categories:ballot2026.categories},
   epa2025,
-  {year:2024,title:'EPA 2024',intro:'Resultados históricos em preparação.',status:'closed',categories:[]}
+  epa2024
 ];
+const archiveEditions = new Map([epa2024,epa2025].map(edition=>[edition.year,edition]));
+const presetGames = defaults.flatMap(edition=>edition.categories.flatMap(category=>category.games));
+const presetCovers = new Set(presetGames.map(game=>game.image));
+const knownGameSources = new Set(presetGames.map(game=>game.source).filter(Boolean));
+const ludopediaCoverSource = 'https://storage.googleapis.com/ludopedia-capas/';
+const ludopediaGallerySource = 'https://storage.googleapis.com/ludopedia-imagens-jogo/';
 const json = (data, status=200, headers={}) => Response.json(data,{status,headers:{'Cache-Control':'no-store',...headers}});
 const fail = (message,status=400) => json({error:message},status);
 const token = () => bytesHex(crypto.getRandomValues(new Uint8Array(32)));
@@ -27,7 +29,9 @@ const validId = value => typeof value==='string' && /^[a-z0-9-]{1,64}$/.test(val
 const validUsername = value => typeof value==='string' && /^[a-z0-9_.-]{3,32}$/.test(value);
 const string = (value,max,required=false) => typeof value==='string' && value.length<=max && (!required||value.trim().length>0);
 const validPercent = value => Number.isFinite(value) && value>=0 && value<=100;
+const validVoteCount = value => Number.isSafeInteger(value) && value>=0;
 const validImage = value => string(value,300) && (!value ||
+  presetCovers.has(value) ||
   /^\/fotos\/[a-f0-9]{64}\.(png|jpg|webp|avif)$/.test(value) ||
   (value.startsWith(archiveCoverSource) && /^[a-zA-Z0-9_-]+\.png$/.test(value.slice(archiveCoverSource.length))));
 const timestamp = value => Number.isSafeInteger(value) && value>0 && value<=8640000000000000;
@@ -49,10 +53,54 @@ function validEdition(doc){
       string(c.historicalResult,240) && Array.isArray(c.games) && c.games.length<=50 &&
       new Set(c.games.map(g=>g?.id)).size===c.games.length && c.games.every(g=>g && validId(g.id) &&
         string(g.name,130,true) && string(g.description,400) && validImage(g.image) &&
+        (g.source===undefined||knownGameSources.has(g.source)) &&
+        (g.historicalVotes==null||validVoteCount(g.historicalVotes)) &&
         (g.historicalPercent==null||validPercent(g.historicalPercent)) &&
         (g.historicalWinner===undefined||typeof g.historicalWinner==='boolean')));
 }
 const normalize = doc => ({...doc,categories:doc.categories.map(c=>({...c,historicalResult:c.historicalResult??''}))});
+const comparableName = name => name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const sameGame = (left,right) => left.id===right.id || comparableName(left.name)===comparableName(right.name);
+function withArchive(doc){
+  const archive=archiveEditions.get(doc.year);
+  if(!archive||doc.historyVersion===archive.historyVersion) return doc;
+  if(!doc.categories.length&&doc.status==='closed') return {...doc,...archive};
+  const archiveGames=archive.categories.flatMap(category=>category.games);
+  const categories=doc.categories.map(category=>({
+    ...category,
+    games:category.games.map(game=>{
+      const entry=archiveGames.find(item=>sameGame(item,game));
+      if(!entry||(!game.image?.startsWith(archiveCoverSource)&&game.image)) return game;
+      return {...game,image:entry.image,...(entry.source?{source:entry.source}:{})};
+    })
+  }));
+  if(doc.year===2024) categories.push(...archive.categories.filter(item=>
+    !categories.some(category=>category.id===item.id||comparableName(category.name)===comparableName(item.name))));
+  return {...doc,categories,historyVersion:archive.historyVersion};
+}
+function mergeBallot(doc){
+  const importedIds=new Set(ballot2026.categories.map(category=>category.id));
+  const categories=ballot2026.categories.map(category=>{
+    const previous=doc.categories.find(item=>item.id===category.id) ??
+      doc.categories.find(item=>!importedIds.has(item.id) && comparableName(item.name)===comparableName(category.name));
+    if(!previous) return category;
+    importedIds.add(previous.id);
+    const additions=category.games.filter(game=>!previous.games.some(item=>sameGame(item,game)));
+    const games=previous.games.map(item=>{
+      const preset=category.games.find(game=>sameGame(item,game));
+      if(!preset) return item;
+      return {...preset,...item,description:item.description||preset.description,image:item.image||preset.image};
+    });
+    return {...previous,name:category.name,description:previous.description||category.description,games:[...games,...additions]};
+  });
+  return {...doc,ballotVersion:ballot2026.version,categories:[...categories,...doc.categories.filter(category=>!importedIds.has(category.id))]};
+}
+async function installBallot(q){
+  const row=await q("SELECT revision,document FROM editions WHERE year=2026 AND coalesce(json_extract(document,'$.ballotVersion'),0)<?",ballot2026.version).first();
+  if(!row) return;
+  const doc=JSON.stringify(mergeBallot(normalize(JSON.parse(row.document))));
+  await q(`UPDATE editions SET revision=revision+1, document=? WHERE year=2026 AND revision=?`,doc,row.revision).run();
+}
 function countResults(edition,totals){
   return edition.categories.map(category=>{
     const ranking=category.games.map(({id,name,image})=>({
@@ -60,13 +108,15 @@ function countResults(edition,totals){
     })).filter(game=>game.votes>0).sort((a,b)=>b.votes-a.votes || a.name.localeCompare(b.name,'pt-BR'));
     const highest=ranking[0]?.votes??0;
     const archive=highest?[]:category.games.filter(game=>validPercent(game.historicalPercent))
-      .map(({id,name,image,historicalPercent,historicalWinner})=>({
-        id,name,image,percent:historicalPercent,winner:historicalWinner===true
+      .map(({id,name,image,historicalPercent,historicalWinner,historicalVotes})=>({
+        id,name,image,percent:historicalPercent,winner:historicalWinner===true,votes:historicalVotes
       })).sort((a,b)=>Number(b.winner)-Number(a.winner)||b.percent-a.percent);
+    const counted=archive.length>0&&archive.every(game=>validVoteCount(game.votes));
     return {
       category:category.id,
       winners:archive.length?archive.filter(game=>game.winner):ranking.filter(game=>game.votes===highest),
-      totalVotes:ranking.reduce((sum,game)=>sum+game.votes,0),
+      totalVotes:(counted?archive:ranking).reduce((sum,game)=>sum+game.votes,0),
+      counted,
       ranking:archive.length?archive:ranking,
       historical:archive.length>0,
       historicalResult:highest?'':category.historicalResult
@@ -79,7 +129,7 @@ async function handle(req,env){
   const path=url.pathname;
   const db=env.DB;
   const q=(sql,...params)=>db.prepare(sql).bind(...params);
-  if(path==='/' && req.method==='GET') return new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':`default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' ${archiveCoverSource}; connect-src 'self'; base-uri 'none'; form-action 'self'`,'X-Content-Type-Options':'nosniff'}});
+  if(path==='/' && req.method==='GET') return new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':`default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' ${ludopediaCoverSource} ${ludopediaGallerySource} ${archiveCoverSource} https://cf.geekdo-images.com; connect-src 'self'; base-uri 'none'; form-action 'self'`,'X-Content-Type-Options':'nosniff'}});
   if(path.startsWith('/fotos/') && req.method==='GET'){
     const key=path.slice(7);
     const extension=/^[a-f0-9]{64}\.(png|jpg|webp|avif)$/.exec(key)?.[1];
@@ -102,29 +152,30 @@ async function handle(req,env){
   const claim=user && (path==='/api/state'||accountManagement)
     ? await q("SELECT value FROM settings WHERE key='admin-claimed'").first()
     : null;
-  const canManageUsers=Boolean(user?.is_admin && claim?.value===user.id);
+  const canManageUsers=Boolean(user?.is_admin);
   if(accountManagement){
     if(!user) return fail('Entre na sua conta para continuar.',401);
-    if(!canManageUsers) return fail('Apenas o titular pode gerenciar usuários.',403);
+    if(!canManageUsers) return fail('Acesso restrito à administração.',403);
   }
   if(path==='/api/admin/users' && req.method==='GET'){
     const search=(url.searchParams.get('q')??'').trim().toLowerCase();
     const after=url.searchParams.get('after')??'';
     if(!/^[a-z0-9_.-]{0,32}$/.test(search)||(after!==''&&!validUsername(after))) return fail('Digite um nome de usuário válido.');
     const pageSize=30;
-    const rows=(await q('SELECT username,is_admin FROM users WHERE username>? AND instr(username,?)>0 ORDER BY username LIMIT ?',after,search,pageSize+1).all()).results;
+    const rows=(await q('SELECT id,username,is_admin FROM users WHERE username>? AND instr(username,?)>0 ORDER BY username LIMIT ?',after,search,pageSize+1).all()).results;
     const users=rows.slice(0,pageSize).map(row=>({
       username:row.username,
       admin:!!row.is_admin,
-      owner:row.username===user.username
+      owner:row.id===claim?.value
     }));
     return json({users,nextCursor:rows.length>pageSize?users.at(-1).username:null});
   }
   if(path==='/api/state' && req.method==='GET'){
+    await installBallot(q);
     const now=Date.now();
     const rows=(await q('SELECT year, revision, document FROM editions ORDER BY year DESC').all()).results;
     const docs=new Map(defaults.map(doc=>[doc.year,{...normalize(doc),revision:0}]));
-    for(const row of rows) docs.set(row.year,{...normalize(JSON.parse(row.document)),revision:row.revision});
+    for(const row of rows) docs.set(row.year,{...withArchive(normalize(JSON.parse(row.document))),revision:row.revision});
     const ordered=[...docs.values()].sort((a,b)=>b.year-a.year);
     const tallies=(await q(`SELECT v.year,v.category,v.game,count(*) AS total
       FROM votes v JOIN editions e ON e.year=v.year
@@ -138,10 +189,11 @@ async function handle(req,env){
     const editions=ordered.map(doc=>{
       const viewStatus=publicStatus(doc,now);
       if(user?.is_admin) return {...doc,viewStatus};
-      const categories=viewStatus==='closed'?[]:doc.categories.map(c=>({
+      const showNominees=viewStatus==='open'||(doc.year===2026&&viewStatus==='closed');
+      const categories=viewStatus==='closed'&&!showNominees?[]:doc.categories.map(c=>({
         ...c,
         historicalResult:viewStatus==='published'?c.historicalResult:'',
-        games:viewStatus==='open'?c.games:[]
+        games:showNominees?c.games:[]
       }));
       return {...doc,viewStatus,categories};
     });
@@ -154,7 +206,7 @@ async function handle(req,env){
     const upcoming=ordered.filter(doc=>doc.status==='scheduled')
       .flatMap(doc=>[doc.opensAt,doc.closesAt]).filter(value=>value>now);
     const nextTransitionAt=upcoming.length?Math.min(...upcoming):null;
-    return json({editions,tallies,results,votes,nextTransitionAt,serverTime:now,user:user?{username:user.username,admin:!!user.is_admin}:null,canClaim:!!user && !claim && !!env.EPA_ADMIN_CODE,canManageUsers});
+    return json({editions,tallies,results,votes,media2026,nextTransitionAt,serverTime:now,user:user?{username:user.username,admin:!!user.is_admin}:null,canClaim:!!user && !claim && !!env.EPA_ADMIN_CODE,canManageUsers});
   }
   if(req.method!=='POST') return fail('Página não encontrada.',404);
   if(path==='/api/photo'){
@@ -235,6 +287,8 @@ async function handle(req,env){
     if(doc?.status==='scheduled' && (!timestamp(doc.opensAt)||!timestamp(doc.closesAt)||doc.opensAt>=doc.closesAt)) return fail('Preencha as duas datas. O encerramento deve ser depois da abertura.');
     if(!Number.isInteger(revision)||revision<0||!validEdition(doc)) return fail('Preencha os dados da edição e mantenha nomes únicos por item.');
     if(['open','scheduled'].includes(doc.status) && (!doc.categories.length || doc.categories.some(c=>c.games.length<2))) return fail('Para abrir a votação, cadastre pelo menos dois jogos em cada categoria.');
+    if(doc.year===2026) doc.ballotVersion=ballot2026.version;
+    if(archiveEditions.has(doc.year)) doc.historyVersion=archiveEditions.get(doc.year).historyVersion;
     const result=await q(`INSERT INTO editions(year,revision,document) SELECT ?,1,? WHERE ?=0 OR EXISTS(SELECT 1 FROM editions WHERE year=?)
       ON CONFLICT(year) DO UPDATE SET revision=editions.revision+1, document=excluded.document
       WHERE editions.revision=? AND NOT EXISTS (

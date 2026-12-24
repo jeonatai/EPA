@@ -1,0 +1,1506 @@
+{
+  "version": 2,
+  "categories": [
+    {
+      "id": "party-games",
+      "name": "Party Games",
+      "description": "O jogo que mais animou as mesas com grupos e amigos.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "o-jogo-dos-sons",
+          "name": "O jogo dos Sons",
+          "description": "Faça sons e gestos de mãos para trás enquanto sua equipe adivinha as respostas de uma categoria. O tempo e os palpites certos determinam a pontuação.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/59522.jpg",
+          "source": "https://ludopedia.com.br/jogo/that-sound-game"
+        },
+        {
+          "id": "brick-like-this",
+          "name": "Brick Like This",
+          "description": "Em duplas, uma pessoa descreve um modelo que só ela vê e a outra precisa montá-lo com peças LEGO. As equipes competem ao mesmo tempo.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/78302.jpg",
+          "source": "https://ludopedia.com.br/jogo/brick-like-this"
+        },
+        {
+          "id": "slapburger",
+          "name": "Slapburger",
+          "description": "Vire cartas e reaja quando a pilha mostra um hambúrguer completo ou uma combinação especial. A mão mais rápida recolhe o monte.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/74672.jpg",
+          "source": "https://ludopedia.com.br/jogo/slapburger"
+        },
+        {
+          "id": "fantasma-blitz",
+          "name": "Fantasma Blitz",
+          "description": "Vire uma carta e agarre o objeto certo antes dos outros. A resposta depende de reconhecer a figura e a cor exatas ou eliminar as características que aparecem na carta.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/6569.jpg",
+          "source": "https://ludopedia.com.br/jogo/ghost-blitz"
+        },
+        {
+          "id": "mistureba-magica",
+          "name": "Mistureba Mágica",
+          "description": "Participe de um torneio de feitiçaria com cartas que desafiam memória, atenção e reflexos. Magias dos rivais podem atrapalhar a sua rodada.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/79988.jpg",
+          "source": "https://ludopedia.com.br/jogo/mistureba-magica"
+        },
+        {
+          "id": "prey-another-day",
+          "name": "Prey Another Day",
+          "description": "Escolha em segredo um animal para caçar. Predadores grandes agem cedo, mas os menores podem coletar mais comida se escaparem.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56885.jpg",
+          "source": "https://ludopedia.com.br/jogo/prey-another-day"
+        },
+        {
+          "id": "os-maus-companheiros",
+          "name": "Os Maus Companheiros",
+          "description": "Negocie a divisão do saque da sua quadrilha. Os jogadores podem apoiar o chefe, rejeitar sua proposta, roubar um rival ou ficar de guarda.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/18809.jpg",
+          "source": "https://ludopedia.com.br/jogo/goodcritters"
+        },
+        {
+          "id": "flick-em-up",
+          "name": "Flick 'em Up",
+          "description": "Dispute cenários de faroeste dando petelecos nos discos. A pontaria ajuda a movimentar os personagens, cruzar a cidade e vencer os duelos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/7454.jpg",
+          "source": "https://ludopedia.com.br/jogo/flick-em-up"
+        },
+        {
+          "id": "whoosh",
+          "name": "Whoosh",
+          "description": "Reaja depressa quando surgirem as armas e os feitiços necessários para caçar um monstro. Capture as criaturas antes dos outros para reunir recompensas.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/14356.jpg",
+          "source": "https://ludopedia.com.br/jogo/whoosh-bounty-hunters"
+        }
+      ]
+    },
+    {
+      "id": "trivia",
+      "name": "Trivia!",
+      "description": "O melhor desafio de perguntas, palpites e conhecimento.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "splurt",
+          "name": "Splurt!",
+          "description": "Diga rapidamente uma palavra que se encaixe na categoria e na restrição de letras. Quem responde primeiro conquista a carta da rodada.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/73861.jpg",
+          "source": "https://ludopedia.com.br/jogo/splurt"
+        },
+        {
+          "id": "qual-e-a-palavra",
+          "name": "Qual é a Palavra",
+          "description": "Descubra o significado de palavras pouco comuns. Cada acerto faz você avançar no tabuleiro rumo à chegada.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/31920.jpg",
+          "source": "https://ludopedia.com.br/jogo/qual-e-a-palavra-i"
+        },
+        {
+          "id": "nem-a-pato",
+          "name": "Nem a pato",
+          "description": "Dê palpites numéricos cada vez maiores para perguntas curiosas. Quando alguém exagerar, diga Nem a Pato e confira quem fica com a penalidade.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/55059.jpg",
+          "source": "https://ludopedia.com.br/jogo/how-dare-you"
+        }
+      ]
+    },
+    {
+      "id": "jogo-familia",
+      "name": "Best Família",
+      "description": "O jogo que melhor reuniu a família em torno da mesa.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "wandering-towers",
+          "name": "Wandering Towers",
+          "description": "Conduza seus aprendizes até o castelo, movendo torres e magos com cartas. Torres empilhadas escondem peças, então lembrar onde seus aprendizes ficaram é parte da estratégia.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/34948.jpg",
+          "source": "https://ludopedia.com.br/jogo/wandering-towers"
+        },
+        {
+          "id": "challengers",
+          "name": "Challengers!",
+          "description": "Recrute personagens para montar um baralho e dispute uma série de duelos de captura da bandeira. A escolha das cartas e o espaço no banco definem sua equipe.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/40133.jpg",
+          "source": "https://ludopedia.com.br/jogo/challengers"
+        },
+        {
+          "id": "ticket-to-ride",
+          "name": "Ticket to Ride",
+          "description": "Colete cartas de vagões e conecte cidades por ferrovias. Cumpra as rotas dos seus bilhetes enquanto disputa os melhores trechos do mapa.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/2.jpg",
+          "source": "https://ludopedia.com.br/jogo/ticket-to-ride"
+        },
+        {
+          "id": "quadropolis",
+          "name": "Quadropolis",
+          "description": "Posicione arquitetos para pegar edifícios e montar sua cidade. Cada tipo de construção pontua de um jeito e precisa de população ou energia para funcionar.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/9799.jpg",
+          "source": "https://ludopedia.com.br/jogo/quadropolis"
+        },
+        {
+          "id": "tacta",
+          "name": "Tacta",
+          "description": "Gire e sobreponha cartas para cobrir formas correspondentes do adversário. O mosaico cresce a cada turno, abrindo e fechando espaços para pontuar.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/79397.jpg",
+          "source": "https://ludopedia.com.br/jogo/tacta"
+        },
+        {
+          "id": "setub",
+          "name": "Setub",
+          "description": "Monte sequências numéricas ou grupos de peças com o mesmo valor em um tabuleiro compartilhado. Novas peças podem completar vários conjuntos numa só jogada.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56488.jpg",
+          "source": "https://ludopedia.com.br/jogo/setup"
+        },
+        {
+          "id": "brigadeiro",
+          "name": "Brigadeiro",
+          "description": "Escolha com os dedos a velocidade com que vai correr até a mesa de aniversário. Quem empata tromba, e vence quem reunir a melhor coleção de doces.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/79820.jpg",
+          "source": "https://ludopedia.com.br/jogo/brigadeiro"
+        }
+      ]
+    },
+    {
+      "id": "pedoca-games",
+      "name": "Pedoca Games",
+      "description": "O destaque da seleção da Pedoca.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "ethnos",
+          "name": "Ethnos",
+          "description": "Reúna bandos de povos fantásticos com cartas da mesma cor ou espécie. O líder do bando define o poder usado e a região onde você disputa maioria.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/13028.jpg",
+          "source": "https://ludopedia.com.br/jogo/ethnos"
+        },
+        {
+          "id": "thunder-road-vendetta",
+          "name": "Thunder Road Vendetta",
+          "description": "Role dados para pilotar sua equipe numa estrada pós-apocalíptica. Obstáculos, colisões e tiros atrapalham a corrida e podem destruir os carros.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/52997.jpg",
+          "source": "https://ludopedia.com.br/jogo/thunder-road-vendetta"
+        },
+        {
+          "id": "survive-the-island",
+          "name": "Survive the Island",
+          "description": "Evacue seus exploradores de uma ilha que afunda peça por peça. Use barcos, fuja das criaturas do mar e resgate quem carrega mais tesouros.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/63382.jpg",
+          "source": "https://ludopedia.com.br/jogo/survive-the-island"
+        },
+        {
+          "id": "os-maus-companheiros",
+          "name": "Os Maus Companheiros",
+          "description": "Negocie a divisão do saque da sua quadrilha. Os jogadores podem apoiar o chefe, rejeitar sua proposta, roubar um rival ou ficar de guarda.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/18809.jpg",
+          "source": "https://ludopedia.com.br/jogo/goodcritters"
+        },
+        {
+          "id": "magical-athlete",
+          "name": "Magical Athlete",
+          "description": "Escolha corredores com poderes estranhos e enfrente pistas cheias de reviravoltas. As habilidades dos atletas interagem durante a corrida e mudam quem chega na frente.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/82348.jpg",
+          "source": "https://ludopedia.com.br/jogo/magical-athlete-2nd-edition"
+        },
+        {
+          "id": "taco-loco",
+          "name": "Taco Loco",
+          "description": "Acrescente ingredientes a tacos compartilhados. Some exatamente onze para empurrar a pilha para um rival, ou passe do ponto e fique com ela.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/80753.jpg",
+          "source": "https://ludopedia.com.br/jogo/taco-loco"
+        },
+        {
+          "id": "polila-tramposa",
+          "name": "Polila Tramposa",
+          "description": "Livrar-se das cartas inclui tentar escondê-las. Engane o jogador que vigia a mesa sem ser flagrado, usando as cartas especiais para mudar o ritmo.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/7148.jpg",
+          "source": "https://ludopedia.com.br/jogo/mogel-motte-cheating-moth"
+        },
+        {
+          "id": "flick-em-up",
+          "name": "Flick 'em Up",
+          "description": "Dispute cenários de faroeste dando petelecos nos discos. A pontaria ajuda a movimentar os personagens, cruzar a cidade e vencer os duelos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/7454.jpg",
+          "source": "https://ludopedia.com.br/jogo/flick-em-up"
+        },
+        {
+          "id": "mountain-goats",
+          "name": "Mountain Goats",
+          "description": "Combine os resultados de quatro dados para subir montanhas numeradas. Ao chegar ao topo, colete pontos e tente manter sua cabra no lugar.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/32345.jpg",
+          "source": "https://ludopedia.com.br/jogo/mountain-goats"
+        },
+        {
+          "id": "burrao",
+          "name": "Burrão",
+          "description": "Distribua os dados e use os resultados para se livrar das suas cartas. Quem ficar com a maior carta da rodada assume o papel de burrão.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/37968.jpg",
+          "source": "https://ludopedia.com.br/jogo/double-donkey"
+        },
+        {
+          "id": "rising-sun",
+          "name": "Rising Sun",
+          "description": "Lidere clãs no Japão mítico, faça alianças e dispute províncias. A cada guerra, decida em segredo como distribuir suas moedas entre as opções de batalha.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/11538.jpg",
+          "source": "https://ludopedia.com.br/jogo/rising-sun"
+        },
+        {
+          "id": "nevasca",
+          "name": "Nevasca",
+          "description": "Fortaleça sua cabana, reúna comida e recrute aliados antes que a tempestade piore. As cartas ajudam a proteger seus recursos e disputar suprimentos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/83772.jpg",
+          "source": "https://ludopedia.com.br/jogo/nevasca"
+        }
+      ]
+    },
+    {
+      "id": "pior-do-ano",
+      "name": "Pior do ano",
+      "description": "O jogo que mais decepcionou a mesa neste ano.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "arboretum",
+          "name": "Arboretum",
+          "description": "Plante trilhas de árvores em ordem crescente e guarde na mão as cartas certas. Quem tem os valores decisivos conquista o direito de pontuar cada espécie.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/8019.jpg",
+          "source": "https://ludopedia.com.br/jogo/arboretum"
+        },
+        {
+          "id": "hungry-monkey",
+          "name": "Hungry Monkey",
+          "description": "Livre-se das cartas da mão e da sua fileira secreta. Animais têm efeitos especiais, e uma aposta errada numa carta escondida pode fazer você recolher a pilha.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/36845.jpg",
+          "source": "https://ludopedia.com.br/jogo/hungry-monkey"
+        },
+        {
+          "id": "estalinho",
+          "name": "Estalinho",
+          "description": "Dispare cartas de estalinho com os dedos em direção à fogueira. Vale acertar o alvo ou chegar mais perto que os rivais, que podem cobrir a sua carta.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/85849.jpg",
+          "source": "https://ludopedia.com.br/jogo/estalinho"
+        },
+        {
+          "id": "expeditions",
+          "name": "Expeditions",
+          "description": "Pilote um mecha pela Sibéria e investigue os efeitos de um meteorito. Explore locais, reúna cartas e complete missões para ganhar prestígio.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/46741.jpg",
+          "source": "https://ludopedia.com.br/jogo/expeditions"
+        },
+        {
+          "id": "regicide",
+          "name": "Regicide",
+          "description": "Enfrente figuras reais com um baralho comum em modo cooperativo. Os naipes ativam poderes diferentes, e o grupo precisa coordenar ataque e defesa para chegar aos reis.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/32709.jpg",
+          "source": "https://ludopedia.com.br/jogo/regicide"
+        },
+        {
+          "id": "luna-maris",
+          "name": "Luna Maris",
+          "description": "Gerencie uma base lunar com tarefas de mineração e pesquisa. Equilibre a produção com as necessidades de oxigênio, alimentação e descanso da sua cientista.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/13280.jpg",
+          "source": "https://ludopedia.com.br/jogo/luna-maris"
+        },
+        {
+          "id": "llama-llama",
+          "name": "Llama Llama",
+          "description": "Troque cartas para montar uma mão de alto valor. Cada jogador escolhe em segredo uma condição de pontuação, então acompanhar o que os outros procuram faz diferença.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/79383.jpg",
+          "source": "https://ludopedia.com.br/jogo/llama-llama"
+        },
+        {
+          "id": "campy-creatures",
+          "name": "Campy Creatures",
+          "description": "Envie criaturas clássicas de filmes de terror para capturar mortais. Antecipe as escolhas dos rivais para usar os poderes dos seus monstros no momento certo.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/13009.jpg",
+          "source": "https://ludopedia.com.br/jogo/campy-creatures"
+        }
+      ]
+    },
+    {
+      "id": "jogo-do-ano",
+      "name": "Melhor do Ano",
+      "description": "O jogo que mais marcou as mesas do EPA em 2026.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "gwt-nova-zelandia",
+          "name": "GWT: Nova Zelândia",
+          "description": "Conduza ovelhas pela Nova Zelândia, melhore seu rebanho e envie produtos por rotas marítimas. Contrate especialistas para desenvolver sua estratégia.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/31174.jpg",
+          "source": "https://ludopedia.com.br/jogo/great-western-trail-new-zealand"
+        },
+        {
+          "id": "challengers",
+          "name": "Challengers!",
+          "description": "Recrute personagens para montar um baralho e dispute uma série de duelos de captura da bandeira. A escolha das cartas e o espaço no banco definem sua equipe.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/40133.jpg",
+          "source": "https://ludopedia.com.br/jogo/challengers"
+        },
+        {
+          "id": "tzolkin",
+          "name": "Tzolk'in",
+          "description": "Posicione trabalhadores em engrenagens que giram a cada rodada. Retirá-los mais tarde fortalece suas ações, mas exige planejar alimento e tempo com cuidado.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/422.jpg",
+          "source": "https://ludopedia.com.br/jogo/tzolk-in-the-mayan-calendar"
+        },
+        {
+          "id": "brass-lancashire",
+          "name": "Brass: Lancashire",
+          "description": "Construa indústrias e conecte cidades durante a Revolução Industrial inglesa, primeiro com canais e depois com ferrovias. Use carvão, ferro e algodão para desenvolver sua rede.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/13196.jpg",
+          "source": "https://ludopedia.com.br/jogo/brass-lancashire"
+        },
+        {
+          "id": "nucleum",
+          "name": "Nucleum",
+          "description": "Expanda ferrovias, construa cidades e gere energia numa Saxônia industrial alternativa. Use suas peças como ações ou como trechos da rede para ligar novos locais.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56124.jpg",
+          "source": "https://ludopedia.com.br/jogo/nucleum"
+        },
+        {
+          "id": "endless-winter",
+          "name": "Endless Winter",
+          "description": "Conduza seu povo pela América pré-histórica. Combine cartas e trabalhadores para caçar, desenvolver sua cultura e disputar regiões.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/26398.jpg",
+          "source": "https://ludopedia.com.br/jogo/endless-winter-paleoamericans"
+        },
+        {
+          "id": "thunder-road-vendetta",
+          "name": "Thunder Road Vendetta",
+          "description": "Role dados para pilotar sua equipe numa estrada pós-apocalíptica. Obstáculos, colisões e tiros atrapalham a corrida e podem destruir os carros.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/52997.jpg",
+          "source": "https://ludopedia.com.br/jogo/thunder-road-vendetta"
+        },
+        {
+          "id": "endeavor-mar-profundo",
+          "name": "Endeavor: Mar Profundo",
+          "description": "Lidere uma equipe de pesquisa oceânica e explore diferentes profundidades. Envie mergulhadores, publique descobertas e contribua para a conservação marinha.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/39229.jpg",
+          "source": "https://ludopedia.com.br/jogo/endeavor-deep-sea"
+        },
+        {
+          "id": "duna-uprising",
+          "name": "Duna: Uprising",
+          "description": "Dispute influência e conflitos em Arrakis combinando construção de baralho e alocação de agentes. Espiões abrem novas jogadas, e vermes da areia podem decidir batalhas.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56534.jpg",
+          "source": "https://ludopedia.com.br/jogo/dune-imperium-uprising"
+        },
+        {
+          "id": "shackleton-base",
+          "name": "Shackleton Base",
+          "description": "Construa instalações numa base lunar e coordene astronautas de diferentes especialidades. As corporações escolhidas na partida mudam os projetos e as fontes de pontos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/68203.jpg",
+          "source": "https://ludopedia.com.br/jogo/shackleton-base-a-journey-to-the-moon"
+        },
+        {
+          "id": "golem",
+          "name": "Golem",
+          "description": "Comande golens pela cidade de Praga, estude livros e reúna artefatos. Use seus estudantes para acompanhar as criaturas e controlar suas ações.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/24141.jpg",
+          "source": "https://ludopedia.com.br/jogo/golem"
+        },
+        {
+          "id": "yokohama",
+          "name": "Yokohama",
+          "description": "Movimente seu presidente entre bairros comerciais usando uma rede de assistentes. Produza mercadorias, cumpra pedidos e invista em tecnologia e edifícios.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/10576.jpg",
+          "source": "https://ludopedia.com.br/jogo/yokohama"
+        },
+        {
+          "id": "food-chain-magnate",
+          "name": "Food Chain Magnate",
+          "description": "Monte uma rede de lanchonetes, contrate funcionários e crie campanhas que geram demanda. Preço, localização e alcance do marketing definem quem atende cada cliente.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/8581.jpg",
+          "source": "https://ludopedia.com.br/jogo/food-chain-magnate"
+        },
+        {
+          "id": "as-ruinas-perdidas-de-arnak",
+          "name": "As Ruínas Perdidas de Arnak",
+          "description": "Explore uma ilha perdida, enfrente guardiões e pesquise ruínas. Seu baralho e o posicionamento dos exploradores determinam o que você consegue descobrir.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25895.jpg",
+          "source": "https://ludopedia.com.br/jogo/lost-ruins-of-arnak"
+        },
+        {
+          "id": "formula-d",
+          "name": "Fórmula D",
+          "description": "Alterne marchas e role os dados correspondentes para avançar. Administre o desgaste do carro e calcule as paradas exigidas em cada curva.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/89.jpg",
+          "source": "https://ludopedia.com.br/jogo/formula-d"
+        },
+        {
+          "id": "o-incosciente",
+          "name": "O Incosciente",
+          "description": "Pesquise os sonhos de pacientes na Viena de Freud. Seu círculo de psicanalistas usa ideias, interpretações e produção científica para avançar na profissão.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/30978.jpg",
+          "source": "https://ludopedia.com.br/jogo/unconscious-mind"
+        }
+      ]
+    },
+    {
+      "id": "revelacao-do-ano",
+      "name": "Revelação do ano",
+      "description": "O jogo que surpreendeu e superou as expectativas.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "challengers",
+          "name": "Challengers!",
+          "description": "Recrute personagens para montar um baralho e dispute uma série de duelos de captura da bandeira. A escolha das cartas e o espaço no banco definem sua equipe.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/40133.jpg",
+          "source": "https://ludopedia.com.br/jogo/challengers"
+        },
+        {
+          "id": "fotomania",
+          "name": "Fotomania",
+          "description": "Organize fotos numeradas e coloridas em um rolo analógico. A ordem das cartas na mão é fixa, então cada movimento exige planejar o enquadramento seguinte.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/33271.jpg",
+          "source": "https://ludopedia.com.br/jogo/photograph"
+        },
+        {
+          "id": "thunder-road-vendetta",
+          "name": "Thunder Road Vendetta",
+          "description": "Role dados para pilotar sua equipe numa estrada pós-apocalíptica. Obstáculos, colisões e tiros atrapalham a corrida e podem destruir os carros.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/52997.jpg",
+          "source": "https://ludopedia.com.br/jogo/thunder-road-vendetta"
+        },
+        {
+          "id": "endeavor-mar-profundo",
+          "name": "Endeavor: Mar Profundo",
+          "description": "Lidere uma equipe de pesquisa oceânica e explore diferentes profundidades. Envie mergulhadores, publique descobertas e contribua para a conservação marinha.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/39229.jpg",
+          "source": "https://ludopedia.com.br/jogo/endeavor-deep-sea"
+        },
+        {
+          "id": "a-ilha-do-tesouro",
+          "name": "A Ilha do Tesouro",
+          "description": "O pirata Long John Silver dá pistas sobre onde escondeu um tesouro, enquanto os outros desenham rotas e áreas de busca diretamente no mapa.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/16879.jpg",
+          "source": "https://ludopedia.com.br/jogo/treasure-island"
+        },
+        {
+          "id": "magical-athlete",
+          "name": "Magical Athlete",
+          "description": "Escolha corredores com poderes estranhos e enfrente pistas cheias de reviravoltas. As habilidades dos atletas interagem durante a corrida e mudam quem chega na frente.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/82348.jpg",
+          "source": "https://ludopedia.com.br/jogo/magical-athlete-2nd-edition"
+        },
+        {
+          "id": "panda-royale",
+          "name": "Panda Royale",
+          "description": "Escolha dados de diferentes cores para montar sua coleção e role todos os dados reunidos a cada rodada. Cada cor pontua de um jeito.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/62952.jpg",
+          "source": "https://ludopedia.com.br/jogo/panda-royale"
+        },
+        {
+          "id": "skull-king",
+          "name": "Skull King",
+          "description": "Aposte quantas vazas vai ganhar antes que elas comecem. Piratas, sereias e o próprio Skull King mudam a hierarquia e dificultam cumprir a previsão.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/5803.jpg",
+          "source": "https://ludopedia.com.br/jogo/skull-king"
+        },
+        {
+          "id": "formula-d",
+          "name": "Fórmula D",
+          "description": "Alterne marchas e role os dados correspondentes para avançar. Administre o desgaste do carro e calcule as paradas exigidas em cada curva.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/89.jpg",
+          "source": "https://ludopedia.com.br/jogo/formula-d"
+        },
+        {
+          "id": "tag-team",
+          "name": "Tag Team",
+          "description": "Escolha uma dupla de lutadores e encaixe novas cartas na sequência de golpes. As duas equipes executam seus movimentos automaticamente em um duelo de fliperama.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/80062.jpg",
+          "source": "https://ludopedia.com.br/jogo/tag-team"
+        },
+        {
+          "id": "fazenda-formidavel",
+          "name": "Fazenda Formidável",
+          "description": "Produza e troque mercadorias para atender aos pedidos dos moradores no mercado. Planeje quantas entregas consegue cumprir antes de conhecer toda a sequência de encomendas.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/80880.jpg",
+          "source": "https://ludopedia.com.br/jogo/formidable-farm"
+        },
+        {
+          "id": "ruins",
+          "name": "Ruins",
+          "description": "Livre-se da mão superando as combinações dos rivais. Invista tochas para melhorar cartas que continuam alteradas, mesmo quando passam a outro jogador.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/71248.jpg",
+          "source": "https://ludopedia.com.br/jogo/ruins-i"
+        }
+      ]
+    },
+    {
+      "id": "ger-de-recursos",
+      "name": "Ger. de Recursos",
+      "description": "O melhor desafio de produzir, gastar e administrar recursos.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "gwt-nova-zelandia",
+          "name": "GWT: Nova Zelândia",
+          "description": "Conduza ovelhas pela Nova Zelândia, melhore seu rebanho e envie produtos por rotas marítimas. Contrate especialistas para desenvolver sua estratégia.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/31174.jpg",
+          "source": "https://ludopedia.com.br/jogo/great-western-trail-new-zealand"
+        },
+        {
+          "id": "tzolkin",
+          "name": "Tzolk'in",
+          "description": "Posicione trabalhadores em engrenagens que giram a cada rodada. Retirá-los mais tarde fortalece suas ações, mas exige planejar alimento e tempo com cuidado.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/422.jpg",
+          "source": "https://ludopedia.com.br/jogo/tzolk-in-the-mayan-calendar"
+        },
+        {
+          "id": "brass-lancashire",
+          "name": "Brass: Lancashire",
+          "description": "Construa indústrias e conecte cidades durante a Revolução Industrial inglesa, primeiro com canais e depois com ferrovias. Use carvão, ferro e algodão para desenvolver sua rede.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/13196.jpg",
+          "source": "https://ludopedia.com.br/jogo/brass-lancashire"
+        },
+        {
+          "id": "nucleum",
+          "name": "Nucleum",
+          "description": "Expanda ferrovias, construa cidades e gere energia numa Saxônia industrial alternativa. Use suas peças como ações ou como trechos da rede para ligar novos locais.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56124.jpg",
+          "source": "https://ludopedia.com.br/jogo/nucleum"
+        },
+        {
+          "id": "endless-winter",
+          "name": "Endless Winter",
+          "description": "Conduza seu povo pela América pré-histórica. Combine cartas e trabalhadores para caçar, desenvolver sua cultura e disputar regiões.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/26398.jpg",
+          "source": "https://ludopedia.com.br/jogo/endless-winter-paleoamericans"
+        },
+        {
+          "id": "endeavor-mar-profundo",
+          "name": "Endeavor: Mar Profundo",
+          "description": "Lidere uma equipe de pesquisa oceânica e explore diferentes profundidades. Envie mergulhadores, publique descobertas e contribua para a conservação marinha.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/39229.jpg",
+          "source": "https://ludopedia.com.br/jogo/endeavor-deep-sea"
+        },
+        {
+          "id": "flotilla",
+          "name": "Flotilla",
+          "description": "Recupere recursos de um mundo submerso e troque expedições marítimas pela construção de uma cidade flutuante quando for vantajoso. A escolha muda o uso de seus componentes.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/21772.jpg",
+          "source": "https://ludopedia.com.br/jogo/flotilla"
+        },
+        {
+          "id": "in-the-year-of-the-dragon",
+          "name": "In the Year of the Dragon",
+          "description": "Administre uma corte chinesa durante doze meses de eventos. Escolha especialistas para preparar seu povo para epidemias, fome, invasões e outras crises.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/995.jpg",
+          "source": "https://ludopedia.com.br/jogo/in-the-year-of-the-dragon"
+        },
+        {
+          "id": "duna-uprising",
+          "name": "Duna: Uprising",
+          "description": "Dispute influência e conflitos em Arrakis combinando construção de baralho e alocação de agentes. Espiões abrem novas jogadas, e vermes da areia podem decidir batalhas.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56534.jpg",
+          "source": "https://ludopedia.com.br/jogo/dune-imperium-uprising"
+        },
+        {
+          "id": "shackleton-base",
+          "name": "Shackleton Base",
+          "description": "Construa instalações numa base lunar e coordene astronautas de diferentes especialidades. As corporações escolhidas na partida mudam os projetos e as fontes de pontos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/68203.jpg",
+          "source": "https://ludopedia.com.br/jogo/shackleton-base-a-journey-to-the-moon"
+        },
+        {
+          "id": "golem",
+          "name": "Golem",
+          "description": "Comande golens pela cidade de Praga, estude livros e reúna artefatos. Use seus estudantes para acompanhar as criaturas e controlar suas ações.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/24141.jpg",
+          "source": "https://ludopedia.com.br/jogo/golem"
+        },
+        {
+          "id": "yokohama",
+          "name": "Yokohama",
+          "description": "Movimente seu presidente entre bairros comerciais usando uma rede de assistentes. Produza mercadorias, cumpra pedidos e invista em tecnologia e edifícios.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/10576.jpg",
+          "source": "https://ludopedia.com.br/jogo/yokohama"
+        },
+        {
+          "id": "um-banquete-a-odin",
+          "name": "Um Banquete a Odin",
+          "description": "Organize a vida de um povo viking com caça, comércio e expedições. Encaixe as mercadorias no tabuleiro pessoal para cobrir espaços e aumentar a renda.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/11425.jpg",
+          "source": "https://ludopedia.com.br/jogo/a-feast-for-odin"
+        },
+        {
+          "id": "food-chain-magnate",
+          "name": "Food Chain Magnate",
+          "description": "Monte uma rede de lanchonetes, contrate funcionários e crie campanhas que geram demanda. Preço, localização e alcance do marketing definem quem atende cada cliente.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/8581.jpg",
+          "source": "https://ludopedia.com.br/jogo/food-chain-magnate"
+        },
+        {
+          "id": "as-ruinas-perdidas-de-arnak",
+          "name": "As Ruínas Perdidas de Arnak",
+          "description": "Explore uma ilha perdida, enfrente guardiões e pesquise ruínas. Seu baralho e o posicionamento dos exploradores determinam o que você consegue descobrir.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25895.jpg",
+          "source": "https://ludopedia.com.br/jogo/lost-ruins-of-arnak"
+        },
+        {
+          "id": "o-incosciente",
+          "name": "O Incosciente",
+          "description": "Pesquise os sonhos de pacientes na Viena de Freud. Seu círculo de psicanalistas usa ideias, interpretações e produção científica para avançar na profissão.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/30978.jpg",
+          "source": "https://ludopedia.com.br/jogo/unconscious-mind"
+        },
+        {
+          "id": "fazenda-formidavel",
+          "name": "Fazenda Formidável",
+          "description": "Produza e troque mercadorias para atender aos pedidos dos moradores no mercado. Planeje quantas entregas consegue cumprir antes de conhecer toda a sequência de encomendas.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/80880.jpg",
+          "source": "https://ludopedia.com.br/jogo/formidable-farm"
+        }
+      ]
+    },
+    {
+      "id": "controle-de-area",
+      "name": "Controle de Área",
+      "description": "O melhor jogo de disputar a presença em regiões do mapa.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "ethnos",
+          "name": "Ethnos",
+          "description": "Reúna bandos de povos fantásticos com cartas da mesma cor ou espécie. O líder do bando define o poder usado e a região onde você disputa maioria.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/13028.jpg",
+          "source": "https://ludopedia.com.br/jogo/ethnos"
+        },
+        {
+          "id": "endless-winter",
+          "name": "Endless Winter",
+          "description": "Conduza seu povo pela América pré-histórica. Combine cartas e trabalhadores para caçar, desenvolver sua cultura e disputar regiões.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/26398.jpg",
+          "source": "https://ludopedia.com.br/jogo/endless-winter-paleoamericans"
+        },
+        {
+          "id": "cthulhu-wars",
+          "name": "Cthulhu Wars",
+          "description": "Comande uma facção de horrores cósmicos, capture portais e cumpra objetivos para desbloquear feitiços. Cada facção tem suas próprias condições e poderes.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/947.jpg",
+          "source": "https://ludopedia.com.br/jogo/cthulhu-wars"
+        },
+        {
+          "id": "arcs",
+          "name": "Arcs",
+          "description": "Dispute um império espacial em crise. O jeito como você segue as cartas dos rivais determina suas ações, enquanto as ambições da partida mudam o que vale pontos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/35661.jpg",
+          "source": "https://ludopedia.com.br/jogo/arcs"
+        },
+        {
+          "id": "food-chain-magnate",
+          "name": "Food Chain Magnate",
+          "description": "Monte uma rede de lanchonetes, contrate funcionários e crie campanhas que geram demanda. Preço, localização e alcance do marketing definem quem atende cada cliente.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/8581.jpg",
+          "source": "https://ludopedia.com.br/jogo/food-chain-magnate"
+        },
+        {
+          "id": "rising-sun",
+          "name": "Rising Sun",
+          "description": "Lidere clãs no Japão mítico, faça alianças e dispute províncias. A cada guerra, decida em segredo como distribuir suas moedas entre as opções de batalha.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/11538.jpg",
+          "source": "https://ludopedia.com.br/jogo/rising-sun"
+        }
+      ]
+    },
+    {
+      "id": "best-pesado",
+      "name": "Best Pesado",
+      "description": "O destaque entre os jogos mais complexos e exigentes.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "gwt-nova-zelandia",
+          "name": "GWT: Nova Zelândia",
+          "description": "Conduza ovelhas pela Nova Zelândia, melhore seu rebanho e envie produtos por rotas marítimas. Contrate especialistas para desenvolver sua estratégia.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/31174.jpg",
+          "source": "https://ludopedia.com.br/jogo/great-western-trail-new-zealand"
+        },
+        {
+          "id": "tzolkin",
+          "name": "Tzolk'in",
+          "description": "Posicione trabalhadores em engrenagens que giram a cada rodada. Retirá-los mais tarde fortalece suas ações, mas exige planejar alimento e tempo com cuidado.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/422.jpg",
+          "source": "https://ludopedia.com.br/jogo/tzolk-in-the-mayan-calendar"
+        },
+        {
+          "id": "brass-lancashire",
+          "name": "Brass: Lancashire",
+          "description": "Construa indústrias e conecte cidades durante a Revolução Industrial inglesa, primeiro com canais e depois com ferrovias. Use carvão, ferro e algodão para desenvolver sua rede.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/13196.jpg",
+          "source": "https://ludopedia.com.br/jogo/brass-lancashire"
+        },
+        {
+          "id": "nucleum",
+          "name": "Nucleum",
+          "description": "Expanda ferrovias, construa cidades e gere energia numa Saxônia industrial alternativa. Use suas peças como ações ou como trechos da rede para ligar novos locais.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56124.jpg",
+          "source": "https://ludopedia.com.br/jogo/nucleum"
+        },
+        {
+          "id": "endless-winter",
+          "name": "Endless Winter",
+          "description": "Conduza seu povo pela América pré-histórica. Combine cartas e trabalhadores para caçar, desenvolver sua cultura e disputar regiões.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/26398.jpg",
+          "source": "https://ludopedia.com.br/jogo/endless-winter-paleoamericans"
+        },
+        {
+          "id": "endeavor-mar-profundo",
+          "name": "Endeavor: Mar Profundo",
+          "description": "Lidere uma equipe de pesquisa oceânica e explore diferentes profundidades. Envie mergulhadores, publique descobertas e contribua para a conservação marinha.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/39229.jpg",
+          "source": "https://ludopedia.com.br/jogo/endeavor-deep-sea"
+        },
+        {
+          "id": "flotilla",
+          "name": "Flotilla",
+          "description": "Recupere recursos de um mundo submerso e troque expedições marítimas pela construção de uma cidade flutuante quando for vantajoso. A escolha muda o uso de seus componentes.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/21772.jpg",
+          "source": "https://ludopedia.com.br/jogo/flotilla"
+        },
+        {
+          "id": "duna-uprising",
+          "name": "Duna: Uprising",
+          "description": "Dispute influência e conflitos em Arrakis combinando construção de baralho e alocação de agentes. Espiões abrem novas jogadas, e vermes da areia podem decidir batalhas.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56534.jpg",
+          "source": "https://ludopedia.com.br/jogo/dune-imperium-uprising"
+        },
+        {
+          "id": "shackleton-base",
+          "name": "Shackleton Base",
+          "description": "Construa instalações numa base lunar e coordene astronautas de diferentes especialidades. As corporações escolhidas na partida mudam os projetos e as fontes de pontos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/68203.jpg",
+          "source": "https://ludopedia.com.br/jogo/shackleton-base-a-journey-to-the-moon"
+        },
+        {
+          "id": "golem",
+          "name": "Golem",
+          "description": "Comande golens pela cidade de Praga, estude livros e reúna artefatos. Use seus estudantes para acompanhar as criaturas e controlar suas ações.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/24141.jpg",
+          "source": "https://ludopedia.com.br/jogo/golem"
+        },
+        {
+          "id": "yokohama",
+          "name": "Yokohama",
+          "description": "Movimente seu presidente entre bairros comerciais usando uma rede de assistentes. Produza mercadorias, cumpra pedidos e invista em tecnologia e edifícios.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/10576.jpg",
+          "source": "https://ludopedia.com.br/jogo/yokohama"
+        },
+        {
+          "id": "arcs",
+          "name": "Arcs",
+          "description": "Dispute um império espacial em crise. O jeito como você segue as cartas dos rivais determina suas ações, enquanto as ambições da partida mudam o que vale pontos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/35661.jpg",
+          "source": "https://ludopedia.com.br/jogo/arcs"
+        },
+        {
+          "id": "um-banquete-a-odin",
+          "name": "Um Banquete a Odin",
+          "description": "Organize a vida de um povo viking com caça, comércio e expedições. Encaixe as mercadorias no tabuleiro pessoal para cobrir espaços e aumentar a renda.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/11425.jpg",
+          "source": "https://ludopedia.com.br/jogo/a-feast-for-odin"
+        },
+        {
+          "id": "food-chain-magnate",
+          "name": "Food Chain Magnate",
+          "description": "Monte uma rede de lanchonetes, contrate funcionários e crie campanhas que geram demanda. Preço, localização e alcance do marketing definem quem atende cada cliente.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/8581.jpg",
+          "source": "https://ludopedia.com.br/jogo/food-chain-magnate"
+        },
+        {
+          "id": "as-ruinas-perdidas-de-arnak",
+          "name": "As Ruínas Perdidas de Arnak",
+          "description": "Explore uma ilha perdida, enfrente guardiões e pesquise ruínas. Seu baralho e o posicionamento dos exploradores determinam o que você consegue descobrir.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25895.jpg",
+          "source": "https://ludopedia.com.br/jogo/lost-ruins-of-arnak"
+        },
+        {
+          "id": "o-incosciente",
+          "name": "O Incosciente",
+          "description": "Pesquise os sonhos de pacientes na Viena de Freud. Seu círculo de psicanalistas usa ideias, interpretações e produção científica para avançar na profissão.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/30978.jpg",
+          "source": "https://ludopedia.com.br/jogo/unconscious-mind"
+        }
+      ]
+    },
+    {
+      "id": "arte",
+      "name": "Jogo mais bonito",
+      "description": "O jogo que mais impressionou pela arte e pelos componentes.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "thunder-road-vendetta",
+          "name": "Thunder Road Vendetta",
+          "description": "Role dados para pilotar sua equipe numa estrada pós-apocalíptica. Obstáculos, colisões e tiros atrapalham a corrida e podem destruir os carros.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/52997.jpg",
+          "source": "https://ludopedia.com.br/jogo/thunder-road-vendetta"
+        },
+        {
+          "id": "finspan",
+          "name": "Finspan",
+          "description": "Explore as zonas do oceano e acomode espécies no seu tabuleiro. Combine efeitos de peixes, ovos e cardumes para construir um ecossistema que rende cada vez mais.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/77063.jpg",
+          "source": "https://ludopedia.com.br/jogo/finspan"
+        },
+        {
+          "id": "shackleton-base",
+          "name": "Shackleton Base",
+          "description": "Construa instalações numa base lunar e coordene astronautas de diferentes especialidades. As corporações escolhidas na partida mudam os projetos e as fontes de pontos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/68203.jpg",
+          "source": "https://ludopedia.com.br/jogo/shackleton-base-a-journey-to-the-moon"
+        },
+        {
+          "id": "arcs",
+          "name": "Arcs",
+          "description": "Dispute um império espacial em crise. O jeito como você segue as cartas dos rivais determina suas ações, enquanto as ambições da partida mudam o que vale pontos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/35661.jpg",
+          "source": "https://ludopedia.com.br/jogo/arcs"
+        },
+        {
+          "id": "as-ruinas-perdidas-de-arnak",
+          "name": "As Ruínas Perdidas de Arnak",
+          "description": "Explore uma ilha perdida, enfrente guardiões e pesquise ruínas. Seu baralho e o posicionamento dos exploradores determinam o que você consegue descobrir.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25895.jpg",
+          "source": "https://ludopedia.com.br/jogo/lost-ruins-of-arnak"
+        },
+        {
+          "id": "o-incosciente",
+          "name": "O Incosciente",
+          "description": "Pesquise os sonhos de pacientes na Viena de Freud. Seu círculo de psicanalistas usa ideias, interpretações e produção científica para avançar na profissão.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/30978.jpg",
+          "source": "https://ludopedia.com.br/jogo/unconscious-mind"
+        },
+        {
+          "id": "mariposas",
+          "name": "Mariposas",
+          "description": "Guie gerações de borboletas-monarca pela América do Norte. Colete flores, reproduza-se e tente completar objetivos sazonais antes de voltar ao México.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/24014.jpg",
+          "source": "https://ludopedia.com.br/jogo/mariposas"
+        },
+        {
+          "id": "rising-sun",
+          "name": "Rising Sun",
+          "description": "Lidere clãs no Japão mítico, faça alianças e dispute províncias. A cada guerra, decida em segredo como distribuir suas moedas entre as opções de batalha.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/11538.jpg",
+          "source": "https://ludopedia.com.br/jogo/rising-sun"
+        }
+      ]
+    },
+    {
+      "id": "best-carteado",
+      "name": "Best Carteado",
+      "description": "O melhor jogo de cartas no estilo carteado.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "regicide",
+          "name": "Regicide",
+          "description": "Enfrente figuras reais com um baralho comum em modo cooperativo. Os naipes ativam poderes diferentes, e o grupo precisa coordenar ataque e defesa para chegar aos reis.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/32709.jpg",
+          "source": "https://ludopedia.com.br/jogo/regicide"
+        },
+        {
+          "id": "sete-selos",
+          "name": "Sete Selos",
+          "description": "Preveja quantas vazas de cada naipe vai ganhar e use os selos para registrar sua aposta. Quem se desvia do próprio plano recebe penalidades.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/65095.jpg",
+          "source": "https://ludopedia.com.br/jogo/cthulhu-seven-seals"
+        },
+        {
+          "id": "shock",
+          "name": "Shock!",
+          "description": "Vença vazas para abrir baús de uma masmorra. Cada baú pode trazer joias ou veneno, e acumular o mesmo veneno duas vezes põe seu cavaleiro em risco.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/58099.jpg",
+          "source": "https://ludopedia.com.br/jogo/shock-knights-poisons"
+        },
+        {
+          "id": "dobro-pixar",
+          "name": "Dobro Pixar",
+          "description": "Suba o valor da pilha com personagens da Pixar. Uma carta igual pode dobrar o valor em jogo, e quem não conseguir acompanhar recolhe as cartas como penalidade.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/66291.jpg",
+          "source": "https://ludopedia.com.br/jogo/dobro-pixar"
+        },
+        {
+          "id": "monster-trick",
+          "name": "Monster Trick",
+          "description": "Acompanhe até quatro vazas em paralelo. O desafio é ganhar exatamente a quantidade que você previu antes da rodada.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/24101.jpg",
+          "source": "https://ludopedia.com.br/jogo/monster-trick"
+        },
+        {
+          "id": "rainbow",
+          "name": "Rainbow",
+          "description": "Jogue cartas isoladas, conjuntos ou sequências para disputar os pontos da mesa. As cartas usadas numa rodada se tornam os pontos disponíveis na próxima.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/68960.jpg",
+          "source": "https://ludopedia.com.br/jogo/rainbow-ii"
+        },
+        {
+          "id": "taco-loco",
+          "name": "Taco Loco",
+          "description": "Acrescente ingredientes a tacos compartilhados. Some exatamente onze para empurrar a pilha para um rival, ou passe do ponto e fique com ela.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/80753.jpg",
+          "source": "https://ludopedia.com.br/jogo/taco-loco"
+        },
+        {
+          "id": "panda-panda",
+          "name": "Panda Panda",
+          "description": "Compre, descarte ou passe cartas para formar uma das mãos vencedoras. Cada descarte dá pistas aos outros sobre o que você está tentando montar.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/63449.jpg",
+          "source": "https://ludopedia.com.br/jogo/panda-panda"
+        },
+        {
+          "id": "skull-king",
+          "name": "Skull King",
+          "description": "Aposte quantas vazas vai ganhar antes que elas comecem. Piratas, sereias e o próprio Skull King mudam a hierarquia e dificultam cumprir a previsão.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/5803.jpg",
+          "source": "https://ludopedia.com.br/jogo/skull-king"
+        },
+        {
+          "id": "dnup",
+          "name": "Dnup",
+          "description": "Jogue conjuntos de cartas de dois valores para esvaziar a mão. Quando outro jogador supera seu conjunto, as cartas voltam giradas e passam a valer os números do outro lado.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/85874.jpg",
+          "source": "https://ludopedia.com.br/jogo/dnup"
+        },
+        {
+          "id": "pinatas",
+          "name": "Pinatas",
+          "description": "Dispute vazas com pontuação que cresce conforme a mesa vence rodadas. Ao ganhar a terceira vaza, você sai da rodada e fixa a sua pontuação.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/79370.jpg",
+          "source": "https://ludopedia.com.br/jogo/pinatas"
+        },
+        {
+          "id": "salty",
+          "name": "Salty",
+          "description": "Ganhe vazas escolhendo o tempero com salinidade mais próxima dos cubos restantes. A quantidade e a cor dos cubos coletados precisam combinar com o seu prato.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/57150.jpg",
+          "source": "https://ludopedia.com.br/jogo/salty"
+        },
+        {
+          "id": "ruins",
+          "name": "Ruins",
+          "description": "Livre-se da mão superando as combinações dos rivais. Invista tochas para melhorar cartas que continuam alteradas, mesmo quando passam a outro jogador.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/71248.jpg",
+          "source": "https://ludopedia.com.br/jogo/ruins-i"
+        }
+      ]
+    },
+    {
+      "id": "best-cartas",
+      "name": "Best Cartas",
+      "description": "O destaque entre os jogos em que as cartas são o elemento principal.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "paper-tales",
+          "name": "Paper Tales",
+          "description": "Recrute personagens por seleção de cartas e monte um reino. Unidades envelhecem e saem de jogo enquanto seus edifícios e guerras acumulam pontos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/15567.jpg",
+          "source": "https://ludopedia.com.br/jogo/paper-tales"
+        },
+        {
+          "id": "lemur",
+          "name": "Lemur",
+          "description": "Descarte cartas com pelo menos um número em comum com a carta da mesa. Cartas duplas podem fazer sua mão crescer quando você já estava perto de sair.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/65730.jpg",
+          "source": "https://ludopedia.com.br/jogo/lemur"
+        },
+        {
+          "id": "fotomania",
+          "name": "Fotomania",
+          "description": "Organize fotos numeradas e coloridas em um rolo analógico. A ordem das cartas na mão é fixa, então cada movimento exige planejar o enquadramento seguinte.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/33271.jpg",
+          "source": "https://ludopedia.com.br/jogo/photograph"
+        },
+        {
+          "id": "fliptoons",
+          "name": "Fliptoons",
+          "description": "Contrate personagens de desenho animado para seu elenco. Revele suas cartas em uma grade e combine posições e habilidades para ganhar fama.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/80051.jpg",
+          "source": "https://ludopedia.com.br/jogo/fliptoons"
+        },
+        {
+          "id": "taco-loco",
+          "name": "Taco Loco",
+          "description": "Acrescente ingredientes a tacos compartilhados. Some exatamente onze para empurrar a pilha para um rival, ou passe do ponto e fique com ela.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/80753.jpg",
+          "source": "https://ludopedia.com.br/jogo/taco-loco"
+        },
+        {
+          "id": "tacta",
+          "name": "Tacta",
+          "description": "Gire e sobreponha cartas para cobrir formas correspondentes do adversário. O mosaico cresce a cada turno, abrindo e fechando espaços para pontuar.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/79397.jpg",
+          "source": "https://ludopedia.com.br/jogo/tacta"
+        },
+        {
+          "id": "polila-tramposa",
+          "name": "Polila Tramposa",
+          "description": "Livrar-se das cartas inclui tentar escondê-las. Engane o jogador que vigia a mesa sem ser flagrado, usando as cartas especiais para mudar o ritmo.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/7148.jpg",
+          "source": "https://ludopedia.com.br/jogo/mogel-motte-cheating-moth"
+        },
+        {
+          "id": "ratjack",
+          "name": "Ratjack",
+          "description": "Busque chegar exatamente a 25 e use os efeitos das cartas para mexer nos totais da mesa. Quem passa do limite é eliminado.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/68018.jpg",
+          "source": "https://ludopedia.com.br/jogo/ratjack"
+        },
+        {
+          "id": "fazenda-formidavel",
+          "name": "Fazenda Formidável",
+          "description": "Produza e troque mercadorias para atender aos pedidos dos moradores no mercado. Planeje quantas entregas consegue cumprir antes de conhecer toda a sequência de encomendas.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/80880.jpg",
+          "source": "https://ludopedia.com.br/jogo/formidable-farm"
+        }
+      ]
+    },
+    {
+      "id": "best-dice-game",
+      "name": "Best Dice Game",
+      "description": "O jogo que fez o melhor uso dos dados.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "panda-royale",
+          "name": "Panda Royale",
+          "description": "Escolha dados de diferentes cores para montar sua coleção e role todos os dados reunidos a cada rodada. Cada cor pontua de um jeito.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/62952.jpg",
+          "source": "https://ludopedia.com.br/jogo/panda-royale"
+        },
+        {
+          "id": "mountain-goats",
+          "name": "Mountain Goats",
+          "description": "Combine os resultados de quatro dados para subir montanhas numeradas. Ao chegar ao topo, colete pontos e tente manter sua cabra no lugar.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/32345.jpg",
+          "source": "https://ludopedia.com.br/jogo/mountain-goats"
+        },
+        {
+          "id": "burrao",
+          "name": "Burrão",
+          "description": "Distribua os dados e use os resultados para se livrar das suas cartas. Quem ficar com a maior carta da rodada assume o papel de burrão.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/37968.jpg",
+          "source": "https://ludopedia.com.br/jogo/double-donkey"
+        },
+        {
+          "id": "lure",
+          "name": "Lure",
+          "description": "Escolha em segredo quantos dados vai usar para pescar. Levar poucos dá prioridade, mas mais dados podem ajudar a atingir o valor exigido pelo peixe.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/64474.jpg",
+          "source": "https://ludopedia.com.br/jogo/lure"
+        }
+      ]
+    },
+    {
+      "id": "deckbuilding",
+      "name": "Deckbuilding",
+      "description": "O melhor jogo de construir e aprimorar seu baralho durante a partida.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "gwt-nova-zelandia",
+          "name": "GWT: Nova Zelândia",
+          "description": "Conduza ovelhas pela Nova Zelândia, melhore seu rebanho e envie produtos por rotas marítimas. Contrate especialistas para desenvolver sua estratégia.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/31174.jpg",
+          "source": "https://ludopedia.com.br/jogo/great-western-trail-new-zealand"
+        },
+        {
+          "id": "challengers",
+          "name": "Challengers!",
+          "description": "Recrute personagens para montar um baralho e dispute uma série de duelos de captura da bandeira. A escolha das cartas e o espaço no banco definem sua equipe.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/40133.jpg",
+          "source": "https://ludopedia.com.br/jogo/challengers"
+        },
+        {
+          "id": "fliptoons",
+          "name": "Fliptoons",
+          "description": "Contrate personagens de desenho animado para seu elenco. Revele suas cartas em uma grade e combine posições e habilidades para ganhar fama.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/80051.jpg",
+          "source": "https://ludopedia.com.br/jogo/fliptoons"
+        },
+        {
+          "id": "endless-winter",
+          "name": "Endless Winter",
+          "description": "Conduza seu povo pela América pré-histórica. Combine cartas e trabalhadores para caçar, desenvolver sua cultura e disputar regiões.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/26398.jpg",
+          "source": "https://ludopedia.com.br/jogo/endless-winter-paleoamericans"
+        },
+        {
+          "id": "duna-uprising",
+          "name": "Duna: Uprising",
+          "description": "Dispute influência e conflitos em Arrakis combinando construção de baralho e alocação de agentes. Espiões abrem novas jogadas, e vermes da areia podem decidir batalhas.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56534.jpg",
+          "source": "https://ludopedia.com.br/jogo/dune-imperium-uprising"
+        },
+        {
+          "id": "as-ruinas-perdidas-de-arnak",
+          "name": "As Ruínas Perdidas de Arnak",
+          "description": "Explore uma ilha perdida, enfrente guardiões e pesquise ruínas. Seu baralho e o posicionamento dos exploradores determinam o que você consegue descobrir.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/25895.jpg",
+          "source": "https://ludopedia.com.br/jogo/lost-ruins-of-arnak"
+        },
+        {
+          "id": "concordia",
+          "name": "Concordia",
+          "description": "Expanda uma rede comercial pelo mundo romano. As cartas que você compra servem tanto para realizar ações quanto para pontuar no fim.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/2194.jpg",
+          "source": "https://ludopedia.com.br/jogo/concordia"
+        }
+      ]
+    },
+    {
+      "id": "best-abstrato",
+      "name": "Best Abstrato",
+      "description": "O melhor desafio de lógica, padrões e posicionamento.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "sea-dragons",
+          "name": "Sea Dragons",
+          "description": "Posicione dragões para proteger os mares e disputar regiões. A forma de cada peça define como você avança, coleta tesouros e alcança os navios.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56539.jpg",
+          "source": "https://ludopedia.com.br/jogo/sea-dragons"
+        },
+        {
+          "id": "come-sail-away",
+          "name": "Come Sail Away",
+          "description": "Distribua passageiros pelos diferentes espaços de um cruzeiro. Planeje as sequências de embarque para preencher cabines e aproveitar os bônus do navio.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/58149.jpg",
+          "source": "https://ludopedia.com.br/jogo/come-sail-away"
+        },
+        {
+          "id": "verdant",
+          "name": "Verdant",
+          "description": "Combine plantas e cômodos observando as condições de luz de cada espaço. Cuide da vegetação e decore a casa para completar conjuntos e pontuar.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/32635.jpg",
+          "source": "https://ludopedia.com.br/jogo/verdant"
+        },
+        {
+          "id": "akropolis",
+          "name": "Akropolis",
+          "description": "Monte uma cidade grega com peças de três hexágonos. Sobreponha bairros para ganhar altura e posicione praças para multiplicar a pontuação dos distritos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/36012.jpg",
+          "source": "https://ludopedia.com.br/jogo/akropolis"
+        },
+        {
+          "id": "mariposas",
+          "name": "Mariposas",
+          "description": "Guie gerações de borboletas-monarca pela América do Norte. Colete flores, reproduza-se e tente completar objetivos sazonais antes de voltar ao México.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/24014.jpg",
+          "source": "https://ludopedia.com.br/jogo/mariposas"
+        }
+      ]
+    },
+    {
+      "id": "best-economico",
+      "name": "Best Econômico",
+      "description": "O melhor jogo de produção, comércio ou gestão financeira.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "gwt-nova-zelandia",
+          "name": "GWT: Nova Zelândia",
+          "description": "Conduza ovelhas pela Nova Zelândia, melhore seu rebanho e envie produtos por rotas marítimas. Contrate especialistas para desenvolver sua estratégia.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/31174.jpg",
+          "source": "https://ludopedia.com.br/jogo/great-western-trail-new-zealand"
+        },
+        {
+          "id": "tzolkin",
+          "name": "Tzolk'in",
+          "description": "Posicione trabalhadores em engrenagens que giram a cada rodada. Retirá-los mais tarde fortalece suas ações, mas exige planejar alimento e tempo com cuidado.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/422.jpg",
+          "source": "https://ludopedia.com.br/jogo/tzolk-in-the-mayan-calendar"
+        },
+        {
+          "id": "brass-lancashire",
+          "name": "Brass: Lancashire",
+          "description": "Construa indústrias e conecte cidades durante a Revolução Industrial inglesa, primeiro com canais e depois com ferrovias. Use carvão, ferro e algodão para desenvolver sua rede.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/13196.jpg",
+          "source": "https://ludopedia.com.br/jogo/brass-lancashire"
+        },
+        {
+          "id": "nucleum",
+          "name": "Nucleum",
+          "description": "Expanda ferrovias, construa cidades e gere energia numa Saxônia industrial alternativa. Use suas peças como ações ou como trechos da rede para ligar novos locais.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56124.jpg",
+          "source": "https://ludopedia.com.br/jogo/nucleum"
+        },
+        {
+          "id": "endless-winter",
+          "name": "Endless Winter",
+          "description": "Conduza seu povo pela América pré-histórica. Combine cartas e trabalhadores para caçar, desenvolver sua cultura e disputar regiões.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/26398.jpg",
+          "source": "https://ludopedia.com.br/jogo/endless-winter-paleoamericans"
+        },
+        {
+          "id": "flotilla",
+          "name": "Flotilla",
+          "description": "Recupere recursos de um mundo submerso e troque expedições marítimas pela construção de uma cidade flutuante quando for vantajoso. A escolha muda o uso de seus componentes.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/21772.jpg",
+          "source": "https://ludopedia.com.br/jogo/flotilla"
+        },
+        {
+          "id": "duna-uprising",
+          "name": "Duna: Uprising",
+          "description": "Dispute influência e conflitos em Arrakis combinando construção de baralho e alocação de agentes. Espiões abrem novas jogadas, e vermes da areia podem decidir batalhas.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56534.jpg",
+          "source": "https://ludopedia.com.br/jogo/dune-imperium-uprising"
+        },
+        {
+          "id": "shackleton-base",
+          "name": "Shackleton Base",
+          "description": "Construa instalações numa base lunar e coordene astronautas de diferentes especialidades. As corporações escolhidas na partida mudam os projetos e as fontes de pontos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/68203.jpg",
+          "source": "https://ludopedia.com.br/jogo/shackleton-base-a-journey-to-the-moon"
+        },
+        {
+          "id": "golem",
+          "name": "Golem",
+          "description": "Comande golens pela cidade de Praga, estude livros e reúna artefatos. Use seus estudantes para acompanhar as criaturas e controlar suas ações.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/24141.jpg",
+          "source": "https://ludopedia.com.br/jogo/golem"
+        },
+        {
+          "id": "yokohama",
+          "name": "Yokohama",
+          "description": "Movimente seu presidente entre bairros comerciais usando uma rede de assistentes. Produza mercadorias, cumpra pedidos e invista em tecnologia e edifícios.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/10576.jpg",
+          "source": "https://ludopedia.com.br/jogo/yokohama"
+        },
+        {
+          "id": "um-banquete-a-odin",
+          "name": "Um Banquete a Odin",
+          "description": "Organize a vida de um povo viking com caça, comércio e expedições. Encaixe as mercadorias no tabuleiro pessoal para cobrir espaços e aumentar a renda.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/11425.jpg",
+          "source": "https://ludopedia.com.br/jogo/a-feast-for-odin"
+        },
+        {
+          "id": "food-chain-magnate",
+          "name": "Food Chain Magnate",
+          "description": "Monte uma rede de lanchonetes, contrate funcionários e crie campanhas que geram demanda. Preço, localização e alcance do marketing definem quem atende cada cliente.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/8581.jpg",
+          "source": "https://ludopedia.com.br/jogo/food-chain-magnate"
+        }
+      ]
+    },
+    {
+      "id": "corrida",
+      "name": "Corrida",
+      "description": "A melhor disputa para cruzar a linha de chegada.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "thunder-road-vendetta",
+          "name": "Thunder Road Vendetta",
+          "description": "Role dados para pilotar sua equipe numa estrada pós-apocalíptica. Obstáculos, colisões e tiros atrapalham a corrida e podem destruir os carros.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/52997.jpg",
+          "source": "https://ludopedia.com.br/jogo/thunder-road-vendetta"
+        },
+        {
+          "id": "magical-athlete",
+          "name": "Magical Athlete",
+          "description": "Escolha corredores com poderes estranhos e enfrente pistas cheias de reviravoltas. As habilidades dos atletas interagem durante a corrida e mudam quem chega na frente.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/82348.jpg",
+          "source": "https://ludopedia.com.br/jogo/magical-athlete-2nd-edition"
+        },
+        {
+          "id": "formula-d",
+          "name": "Fórmula D",
+          "description": "Alterne marchas e role os dados correspondentes para avançar. Administre o desgaste do carro e calcule as paradas exigidas em cada curva.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/89.jpg",
+          "source": "https://ludopedia.com.br/jogo/formula-d"
+        },
+        {
+          "id": "elephant-rally",
+          "name": "Elephant Rally",
+          "description": "Conduza seu elefante por uma corrida caótica, empurrando outros competidores e desviando de vacas e ratos até a linha de chegada.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/27835.jpg",
+          "source": "https://ludopedia.com.br/jogo/elephant-rally"
+        }
+      ]
+    },
+    {
+      "id": "mecanicas-inovadoras",
+      "name": "Mecânicas Inovadoras",
+      "description": "O jogo que trouxe a ideia de mecânica mais criativa à mesa.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "a-ilha-do-tesouro",
+          "name": "A Ilha do Tesouro",
+          "description": "O pirata Long John Silver dá pistas sobre onde escondeu um tesouro, enquanto os outros desenham rotas e áreas de busca diretamente no mapa.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/16879.jpg",
+          "source": "https://ludopedia.com.br/jogo/treasure-island"
+        },
+        {
+          "id": "magical-athlete",
+          "name": "Magical Athlete",
+          "description": "Escolha corredores com poderes estranhos e enfrente pistas cheias de reviravoltas. As habilidades dos atletas interagem durante a corrida e mudam quem chega na frente.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/82348.jpg",
+          "source": "https://ludopedia.com.br/jogo/magical-athlete-2nd-edition"
+        },
+        {
+          "id": "um-banquete-a-odin",
+          "name": "Um Banquete a Odin",
+          "description": "Organize a vida de um povo viking com caça, comércio e expedições. Encaixe as mercadorias no tabuleiro pessoal para cobrir espaços e aumentar a renda.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/11425.jpg",
+          "source": "https://ludopedia.com.br/jogo/a-feast-for-odin"
+        },
+        {
+          "id": "brigadeiro",
+          "name": "Brigadeiro",
+          "description": "Escolha com os dedos a velocidade com que vai correr até a mesa de aniversário. Quem empata tromba, e vence quem reunir a melhor coleção de doces.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/79820.jpg",
+          "source": "https://ludopedia.com.br/jogo/brigadeiro"
+        },
+        {
+          "id": "dnup",
+          "name": "Dnup",
+          "description": "Jogue conjuntos de cartas de dois valores para esvaziar a mão. Quando outro jogador supera seu conjunto, as cartas voltam giradas e passam a valer os números do outro lado.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/85874.jpg",
+          "source": "https://ludopedia.com.br/jogo/dnup"
+        },
+        {
+          "id": "concordia",
+          "name": "Concordia",
+          "description": "Expanda uma rede comercial pelo mundo romano. As cartas que você compra servem tanto para realizar ações quanto para pontuar no fim.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/2194.jpg",
+          "source": "https://ludopedia.com.br/jogo/concordia"
+        },
+        {
+          "id": "ruins",
+          "name": "Ruins",
+          "description": "Livre-se da mão superando as combinações dos rivais. Invista tochas para melhorar cartas que continuam alteradas, mesmo quando passam a outro jogador.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/71248.jpg",
+          "source": "https://ludopedia.com.br/jogo/ruins-i"
+        },
+        {
+          "id": "challengers",
+          "name": "Challengers!",
+          "description": "Recrute personagens para montar um baralho e dispute uma série de duelos de captura da bandeira. A escolha das cartas e o espaço no banco definem sua equipe.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/40133.jpg",
+          "source": "https://ludopedia.com.br/jogo/challengers"
+        }
+      ]
+    },
+    {
+      "id": "equipes",
+      "name": "Equipes",
+      "description": "O melhor jogo para competir em equipes.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "setub",
+          "name": "Setub",
+          "description": "Monte sequências numéricas ou grupos de peças com o mesmo valor em um tabuleiro compartilhado. Novas peças podem completar vários conjuntos numa só jogada.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/56488.jpg",
+          "source": "https://ludopedia.com.br/jogo/setup"
+        },
+        {
+          "id": "tag-team",
+          "name": "Tag Team",
+          "description": "Escolha uma dupla de lutadores e encaixe novas cartas na sequência de golpes. As duas equipes executam seus movimentos automaticamente em um duelo de fliperama.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/80062.jpg",
+          "source": "https://ludopedia.com.br/jogo/tag-team"
+        }
+      ]
+    },
+    {
+      "id": "testar-sua-sorte",
+      "name": "Testar sua sorte",
+      "description": "O melhor jogo para decidir entre arriscar mais e parar a tempo.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "shock-cavaleiros-venenos",
+          "name": "Shock! Cavaleiros & Venenos",
+          "description": "Vença vazas para abrir baús de uma masmorra. Cada baú pode trazer joias ou veneno, e acumular o mesmo veneno duas vezes põe seu cavaleiro em risco.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/58099.jpg",
+          "source": "https://ludopedia.com.br/jogo/shock-knights-poisons"
+        },
+        {
+          "id": "panda-royale",
+          "name": "Panda Royale",
+          "description": "Escolha dados de diferentes cores para montar sua coleção e role todos os dados reunidos a cada rodada. Cada cor pontua de um jeito.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/62952.jpg",
+          "source": "https://ludopedia.com.br/jogo/panda-royale"
+        }
+      ]
+    },
+    {
+      "id": "cooperativo",
+      "name": "Cooperativo",
+      "description": "O melhor jogo em que a mesa colabora para um objetivo comum.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "regicide",
+          "name": "Regicide",
+          "description": "Enfrente figuras reais com um baralho comum em modo cooperativo. Os naipes ativam poderes diferentes, e o grupo precisa coordenar ataque e defesa para chegar aos reis.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/32709.jpg",
+          "source": "https://ludopedia.com.br/jogo/regicide"
+        },
+        {
+          "id": "endeavor-mar-profundo",
+          "name": "Endeavor: Mar Profundo",
+          "description": "Lidere uma equipe de pesquisa oceânica e explore diferentes profundidades. Envie mergulhadores, publique descobertas e contribua para a conservação marinha.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/39229.jpg",
+          "source": "https://ludopedia.com.br/jogo/endeavor-deep-sea"
+        }
+      ]
+    },
+    {
+      "id": "jogos-de-leilao",
+      "name": "Jogos de leilão",
+      "description": "O jogo que fez o melhor uso de lances e leilões.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "quest-inc",
+          "name": "Quest Inc",
+          "description": "Administre uma empresa que aceita missões de RPG. Contrate heróis pelo melhor preço, complete contratos e fique com a parte mais valiosa do saque.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/53852.jpg",
+          "source": "https://ludopedia.com.br/jogo/quest-inc"
+        },
+        {
+          "id": "isso-e-meu",
+          "name": "Isso é meu",
+          "description": "Divida os objetos deixados por um tio colecionador. Negocie a partilha e monte conjuntos valiosos enquanto tenta adivinhar quais itens interessam aos outros herdeiros.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/52447.jpg",
+          "source": "https://ludopedia.com.br/jogo/isso-e-meu"
+        }
+      ]
+    },
+    {
+      "id": "apenas-p-2",
+      "name": "Apenas p/ 2",
+      "description": "O melhor jogo criado para uma partida a dois.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "famiglia",
+          "name": "Famiglia",
+          "description": "Dois chefes da máfia recrutam membros de quatro famílias. Use as habilidades de cada grupo para contratar cartas mais fortes e montar a organização de maior valor.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/1658.jpg",
+          "source": "https://ludopedia.com.br/jogo/famiglia"
+        },
+        {
+          "id": "hanamikoji",
+          "name": "Hanamikoji",
+          "description": "Dispute o favor de sete artistas oferecendo presentes. Cada uma das quatro ações define o que você guarda, esconde, divide ou deixa o adversário escolher.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/11604.jpg",
+          "source": "https://ludopedia.com.br/jogo/hanamikoji"
+        },
+        {
+          "id": "tag-team",
+          "name": "Tag Team",
+          "description": "Escolha uma dupla de lutadores e encaixe novas cartas na sequência de golpes. As duas equipes executam seus movimentos automaticamente em um duelo de fliperama.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/80062.jpg",
+          "source": "https://ludopedia.com.br/jogo/tag-team"
+        }
+      ]
+    }
+  ]
+}

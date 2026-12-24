@@ -14,25 +14,28 @@
           "id": "ready-set-bet",
           "name": "Ready Set Bet",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/27ae20b1f_Capturadetela2025-12-29140955.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/36564.jpg",
           "historicalPercent": 44,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/ready-set-bet"
         },
         {
           "id": "hitster",
           "name": "Hitster",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b0648c0f4_Capturadetela2025-12-29141015.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/37895.jpg",
           "historicalPercent": 33,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/hitster"
         },
         {
           "id": "flip-7",
           "name": "Flip 7",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/1db12eb7c_Capturadetela2025-12-29141039.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/66639.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/flip-7"
         }
       ]
     },
@@ -46,17 +49,19 @@
           "id": "tichu",
           "name": "Tichu",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b55ac48a9_Capturadetela2025-12-29141125.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/537.jpg",
           "historicalPercent": 89,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/tichu"
         },
         {
           "id": "dog",
           "name": "DOG",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/66c24694f_Capturadetela2025-12-29141151.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/1071.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/dog"
         }
       ]
     },
@@ -70,41 +75,46 @@
           "id": "ubongo",
           "name": "Ubongo",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/535578183_Capturadetela2025-12-29141125.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/137.jpg",
           "historicalPercent": 44,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/ubongo"
         },
         {
           "id": "hitster",
           "name": "Hitster",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/eb00fa89e_Capturadetela2025-12-29141015.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/37895.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/hitster"
         },
         {
           "id": "tapple",
           "name": "Tapple",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/e4d388c60_Capturadetela2025-12-29141525.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/44800.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/tapple"
         },
         {
           "id": "cores-com-dicas",
           "name": "Cores com Dicas",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b34fd2fdc_Capturadetela2025-12-29141300.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/31068.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/hues-and-cues"
         },
         {
           "id": "that-s-not-a-hat",
           "name": "That's Not a Hat",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2302c05e8_Capturadetela2025-12-29141550.png",
+          "image": "https://cf.geekdo-images.com/y_8E6IhpFg5z-_9KHdQYYQ__original/img/nDlt2BB6wA2avRDDO8MKgP0bjW4=/0x0/filters:format(jpeg)/pic7386321.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/375651"
         }
       ]
     },
@@ -118,33 +128,37 @@
           "id": "flip-7",
           "name": "Flip 7",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/867304302_Capturadetela2025-12-29141039.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/66639.jpg",
           "historicalPercent": 44,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/flip-7"
         },
         {
           "id": "quacks",
           "name": "Quacks",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/fb82776d9_Capturadetela2025-12-29141629.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/18005.jpg",
           "historicalPercent": 33,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/quacks"
         },
         {
           "id": "pickomino",
           "name": "Pickomino",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/1986549ff_Capturadetela2025-12-29141653.png",
+          "image": "https://cf.geekdo-images.com/gWIFE9exHsFPBwTlja41Yg__original/img/mXQ-zvW5bOJviaz89On0s0bVDxk=/0x0/filters:format(jpeg)/pic2345051.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/15818"
         },
         {
           "id": "carnavalesco",
           "name": "Carnavalesco",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/4f38f585c_Capturadetela2025-12-29141721.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/21951.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/carnavalesco"
         }
       ]
     },
@@ -158,33 +172,37 @@
           "id": "duplo-risco",
           "name": "Duplo Risco",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b68721c85_Capturadetela2025-12-29141934.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/4760.jpg",
           "historicalPercent": 44,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/lobo-77"
         },
         {
           "id": "hitster",
           "name": "Hitster",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/98805d557_Capturadetela2025-12-29141015.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/37895.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/hitster"
         },
         {
           "id": "spellbook",
           "name": "SpellBook",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/86c0a2aa5_Capturadetela2025-12-29141945.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/54203.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/spellbook"
         },
         {
           "id": "cv",
           "name": "CV",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/8702799d5_Capturadetela2025-12-29141939.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/1826.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/cv"
         }
       ]
     },
@@ -198,41 +216,46 @@
           "id": "seas-of-strife",
           "name": "Seas of Strife",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/a6e72fd7a_Capturadetela2025-12-29142055.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/52320.jpg",
           "historicalPercent": 33,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/seas-of-strife"
         },
         {
           "id": "acquire",
           "name": "Acquire",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/320691086_Capturadetela2025-12-29142112.png",
+          "image": "https://cf.geekdo-images.com/FfguJeknahk88vKT7C3JLA__original/img/9xV86q5SLQAJtOsr0KKw5G6UOMM=/0x0/filters:format(jpeg)/pic7376875.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgameversion/651390"
         },
         {
           "id": "dog",
           "name": "DOG",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/cfda92e94_Capturadetela2025-12-29141151.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/1071.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/dog"
         },
         {
           "id": "duplo-risco",
           "name": "Duplo Risco",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/9469d3904_Capturadetela2025-12-29141934.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/4760.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/lobo-77"
         },
         {
           "id": "fuji-flush",
           "name": "Fuji Flush",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/d4e389f40_Capturadetela2025-12-29142126.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/11301.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/fuji-flush"
         }
       ]
     },
@@ -246,41 +269,46 @@
           "id": "zona-magica",
           "name": "Zona Mágica",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/71aed7533_Capturadetela2025-12-29142222.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/9962.jpg",
           "historicalPercent": 33,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/zona-magica"
         },
         {
           "id": "marvel-spider-web",
           "name": "Marvel Spider-Web",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b7e05cbb4_Capturadetela2025-12-29142236.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/26196.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/marvel-spider-web"
         },
         {
           "id": "good-face-bad-face",
           "name": "Good Face Bad Face",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/8b0082213_Capturadetela2025-12-29142249.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/46505.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/good-face-bad-face"
         },
         {
           "id": "super-mario-kart",
           "name": "Super Mario Kart",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2e9f58583_Capturadetela2025-12-29142301.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/6091.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/super-mario-kart"
         },
         {
           "id": "cv",
           "name": "CV",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/d365001b8_Capturadetela2025-12-29141939.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/1826.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/cv"
         }
       ]
     },
@@ -294,25 +322,28 @@
           "id": "tichu",
           "name": "Tichu",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/33efd2a0f_Capturadetela2025-12-29141125.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/537.jpg",
           "historicalPercent": 56,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/tichu"
         },
         {
           "id": "coffee-rush",
           "name": "Coffee Rush",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/56f397cdc_Capturadetela2025-12-29142401.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/45683.jpg",
           "historicalPercent": 33,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/coffee-rush"
         },
         {
           "id": "hitster",
           "name": "Hitster",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/a3abd6b7f_Capturadetela2025-12-29141015.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/37895.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/hitster"
         }
       ]
     },
@@ -326,41 +357,46 @@
           "id": "coffee-rush",
           "name": "Coffee Rush",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2073e4b43_Capturadetela2025-12-29142401.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/45683.jpg",
           "historicalPercent": 44,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/coffee-rush"
         },
         {
           "id": "barrage",
           "name": "Barrage",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/0b86ecfeb_Capturadetela2025-12-29142433.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/18993.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/barrage"
         },
         {
           "id": "tapestry",
           "name": "Tapestry",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/4697398a0_Capturadetela2025-12-29142452.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/22855.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/tapestry"
         },
         {
           "id": "messina-1347",
           "name": "Messina 1347",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/c9e25d0a1_Capturadetela2025-12-29142505.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/31811.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/messina-1347"
         },
         {
           "id": "wyrmspan",
           "name": "Wyrmspan",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/79510d484_Capturadetela2025-12-29142534.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/61700.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/wyrmspan"
         }
       ]
     },
@@ -374,41 +410,46 @@
           "id": "tapestry",
           "name": "Tapestry",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/62abeb4b3_Capturadetela2025-12-29142452.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/22855.jpg",
           "historicalPercent": 33,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/tapestry"
         },
         {
           "id": "pan-am",
           "name": "Pan Am",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/e9dad567d_Capturadetela2025-12-29142626.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/24387.jpg",
           "historicalPercent": 33,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/pan-am"
         },
         {
           "id": "bosk",
           "name": "Bosk",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/c48543dd1_Capturadetela2025-12-29142636.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/18936.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/bosk"
         },
         {
           "id": "blood-rage",
           "name": "Blood Rage",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/0b149334f_Capturadetela2025-12-29142656.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/7168.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/blood-rage"
         },
         {
           "id": "root",
           "name": "Root",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2960200a6_Capturadetela2025-12-29142647.png",
+          "image": "https://cf.geekdo-images.com/JUAUWaVUzeBgzirhZNmHHw__original/img/E0s2LvtFA1L5YKk-_44D4u2VD2s=/0x0/filters:format(jpeg)/pic4254509.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/237182"
         }
       ]
     },
@@ -422,41 +463,46 @@
           "id": "tapestry",
           "name": "Tapestry",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/6b310b709_Capturadetela2025-12-29142452.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/22855.jpg",
           "historicalPercent": 22,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/tapestry"
         },
         {
           "id": "ark-nova",
           "name": "Ark Nova",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/ce29fc0ed_Capturadetela2025-12-29142810.png",
+          "image": "https://cf.geekdo-images.com/SoU8p28Sk1s8MSvoM4N8pQ__original/img/g4S18szTdrXCdIwVKzMKrZrYAcM=/0x0/filters:format(jpeg)/pic6293412.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/342942"
         },
         {
           "id": "root",
           "name": "Root",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/e1c184feb_Capturadetela2025-12-29142647.png",
+          "image": "https://cf.geekdo-images.com/JUAUWaVUzeBgzirhZNmHHw__original/img/E0s2LvtFA1L5YKk-_44D4u2VD2s=/0x0/filters:format(jpeg)/pic4254509.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/237182"
         },
         {
           "id": "wyrmspan",
           "name": "Wyrmspan",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2458a67ce_Capturadetela2025-12-29142534.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/61700.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/wyrmspan"
         },
         {
           "id": "cidades-submersas",
           "name": "Cidades submersas",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2104b90fd_Capturadetela2025-12-29142757.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/18404.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/underwater-cities"
         }
       ]
     },
@@ -470,33 +516,37 @@
           "id": "coffee-rush",
           "name": "Coffee Rush",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/df6a7dbd8_Capturadetela2025-12-29142401.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/45683.jpg",
           "historicalPercent": 44,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/coffee-rush"
         },
         {
           "id": "blood-rage",
           "name": "Blood Rage",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/332c04c07_Capturadetela2025-12-29142656.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/7168.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/blood-rage"
         },
         {
           "id": "vale-dos-moinhos",
           "name": "Vale dos Moinhos",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b2e48b975_Capturadetela2025-12-29142855.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/59578.jpg",
           "historicalPercent": 22,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/windmill-valley"
         },
         {
           "id": "tapestry",
           "name": "Tapestry",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/c75779997_Capturadetela2025-12-29142452.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/22855.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/tapestry"
         }
       ]
     },
@@ -510,17 +560,19 @@
           "id": "tichu",
           "name": "Tichu",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/71dd60a6f_Capturadetela2025-12-29141125.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/537.jpg",
           "historicalPercent": 89,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/tichu"
         },
         {
           "id": "duplo-risco",
           "name": "Duplo Risco",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/a2027445e_Capturadetela2025-12-29141934.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/4760.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/lobo-77"
         }
       ]
     },
@@ -534,33 +586,37 @@
           "id": "sagrada",
           "name": "Sagrada",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/f8825d795_Capturadetela2025-12-29143007.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/11168.jpg",
           "historicalPercent": 44,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/sagrada"
         },
         {
           "id": "carnavalesco",
           "name": "Carnavalesco",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/eb533ccd7_Capturadetela2025-12-29141721.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/21951.jpg",
           "historicalPercent": 33,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/carnavalesco"
         },
         {
           "id": "pickomino",
           "name": "Pickomino",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/af4800ccf_Capturadetela2025-12-29141653.png",
+          "image": "https://cf.geekdo-images.com/gWIFE9exHsFPBwTlja41Yg__original/img/mXQ-zvW5bOJviaz89On0s0bVDxk=/0x0/filters:format(jpeg)/pic2345051.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/15818"
         },
         {
           "id": "era-idade-medieval",
           "name": "Era: Idade Medieval",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/3608d19b6_Capturadetela2025-12-29143020.png",
+          "image": "https://cf.geekdo-images.com/WMo5maeCJg0ow-KMyMw7Rg__original/img/8_ATGCcWlAPp72H6XpGfrBWXGEI=/0x0/filters:format(jpeg)/pic4547154.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/270971"
         }
       ]
     },
@@ -574,33 +630,37 @@
           "id": "clank-catacombs",
           "name": "Clank!: Catacombs",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/1396ff04e_Capturadetela2025-12-29143101.png",
+          "image": "https://cf.geekdo-images.com/cCLn9Mvb7jRSaZzHeUXhoQ__original/img/NK4hsA9nc-kdI07hR0Nc23dL_bk=/0x0/filters:format(jpeg)/pic6937913.jpg",
           "historicalPercent": 67,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://boardgamegeek.com/boardgame/365717"
         },
         {
           "id": "dominion",
           "name": "Dominion",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/6bc95374e_Capturadetela2025-12-29143111.png",
+          "image": "https://cf.geekdo-images.com/j6iQpZ4XkemZP07HNCODBA__original/img/96COuakNiLRrjDLc1sM4Zxsw4WE=/0x0/filters:format(jpeg)/pic394356.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/36218"
         },
         {
           "id": "fishing",
           "name": "Fishing",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/9fb81e6a6_Capturadetela2025-12-29143125.png",
+          "image": "https://cf.geekdo-images.com/LjqYcVKq6YrQ0rJ4H4Lusg__original/img/REAXkcbA-CtHuDU0BVNYsHUdyJM=/0x0/filters:format(png)/pic8149442.png",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/419195"
         },
         {
           "id": "it-s-a-wonderful-world",
           "name": "It's a Wonderful World",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/52330f818_Capturadetela2025-12-29143155.png",
+          "image": "https://cf.geekdo-images.com/od4vDTdXGPSVc-kjLqM11w__original/img/sN8TnSkFGCzNM01b_drFxwYnqlM=/0x0/filters:format(jpeg)/pic4651175.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/271324"
         }
       ]
     },
@@ -614,25 +674,28 @@
           "id": "seas-of-strife",
           "name": "Seas of Strife",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/2c5e174f2_Capturadetela2025-12-29142055.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/52320.jpg",
           "historicalPercent": 78,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/seas-of-strife"
         },
         {
           "id": "fishing",
           "name": "Fishing",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/f0772eacc_Capturadetela2025-12-29143125.png",
+          "image": "https://cf.geekdo-images.com/LjqYcVKq6YrQ0rJ4H4Lusg__original/img/REAXkcbA-CtHuDU0BVNYsHUdyJM=/0x0/filters:format(png)/pic8149442.png",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/419195"
         },
         {
           "id": "3-capitulos",
           "name": "3 Capítulos",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/b96fcf896_Capturadetela2025-12-29143249.png",
+          "image": "https://cf.geekdo-images.com/es3F2drfUOIVnqsTds3BDQ__original/img/aagzL4ORPemw2xi3FL4575gKYhA=/0x0/filters:format(png)/pic8940639.png",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/423517"
         }
       ]
     },
@@ -646,35 +709,40 @@
           "id": "tichu",
           "name": "Tichu",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/35bfae2e3_Capturadetela2025-12-29141125.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/537.jpg",
           "historicalPercent": 67,
-          "historicalWinner": true
+          "historicalWinner": true,
+          "source": "https://ludopedia.com.br/jogo/tichu"
         },
         {
           "id": "coffee-rush",
           "name": "Coffee Rush",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/af8a3536e_Capturadetela2025-12-29142401.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/45683.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/coffee-rush"
         },
         {
           "id": "hitster",
           "name": "Hitster",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/5cbc22f92_Capturadetela2025-12-29141015.png",
+          "image": "https://storage.googleapis.com/ludopedia-capas/37895.jpg",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://ludopedia.com.br/jogo/hitster"
         },
         {
           "id": "heat-pedal-to-the-metal",
           "name": "Heat: Pedal to the Metal",
           "description": "",
-          "image": "https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/868466e92_Capturadetela2025-12-29143333.png",
+          "image": "https://cf.geekdo-images.com/-vOrd4bOspibyohYExLqWg__original/img/iXU8a9WaVlwrkiEiOxWN06y9y5g=/0x0/filters:format(png)/pic6940449.png",
           "historicalPercent": 11,
-          "historicalWinner": false
+          "historicalWinner": false,
+          "source": "https://boardgamegeek.com/boardgame/366013"
         }
       ]
     }
-  ]
+  ],
+  "historyVersion": 1
 }
