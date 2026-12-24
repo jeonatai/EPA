@@ -19,6 +19,40 @@ let gallery=null;
 const edition=()=>data.editions.find(doc=>doc.year===selectedYear);
 const music=$('background-music');
 const musicToggle=$('music-toggle');
+const ballotDrafts=new Map();
+function savedLocal(key){
+  try{return localStorage.getItem(key);}catch{return null;}
+}
+function storeLocal(key,value){
+  try{if(value===null) localStorage.removeItem(key);else localStorage.setItem(key,value);}catch{}
+}
+let musicPaused=savedLocal('epa-music-paused')==='yes';
+const sentBallot=year=>data.submitted?.includes(year);
+const ballotKey=year=>'epa-ballot:'+data.user?.username+':'+year;
+function choicesFor(doc){
+  const choices=new Map(data.votes.filter(v=>v.year===doc.year).map(v=>[v.category,v.game]));
+  if(!data.user||sentBallot(doc.year)||doc.viewStatus!=='open') return choices;
+  const key=ballotKey(doc.year);
+  const stored=ballotDrafts.get(key)??savedLocal(key);
+  let drafts=[];
+  try{drafts=JSON.parse(stored??'[]');}catch{}
+  if(Array.isArray(drafts)) for(const entry of drafts){
+    if(!Array.isArray(entry)) continue;
+    const [category,game]=entry;
+    if(doc.categories.some(c=>c.id===category&&c.games.some(g=>g.id===game))) choices.set(category,game);
+  }
+  return choices;
+}
+function selectGame(selection){
+  const doc=data.editions.find(item=>item.year===selection.year);
+  if(!data.user||sentBallot(selection.year)||doc?.viewStatus!=='open') return;
+  const choices=choicesFor(doc);
+  choices.set(selection.category,selection.game);
+  const key=ballotKey(doc.year);
+  const value=JSON.stringify([...choices]);
+  ballotDrafts.set(key,value);
+  storeLocal(key,value);
+}
 const feedback=message=>{$('dialog-feedback').textContent=message||'';};
 function notice(message){
   $('notice').textContent=message;
@@ -77,7 +111,14 @@ function updateMusic(){
   if(track) music.src=track;
   else music.removeAttribute('src');
   music.load();
+  if(track&&!musicPaused) tryAutoplay();
 }
+function tryAutoplay(){
+  if(!musicPaused&&music.paused&&music.hasAttribute('src')) music.play().catch(()=>{});
+}
+for(const event of ['pointerdown','keydown'])document.addEventListener(event,gesture=>{
+  if(!gesture.target.closest?.('#music-toggle')) tryAutoplay();
+},{passive:true});
 function musicStatus(){
   musicToggle.textContent=music.paused?'Tocar música':'Pausar música';
   musicToggle.setAttribute('aria-pressed',String(!music.paused));
@@ -85,7 +126,9 @@ function musicStatus(){
 music.addEventListener('play',musicStatus);
 music.addEventListener('pause',musicStatus);
 musicToggle.addEventListener('click',async()=>{
-  if(!music.paused){music.pause();return;}
+  musicPaused=!music.paused;
+  storeLocal('epa-music-paused',musicPaused?'yes':null);
+  if(musicPaused){music.pause();return;}
   try{await music.play();}catch{notice('A música não pôde ser carregada. Tente novamente.');}
 });
 function renderResult(result){
@@ -219,12 +262,19 @@ function render(){
       '</p><span>'+(e.viewStatus==='published'?'Ver resultados':e.viewStatus==='open'?'Ir para votação':'Ver edição')+'</span></a>';
   }).join('');
   const results=new Map((data.results[doc.year]??[]).map(result=>[result.category,result]));
-  const choices=new Map(data.votes.filter(v=>v.year===doc.year).map(v=>[v.category,v.game]));
+  const choices=choicesFor(doc);
+  const ballotSent=sentBallot(doc.year);
   const progress=$('ballot-progress');
   progress.hidden=!data.user || !open || !doc.categories.length;
   const completed=doc.categories.filter(c=>choices.has(c.id)).length;
   progress.innerHTML=progress.hidden?'':'<strong>'+completed+' de '+doc.categories.length+
-    ' categorias votadas</strong><progress aria-label="Progresso da votação" value="'+completed+'" max="'+doc.categories.length+'"></progress>';
+    ' categorias escolhidas</strong><progress aria-label="Progresso da votação" value="'+completed+'" max="'+doc.categories.length+'"></progress>';
+  const finish=$('ballot-finish');
+  finish.hidden=!open||!data.user||!doc.categories.length;
+  const left=doc.categories.length-completed;
+  finish.innerHTML=finish.hidden?'':ballotSent?'<p><strong>Votação enviada.</strong> Consulte as escolhas em Minha conta.</p>':
+    '<div><strong>Enviar votação</strong><p>'+(left?(left===1?'Falta escolher uma categoria.':'Faltam '+left+' categorias.'):'Confira suas escolhas antes de enviar. O envio é definitivo.')+
+    '</p></div><button id="send-ballot" class="primary" type="button"'+(left?' disabled':'')+'>Enviar votação</button>';
   $('categories').setAttribute('aria-busy','false');
   const cards=!nominees&&!published?[]:doc.categories.map(category=>{
     const heading='<div class="category-heading"><div><h3>'+esc(category.name)+'</h3>'+(category.description?'<p>'+esc(category.description)+'</p>':'')+'</div></div>';
@@ -234,7 +284,7 @@ function render(){
       return '<button class="game '+(chosen?'selected':'')+'" type="button" data-category="'+esc(category.id)+
         '" data-game="'+esc(game.id)+'"'+(chosen?' data-choice="'+esc(category.id)+'"':'')+'>'+
         coverFrame(game)+'<span class="game-copy"><strong>'+esc(game.name)+'</strong>'+
-        '<span class="game-status">'+(chosen?'Seu voto':'Ver jogo')+'</span></span></button>';
+        '<span class="game-status">'+(chosen?(ballotSent||!open?'Seu voto':'Selecionado'):'Ver jogo')+'</span></span></button>';
     }).join('');
     return '<section class="category" id="categoria-'+esc(category.id)+'">'+heading+'<div class="game-grid">'+gameCards+'</div></section>';
   });
@@ -274,24 +324,26 @@ function reviewGame(selection){
   const group=doc?.categories.find(item=>item.id===category);
   const nominee=group?.games.find(item=>item.id===game);
   if(!nominee) return false;
-  const media=year===2026?data.media2026?.[nominee.source?.split('/').at(-1)]:null;
+  const media=nominee.gallery??data.media2026?.[nominee.source?.split('/').at(-1)];
   const photos=[...new Set([nominee.image,...(media?.photos??[])].filter(Boolean))];
   gallery=photos.length?{photos,index:0,name:nominee.name,hasCover:Boolean(nominee.image)}:null;
   const imageArea=gallery?'<div id="game-carousel">'+galleryMarkup()+'</div>':coverFrame(nominee,true);
   const duration=media?.durationRange;
   const time=duration?Math.round((duration[0]+duration[1])/2):media?.minutes;
-  const stats=media?'<dl class="game-facts"><div><dt>Jogadores</dt><dd>'+esc(media.players)+'</dd></div>'+
-    '<div><dt>Duração estimada</dt><dd>'+(duration?'≈ ':'')+esc(time)+' min'+
-    (duration?' <span class="game-range">('+esc(duration.join('–'))+' min no BGG)</span>':'')+'</dd></div></dl>':'';
-  const chosen=data.votes.some(v=>v.year===year&&v.category===category&&v.game===game);
-  const canVote=doc.viewStatus==='open'&&!chosen;
+  const stats=media&&(media.players||time)?'<dl class="game-facts">'+
+    (media.players?'<div><dt>Jogadores</dt><dd>'+esc(media.players)+'</dd></div>':'')+
+    (time?'<div><dt>Duração estimada</dt><dd>'+(duration?'≈ ':'')+esc(time)+' min'+
+    (duration?' <span class="game-range">('+esc(duration.join('–'))+' min no BGG)</span>':'')+'</dd></div>':'')+'</dl>':'';
+  const chosen=choicesFor(doc).get(category)===game;
+  const sent=sentBallot(year);
+  const canVote=doc.viewStatus==='open'&&!chosen&&!sent;
   const source=nominee.source?'<div class="game-sources"><a class="game-source" href="'+esc(nominee.source)+'" target="_blank" rel="noopener noreferrer">'+
     (nominee.source.includes('ludopedia.com.br')?'Ludopedia':'BoardGameGeek')+'</a>'+
     (media?.photoSource?'<a class="game-source" href="'+esc(media.photoSource)+'" target="_blank" rel="noopener noreferrer">BoardGameGeek</a>':'')+'</div>':'';
   const action=canVote?(data.user?
-    '<form id="vote-form"><button class="primary" type="submit">Confirmar voto</button></form>':
+    '<form id="vote-form"><button class="primary" type="submit">Selecionar este jogo</button></form>':
     '<button type="button" class="primary" data-action="vote-login">Entrar para votar</button>'):
-    '<p class="muted">'+(chosen?'Seu voto nesta categoria':'Votação fechada')+'</p>';
+    '<p class="muted">'+(chosen?(sent||doc.viewStatus!=='open'?'Seu voto nesta categoria':'Jogo selecionado. Envie a votação no fim da página.'):sent?'Votação enviada':'Votação fechada')+'</p>';
   show(nominee.name,'<article class="game-review">'+imageArea+
     '<div class="game-review-copy"><p class="eyebrow">'+esc(group.name)+'</p>'+
     stats+'<p>'+esc(nominee.description||'Resumo ainda não cadastrado.')+'</p>'+source+action+'</div></article>');
@@ -357,8 +409,9 @@ async function loadRegisteredUsers(search='',after=''){
         'aria-label="Tornar '+esc(user.username)+' admin" data-username="'+esc(user.username)+'"');
       const remove=user.canDelete?button('delete-user','Excluir',
         'aria-label="Excluir '+esc(user.username)+'" data-username="'+esc(user.username)+'"','danger'):'';
+      const votes=button('user-votes','Ver votos','data-username="'+esc(user.username)+'" aria-label="Ver votos de '+esc(user.username)+'"');
       return '<li><div><strong>'+esc(user.username)+'</strong><span class="user-role muted" tabindex="-1">'+label+
-        '</span></div><div class="user-actions">'+promote+remove+'</div></li>';
+        '</span></div><div class="user-actions">'+votes+promote+remove+'</div></li>';
     });
     list.insertAdjacentHTML('beforeend',rows.join(''));
     status.textContent=list.childElementCount?'':'Nenhum usuário encontrado.';
@@ -409,6 +462,74 @@ async function removeUser(target){
     target.disabled=false;
   }
 }
+async function userVotes(username){
+  const entries=await request('admin/user-votes?'+new URLSearchParams({username}));
+  show('Votos de '+username,
+    '<div class="profile-actions">'+button('registered-users','Voltar aos usuários')+'</div>'+
+    (entries.votes.length?'<ul class="registered-users">'+entries.votes.map(vote=>{
+      const attrs='data-username="'+esc(username)+'" data-year="'+vote.year+'" data-category="'+esc(vote.category)+'" data-game="'+esc(vote.game)+'"';
+      return '<li><div><strong>'+esc(vote.gameName)+'</strong><span class="user-role muted">'+vote.year+' · '+esc(vote.categoryName)+
+        '</span></div>'+button('delete-vote','Remover voto',attrs,'danger')+'</li>';
+    }).join('')+'</ul>':'<p class="muted">Nenhum voto registrado.</p>'));
+}
+async function removeVote(target){
+  const {username,year,category,game}=target.dataset;
+  const name=target.closest('li').querySelector('strong').textContent;
+  if(!confirm('Remover o voto de '+username+' em '+name+'?')) return;
+  target.disabled=true;
+  try{
+    await request('admin/delete-vote',{username,year:Number(year),category,game});
+    await refresh();
+    await userVotes(username);
+    feedback('Voto removido.');
+  }finally{target.disabled=false;}
+}
+function gameNameKey(name){
+  return name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+}
+let reusableGames=[];
+function reuseGame(categoryIndex){
+  const category=draft.categories[categoryIndex];
+  const excluded=new Set(category.games.map(game=>gameNameKey(game.name)));
+  const catalog=new Map();
+  for(const item of [...draft.categories,...data.editions.flatMap(edition=>edition.categories)]){
+    for(const game of item.games){
+      const key=gameNameKey(game.name);
+      if(key&&!excluded.has(key)&&!catalog.has(key)) catalog.set(key,game);
+    }
+  }
+  reusableGames=[...catalog.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+  const opts=reusableGames.map((game,i)=>'<option value="'+i+'">'+esc(game.name)+'</option>').join('');
+  show('Copiar jogo existente','<form class="fields" id="reuse-game-form" data-category="'+categoryIndex+'">'+
+    '<label>Jogo para copiar<select name="game" required><option value="">Selecione um jogo</option>'+opts+'</select></label>'+
+    '<div class="form-actions"><button type="submit" class="primary"'+(opts?'':' disabled')+'>Copiar jogo</button>'+
+    button('back-from-reuse','Voltar ao rascunho')+'</div></form>');
+}
+async function findGamePhotos(gamePath,trigger){
+  const game=getField(gamePath);
+  const name=game.name.trim();
+  if(name.length<3){feedback('Digite o nome do jogo antes de buscar as fotos.');return;}
+  const originalDraft=draft;
+  const originalImage=game.image;
+  const container=trigger.closest('.admin-game');
+  const status=container?.querySelector('.game-photo-status');
+  const lookup=container?.querySelector('[data-action="ludo-photos"]');
+  if(!lookup||lookup.disabled) return;
+  lookup.disabled=true;
+  if(status) status.textContent='Buscando na Ludopedia…';
+  try{
+    const found=await request('admin/import-game',{name});
+    if(draft!==originalDraft||game.name.trim()!==name||game.image!==originalImage||!container.isConnected) return;
+    Object.assign(game,found);
+    dirty=true;
+    const preview=container.querySelector('.photo-preview');
+    preview.src=game.image;
+    preview.hidden=false;
+    if(status) status.textContent=game.gallery?.photos.length?game.gallery.photos.length+' fotos extras adicionadas.':'Capa adicionada.';
+    feedback('Salve a edição para aplicar as imagens.');
+  }catch(error){if(status)status.textContent=error.message;}
+  finally{lookup.disabled=false;}
+}
 function musicAdmin(){
   const remove=data.music?button('remove-music','Remover música','','danger'):'';
   show('Música de fundo',
@@ -442,8 +563,9 @@ function adminRender(focusPath,preserve=true){
         '<summary draggable="true" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"><span>'+esc(g.name||'Novo jogo')+'</span></summary>'+
         '<div class="fields admin-item-body">'+field('Nome do jogo',gp+'.name',g.name,130,true)+field('Resumo do jogo',gp+'.description',g.description,400)+
         '<label>Foto do jogo<input type="file" accept="image/png,image/jpeg,image/webp,image/avif" data-photo="'+gp+'"></label>'+
-        '<span class="muted" role="status">'+(g.image?'Foto cadastrada':'')+'</span>'+
-        (g.image?'<img class="photo-preview" loading="lazy" src="'+esc(g.image)+'" alt="Foto cadastrada">':'')+
+        '<span class="muted game-photo-status" role="status">'+(g.image?'Capa cadastrada'+(g.gallery?.photos.length?' · '+g.gallery.photos.length+' fotos extras':''):'')+'</span>'+
+        '<img class="photo-preview" loading="lazy" '+(g.image?'src="'+esc(g.image)+'"':'hidden')+' alt="Capa cadastrada">'+
+        button('ludo-photos','Buscar fotos na Ludopedia','data-path="'+gp+'"')+
         '<details class="historical-fields"><summary>Classificação histórica</summary>'+
         '<label>Percentual publicado<input type="number" min="0" max="100" step="0.01" data-field="'+gp+
         '.historicalPercent" value="'+esc(g.historicalPercent)+'"></label>'+
@@ -460,6 +582,7 @@ function adminRender(focusPath,preserve=true){
       field('Resultado histórico (edições sem votos no site)',path+'.historicalResult',c.historicalResult,240)+
       '<div class="admin-sort-list" data-category-index="'+i+'">'+games+'</div>'+
       '<div class="form-actions">'+button('add-game','Adicionar jogo','data-c="'+i+'"')+
+      button('reuse-game','Copiar jogo existente','data-c="'+i+'"')+
       button('remove-category','Remover categoria','data-c="'+i+'"','danger')+'</div></div></details>';
   }).join('');
   show('Painel administrativo',title+'<form class="fields" id="edition-form">'+
@@ -584,6 +707,28 @@ $('categories').addEventListener('click',event=>{
   const {category,game}=target.dataset;
   reviewGame({year:selectedYear,category,game});
 });
+$('ballot-finish').addEventListener('click',async event=>{
+  const target=event.target.closest('#send-ballot');
+  if(!target||target.disabled||voting) return;
+  const doc=edition();
+  if(!data.user||sentBallot(doc.year)||doc.viewStatus!=='open') return;
+  const map=choicesFor(doc);
+  const choices=doc.categories.map(item=>({category:item.id,game:map.get(item.id)}));
+  if(choices.some(item=>!item.game)||!confirm('Enviar todas as escolhas? Após o envio, a votação não pode ser alterada.')) return;
+  const key=ballotKey(doc.year);
+  voting=true;
+  target.disabled=true;
+  try{
+    await request('submit-ballot',{year:doc.year,choices});
+    ballotDrafts.delete(key);
+    storeLocal(key,null);
+    notice('Votação enviada.');
+    await refresh().catch(()=>notice('Votação enviada. Atualize a página para consultar suas escolhas.'));
+  }catch(error){
+    if(error.status===409) await refresh().catch(()=>{});
+    notice(error.message);
+  }finally{voting=false;target.disabled=false;}
+});
 function mayLeaveDraft(){
   if(uploading||saving||voting){feedback('Aguarde a operação terminar.');return false;}
   return !dirty || confirm('Sair sem salvar as alterações desta edição?');
@@ -630,6 +775,11 @@ dialog.addEventListener('change',async event=>{
     else target.value=draft.year;
     return;
   }
+  const gameName=target.dataset.field?.match(/^(categories\.\d+\.games\.\d+)\.name$/)?.[1];
+  if(gameName&&target.value.trim().length>=3&&!getField(gameName).image){
+    await findGamePhotos(gameName,target);
+    return;
+  }
   if(!target.dataset.photo||!target.files[0])return;
   if(uploading||saving){target.value='';feedback('Aguarde a operação terminar.');return;}
   const photo=target.files[0],path=target.dataset.photo,form=$('edition-form'),save=form.querySelector('[type="submit"]');
@@ -668,6 +818,15 @@ dialog.addEventListener('click',async event=>{
     if(action==='more-users'){await loadRegisteredUsers(target.dataset.search,target.dataset.after);return;}
     if(action==='promote-user'){await promoteUser(target);return;}
     if(action==='delete-user'){await removeUser(target);return;}
+    if(action==='user-votes'){await userVotes(target.dataset.username);return;}
+    if(action==='delete-vote'){await removeVote(target);return;}
+    if(action==='ludo-photos'){await findGamePhotos(path,target);return;}
+    if(action==='reuse-game'){
+      if(draft.categories[c].games.length>=50) throw new Error('Limite de 50 jogos por categoria.');
+      reuseGame(Number(c));
+      return;
+    }
+    if(action==='back-from-reuse'){adminRender();return;}
     if(action==='music-admin'){
       if(mayLeaveDraft()){dirty=false;musicAdmin();}
       return;
@@ -760,20 +919,25 @@ dialog.addEventListener('submit',async event=>{
     if(form.id==='vote-form'){
       const selection=pendingVote;
       if(!selection||!data.user) return;
-      voting=true;
-      try{
-        await request('vote',selection);
-        dialog.close();
-        notice('Voto registrado.');
-        await refresh().catch(()=>notice('Voto registrado. Atualize a página para ver sua escolha.'));
-        if(selectedYear===selection.year) document.querySelector('[data-choice="'+selection.category+'"]')?.focus({preventScroll:true});
-      }catch(error){
-        if(error.status===409){
-          await refresh().catch(()=>{});
-          reviewGame(selection);
-        }
-        feedback(error.message);
-      }finally{voting=false;}
+      selectGame(selection);
+      dialog.close();
+      render();
+      document.querySelector('[data-choice="'+selection.category+'"]')?.focus({preventScroll:true});
+      notice('Escolha salva no rascunho.');
+      return;
+    }
+    if(form.id==='reuse-game-form'){
+      const game=reusableGames[Number(values.game)];
+      const i=Number(form.dataset.category);
+      if(!game||!draft.categories[i]||values.game==='') return;
+      const {name,description,image,source}=game;
+      const media=game.gallery??data.media2026?.[source?.split('/').at(-1)];
+      const gallery=media?structuredClone(media):undefined;
+      const games=draft.categories[i].games;
+      games.push({id:crypto.randomUUID(),name,description,image,source,gallery});
+      dirty=true;
+      adminRender('categories.'+i+'.games.'+(games.length-1)+'.name');
+      feedback('Jogo copiado. Salve a edição para aplicar.');
       return;
     }
     if(form.id==='user-search-form'){

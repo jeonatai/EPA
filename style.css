@@ -54,6 +54,8 @@ nav a:hover { color: var(--text); }
 .status[data-status="open"]::before { background: var(--success); }
 .status[data-status="published"]::before { background: var(--accent); }
 .status[data-status="awaiting"]::before { background: var(--accent); }
+.ballot-finish { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; margin-top: 1.25rem; padding: 1rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--raised); }
+.ballot-finish p { color: var(--muted); }
 .result-clock { display: grid; gap: .15rem; margin-top: 1.25rem; color: var(--text); }
 .result-clock [role="timer"] { font-size: clamp(1.45rem, 3.5vw, 2.4rem); font-weight: 820; color: var(--accent); font-variant-numeric: tabular-nums; }
 .result-clock time { color: var(--muted); font-size: .9rem; }

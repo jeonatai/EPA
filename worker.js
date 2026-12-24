@@ -35,8 +35,17 @@ const validUsername = value => typeof value==='string' && /^[a-z0-9_.-]{3,32}$/.
 const string = (value,max,required=false) => typeof value==='string' && value.length<=max && (!required||value.trim().length>0);
 const validPercent = value => Number.isFinite(value) && value>=0 && value<=100;
 const validVoteCount = value => Number.isSafeInteger(value) && value>=0;
+const validLudoCover = value => /^https:\/\/storage\.googleapis\.com\/ludopedia-capas\/\d{1,12}(?:_[mt])?\.jpg$/.test(value);
+const validLudoPhoto = value => /^https:\/\/storage\.googleapis\.com\/ludopedia-imagens-jogo\/[a-z0-9]+_\d+\.(?:jpe?g|png|webp)$/i.test(value);
+const validLudoSource = value => /^https:\/\/ludopedia\.com\.br\/jogo\/[a-z0-9-]{1,180}$/.test(value);
+const validGallery = value => value&&Array.isArray(value.photos)&&value.photos.length<=12&&
+  value.photos.every(photo=>string(photo,300)&&(validLudoPhoto(photo)||/^https:\/\/cf\.geekdo-images\.com\/[A-Za-z0-9_=/():.-]+$/.test(photo)))&&
+  (value.players==null||string(value.players,45))&&(value.minutes==null||(Number.isInteger(value.minutes)&&value.minutes>0))&&
+  (value.photoSource==null||/^https:\/\/boardgamegeek\.com\/boardgame\/\d{1,12}$/.test(value.photoSource))&&
+  (value.durationRange==null||(Array.isArray(value.durationRange)&&value.durationRange.length===2&&
+    value.durationRange.every(min=>Number.isInteger(min)&&min>0)&&value.durationRange[0]<=value.durationRange[1]));
 const validImage = value => string(value,300) && (!value ||
-  presetCovers.has(value) ||
+  presetCovers.has(value) || validLudoCover(value) ||
   /^\/fotos\/[a-f0-9]{64}\.(png|jpg|webp|avif)$/.test(value) ||
   (value.startsWith(archiveCoverSource) && /^[a-zA-Z0-9_-]+\.png$/.test(value.slice(archiveCoverSource.length))));
 const timestamp = value => Number.isSafeInteger(value) && value>0 && value<=8640000000000000;
@@ -65,13 +74,15 @@ function validEdition(doc){
       string(c.historicalResult,240) && Array.isArray(c.games) && c.games.length<=50 &&
       new Set(c.games.map(g=>g?.id)).size===c.games.length && c.games.every(g=>g && validId(g.id) &&
         string(g.name,130,true) && string(g.description,400) && validImage(g.image) &&
-        (g.source===undefined||knownGameSources.has(g.source)) &&
+        (g.source===undefined||knownGameSources.has(g.source)||validLudoSource(g.source)) &&
+        (g.gallery===undefined||validGallery(g.gallery)) &&
         (g.historicalVotes==null||validVoteCount(g.historicalVotes)) &&
         (g.historicalPercent==null||validPercent(g.historicalPercent)) &&
         (g.historicalWinner===undefined||typeof g.historicalWinner==='boolean')));
 }
 const normalize = doc => ({...doc,categories:doc.categories.map(c=>({...c,historicalResult:c.historicalResult??''}))});
 const comparableName = name => name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const slugName = name => name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const sameGame = (left,right) => left.id===right.id || comparableName(left.name)===comparableName(right.name);
 function withArchive(doc){
   const archive=archiveEditions.get(doc.year);
@@ -103,9 +114,16 @@ function mergeBallot(doc){
       if(!preset) return item;
       return {...preset,...item,description:item.description||preset.description,image:item.image||preset.image};
     });
-    return {...previous,name:category.name,description:previous.description||category.description,games:[...games,...additions]};
+    return {...previous,name:doc.ballotVersion?previous.name:category.name,description:previous.description||category.description,games:[...games,...additions]};
   });
-  return {...doc,ballotVersion:ballot2026.version,categories:[...categories,...doc.categories.filter(category=>!importedIds.has(category.id))]};
+  const complete=[...categories,...doc.categories.filter(category=>!importedIds.has(category.id))];
+  if(!doc.ballotVersion) return {...doc,ballotVersion:ballot2026.version,categories:complete};
+  const previousIds=new Set(doc.categories.map(category=>category.id));
+  const updated=new Map(complete.map(category=>[category.id,category]));
+  return {...doc,ballotVersion:ballot2026.version,categories:[
+    ...doc.categories.map(category=>updated.get(category.id)??category),
+    ...complete.filter(category=>!previousIds.has(category.id))
+  ]};
 }
 async function installBallot(q){
   const row=await q("SELECT revision,document FROM editions WHERE year=2026 AND coalesce(json_extract(document,'$.ballotVersion'),0)<?",ballot2026.version).first();
@@ -199,6 +217,40 @@ function audioExtension(buffer){
 }
 const musicSetting = q => q("SELECT value FROM settings WHERE key='background-music'").first();
 const writeMusic = (q,key) => q("INSERT INTO settings(key,value) VALUES('background-music',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",key).run();
+const submissionPrefix = year => 'submission:'+year+':';
+async function fetchLudoPage(url){
+  const response=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(5000),headers:{Accept:'text/html'}});
+  if(!response.ok||!response.headers.get('Content-Type')?.includes('text/html')) return '';
+  return (await response.text()).slice(0,1200000);
+}
+async function importLudopedia(name){
+  const known=presetGames.find(game=>validLudoSource(game.source)&&comparableName(game.name)===comparableName(name));
+  if(known){
+    const gallery=known.gallery??media2026[known.source.split('/').at(-1)];
+    return {image:known.image,source:known.source,gallery:gallery?{players:gallery.players,minutes:gallery.minutes,photos:gallery.photos}:undefined};
+  }
+  const origin='https://ludopedia.com.br';
+  const matches=(html,pattern)=>[...new Set(html.match(pattern)??[])];
+  function extract(html,source){
+    const title=html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1]?.split('|')[0]?.trim()?.replaceAll('&amp;','&').replaceAll('&#039;',"'");
+    if(!title||!comparableName(title).includes(comparableName(name))) return null;
+    const image=matches(html,/https:\/\/storage\.googleapis\.com\/ludopedia-capas\/\d+(?:_[mt])?\.jpg/g)[0]?.replace(/_[mt]\.jpg$/,'.jpg');
+    if(!image) return null;
+    const photos=matches(html,/https:\/\/storage\.googleapis\.com\/ludopedia-imagens-jogo\/[a-z0-9]+_\d+(?:_t)?\.(?:jpe?g|png|webp)/gi)
+      .map(url=>url.replace(/_t\./,'.'));
+    return {image,source,gallery:{photos:[...new Set(photos)].slice(0,6)}};
+  }
+  const slug=slugName(name);
+  if(!slug) return null;
+  const direct=origin+'/jogo/'+slug;
+  const first=extract(await fetchLudoPage(direct),direct);
+  if(first) return first;
+  const search=await fetchLudoPage(origin+'/search_jogo?search='+encodeURIComponent(name));
+  const paths=matches(search,/https:\/\/ludopedia\.com\.br\/jogo\/[a-z0-9-]+/g)
+    .filter(path=>path!==direct&&validLudoSource(path)&&comparableName(path.split('/').at(-1)).includes(comparableName(name)));
+  if(paths.length!==1) return null;
+  return extract(await fetchLudoPage(paths[0]),paths[0]);
+}
 async function serveMusic(req,env,q,key){
   const ext=/^[a-f0-9-]{36}\.(mp3|m4a|ogg)$/.exec(key)?.[1];
   if(!ext||(await musicSetting(q))?.value!==key) return fail('Música não encontrada.',404);
@@ -267,6 +319,17 @@ async function handle(req,env){
     }));
     return json({users,nextCursor:rows.length>pageSize?users.at(-1).username:null});
   }
+  if(path==='/api/admin/user-votes'&&req.method==='GET'){
+    if(!user?.is_admin) return fail('Acesso restrito à administração.',403);
+    const username=url.searchParams.get('username');
+    if(!validUsername(username)) return fail('Informe um nome de usuário válido.');
+    const rows=(await q(`SELECT v.year,v.category,v.game,e.document FROM votes v JOIN users u ON u.id=v.user_id
+      JOIN editions e ON e.year=v.year WHERE u.username=? ORDER BY v.year DESC,v.category`,username).all()).results;
+    return json({votes:rows.map(({document,...vote})=>{
+      const category=JSON.parse(document).categories.find(item=>item.id===vote.category);
+      return {...vote,categoryName:category?.name??vote.category,gameName:category?.games.find(game=>game.id===vote.game)?.name??vote.game};
+    })});
+  }
   if(path==='/api/state' && req.method==='GET'){
     await installBallot(q);
     const now=Date.now();
@@ -304,7 +367,9 @@ async function handle(req,env){
       .filter(value=>value>now);
     const nextTransitionAt=upcoming.length?Math.min(...upcoming):null;
     const track=(await musicSetting(q))?.value;
-    return json({editions,tallies,results,votes,media2026,music:track?'/trilha/'+track:null,nextTransitionAt,serverTime:now,user:user?{username:user.username,admin:!!user.is_admin}:null,canClaim:!!user && !claim && !!env.EPA_ADMIN_CODE,canManageUsers});
+    const receipts=user?(await q("SELECT key FROM settings WHERE key LIKE 'submission:%:' || ?",user.id).all()).results:[];
+    const submitted=receipts.map(row=>Number(row.key.split(':')[1])).filter(year=>docs.has(year));
+    return json({editions,tallies,results,votes,submitted,media2026,music:track?'/trilha/'+track:null,nextTransitionAt,serverTime:now,user:user?{username:user.username,admin:!!user.is_admin}:null,canClaim:!!user && !claim && !!env.EPA_ADMIN_CODE,canManageUsers});
   }
   if(req.method!=='POST') return fail('Página não encontrada.',404);
   if(path==='/api/admin/music'){
@@ -380,8 +445,9 @@ async function handle(req,env){
     if(!target) return fail('Usuário não encontrado.',404);
     if(target.id===user.id||target.id===claim?.value) return fail('A conta ativa e a conta titular são protegidas.',409);
     const authorization='EXISTS(SELECT 1 FROM users WHERE id=? AND is_admin=1)';
-    const [, ,result]=await db.batch([
+    const [, , ,result]=await db.batch([
       q('DELETE FROM votes WHERE user_id=? AND '+authorization,target.id,user.id),
+      q("DELETE FROM settings WHERE key LIKE 'submission:%:' || ? AND "+authorization,target.id,user.id),
       q('DELETE FROM sessions WHERE user_id=? AND '+authorization,target.id,user.id),
       q('DELETE FROM users WHERE id=? AND '+authorization,target.id,user.id)
     ]);
@@ -395,20 +461,54 @@ async function handle(req,env){
     ]);
     return claim.meta.changes ? json({ok:true}) : fail('A administração já foi ativada.',409);
   }
-  if(path==='/api/vote'){
-    const {year,category,game}=body;
-    if(!Number.isInteger(year)||!validId(category)||!validId(game)) return fail('Escolha inválida.');
+  if(path==='/api/vote') return fail('Atualize a página e use Enviar votação para registrar todas as escolhas.',409);
+  if(path==='/api/submit-ballot'){
+    const {year,choices}=body;
+    if(!Number.isInteger(year)||!Array.isArray(choices)||!choices.length||choices.length>50||
+       !choices.every(item=>item&&validId(item.category)&&validId(item.game))) return fail('Escolhas inválidas.');
+    const saved=await q('SELECT revision,document FROM editions WHERE year=?',year).first();
     const now=Date.now();
-    const result=await q(`INSERT INTO votes(user_id,year,category,game)
-      SELECT ?,e.year,?,? FROM editions e, json_each(e.document,'$.categories') c, json_each(c.value,'$.games') g
-      WHERE e.year=? AND (${editionStatusSql}='open' OR
-        (${editionStatusSql}='scheduled' AND ${opensAtSql}<=? AND ${closesAtSql}>?))
-        AND (${releaseAtSql} IS NULL OR ${releaseAtSql}>?)
-        AND json_extract(c.value,'$.id')=? AND json_extract(g.value,'$.id')=?
-      ON CONFLICT(user_id,year,category) DO UPDATE SET game=excluded.game`,user.id,category,game,year,now,now,now,category,game).run();
-    return result.meta.changes ? json({ok:true}) : fail('A votação está fechada ou essa opção saiu da categoria.',409);
+    if(!saved) return fail('A votação está fechada.',409);
+    const doc=JSON.parse(saved.document);
+    if(publicStatus(doc,now)!=='open') return fail('A votação está fechada.',409);
+    const key=submissionPrefix(year)+user.id;
+    if(await q('SELECT value FROM settings WHERE key=?',key).first()) return fail('Sua votação já foi enviada.',409);
+    const entries=new Map(choices.map(choice=>[choice.category,choice.game]));
+    if(entries.size!==choices.length||entries.size!==doc.categories.length||
+      doc.categories.some(category=>!category.games.some(game=>game.id===entries.get(category.id)))){
+      return fail('Selecione um jogo válido em cada categoria antes de enviar.',409);
+    }
+    const receipt=crypto.randomUUID();
+    const ownReceipt='EXISTS(SELECT 1 FROM settings WHERE key=? AND value=?)';
+    const freshTime="CAST((julianday('now')-2440587.5)*86400000 AS INTEGER)";
+    const [lock]=await db.batch([
+      q(`INSERT OR IGNORE INTO settings(key,value) SELECT ?,? WHERE
+        EXISTS(SELECT 1 FROM editions e WHERE e.year=? AND e.revision=?
+          AND (${editionStatusSql}='open' OR
+            (${editionStatusSql}='scheduled' AND ${opensAtSql}<=${freshTime} AND ${closesAtSql}>${freshTime}))
+          AND (${releaseAtSql} IS NULL OR ${releaseAtSql}>${freshTime}))
+        AND EXISTS(SELECT 1 FROM users WHERE id=?)`,key,receipt,year,saved.revision,user.id),
+      q('DELETE FROM votes WHERE user_id=? AND year=? AND '+ownReceipt,user.id,year,key,receipt),
+      q(`INSERT INTO votes(user_id,year,category,game) SELECT ?,?,json_extract(value,'$.category'),
+        json_extract(value,'$.game') FROM json_each(?) WHERE ${ownReceipt}`,user.id,year,JSON.stringify(choices),key,receipt)
+    ]);
+    return lock.meta.changes?json({ok:true}):fail('A edição mudou ou sua votação já foi enviada. Atualize a página.',409);
   }
   if(!user.is_admin) return fail('Acesso restrito à administração.',403);
+  if(path==='/api/admin/import-game'){
+    if(!string(body.name,130,true)||body.name.trim().length<3) return fail('Digite pelo menos três letras do nome.');
+    let game;
+    try{game=await importLudopedia(body.name.trim());}
+    catch{return fail('A Ludopedia está indisponível. Tente novamente ou use o envio manual.',502);}
+    return game?json(game):fail('Não encontrei uma ficha confiável na Ludopedia. Confira o nome ou use o envio manual.',404);
+  }
+  if(path==='/api/admin/delete-vote'){
+    const {username,year,category,game}=body;
+    if(!validUsername(username)||!Number.isInteger(year)||!validId(category)||!validId(game)) return fail('Voto inválido.');
+    const deleted=await q(`DELETE FROM votes WHERE user_id=(SELECT id FROM users WHERE username=?)
+      AND year=? AND category=? AND game=?`,username,year,category,game).run();
+    return deleted.meta.changes?json({ok:true}):fail('Esse voto já saiu ou mudou.',409);
+  }
   if(path==='/api/admin/remove-music'){
     const previous=(await musicSetting(q))?.value;
     if(previous){
@@ -425,8 +525,9 @@ async function handle(req,env){
     if(!saved) return fail('A edição mudou. Reabra o painel e tente novamente.',409);
     const {opensAt,closesAt,releaseAt,...doc}=JSON.parse(saved.document);
     doc.status='closed';
-    const [votes,edition]=await db.batch([
+    const [votes,,edition]=await db.batch([
       q('DELETE FROM votes WHERE year=? AND EXISTS(SELECT 1 FROM editions WHERE year=? AND revision=?)',year,year,revision),
+      q('DELETE FROM settings WHERE key LIKE ? AND EXISTS(SELECT 1 FROM editions WHERE year=? AND revision=?)',submissionPrefix(year)+'%',year,revision),
       q('UPDATE editions SET revision=revision+1, document=? WHERE year=? AND revision=?',JSON.stringify(doc),year,revision)
     ]);
     return edition.meta.changes?json({deleted:votes.meta.changes}):fail('A edição mudou. Reabra o painel e tente novamente.',409);

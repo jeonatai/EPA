@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "categories": [
     {
       "id": "party-games",
@@ -1499,6 +1499,184 @@
           "description": "Escolha uma dupla de lutadores e encaixe novas cartas na sequência de golpes. As duas equipes executam seus movimentos automaticamente em um duelo de fliperama.",
           "image": "https://storage.googleapis.com/ludopedia-capas/80062.jpg",
           "source": "https://ludopedia.com.br/jogo/tag-team"
+        }
+      ]
+    },
+    {
+      "id": "melhor-caixa-unmatched-do-ano",
+      "name": "Melhor caixa Unmatched do Ano",
+      "description": "Vote na caixa de Unmatched que mais se destacou pelos lutadores, mapas e partidas.",
+      "historicalResult": "",
+      "games": [
+        {
+          "id": "unmatched-teen-spirit",
+          "name": "Unmatched: Teen Spirit",
+          "description": "Ms. Marvel, Garota Esquilo e a dupla Manto e Adaga disputam a arena. A caixa reúne três estilos bem diferentes, com ataques de longo alcance, aliados e jogadas em dupla.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/50787.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-teen-spirit",
+          "gallery": {
+            "players": "2 a 3",
+            "minutes": 40,
+            "photos": [
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/b046a_321946.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/201fc_321945.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/4e5c8_321944.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/f715e_321943.png"
+            ]
+          }
+        },
+        {
+          "id": "unmatched-buffy-the-vampire-slayer",
+          "name": "Unmatched: Buffy, a Caça-Vampiros",
+          "description": "Buffy, Angel, Willow e Spike levam seus aliados para Sunnydale. A caixa oferece quatro estilos de combate e cenários inspirados na série.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/27901.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-buffy-the-vampire-slayer",
+          "gallery": {
+            "players": "2 a 4",
+            "minutes": 40,
+            "photos": [
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/f2107_322089.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/fa6ed_322088.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/7b803_322087.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/8344c_322086.png"
+            ]
+          }
+        },
+        {
+          "id": "unmatched-the-witcher-realms-fall",
+          "name": "Unmatched: The Witcher – A Queda dos Reinos",
+          "description": "Eredin, Philippa Eilhart e a dupla Yennefer e Triss disputam o campo. A caixa combina o avanço da Caçada Selvagem com feitiços e a opção de alternar entre as duas feiticeiras.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/71120.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-the-witcher-realms-fall",
+          "gallery": {
+            "players": "2 a 3",
+            "minutes": 40,
+            "photos": [
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/4c42a_344567.jpg",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/fbaee_344566.jpg",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/ac9d3_344565.jpg",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/315ae_344564.jpg"
+            ]
+          }
+        },
+        {
+          "id": "unmatched-the-witcher-steel-and-silver",
+          "name": "Unmatched: The Witcher – Aço e Prata",
+          "description": "Geralt, Ciri e o Leshen Ancião levam três estilos de combate ao tabuleiro. Geralt se prepara para o duelo, Ciri aposta na mobilidade e o Leshen domina o espaço com seus corvos.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/71121.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-the-witcher-steel-and-silver",
+          "gallery": {
+            "players": "2 a 3",
+            "minutes": 40,
+            "photos": [
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/acdab_344553.jpg",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/1d98a_344552.jpg",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/9ad51_344551.jpg",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/d21f0_344550.jpg"
+            ]
+          }
+        },
+        {
+          "id": "unmatched-for-king-and-country",
+          "name": "Unmatched: For King and Country",
+          "description": "Viúva Negra, Pantera Negra e Soldado Invernal disputam a arena. O trio traz missões secretas, roubo de cartas e ataques de precisão.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/50746.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-for-king-and-country",
+          "gallery": {
+            "players": "2 a 3",
+            "minutes": 40,
+            "photos": [
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/9705d_321928.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/08222_321927.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/dbd67_321926.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/10020_321925.png"
+            ]
+          }
+        },
+        {
+          "id": "unmatched-brains-and-brawn",
+          "name": "Unmatched: Brains and Brawn",
+          "description": "Homem-Aranha, Doutor Estranho e Mulher-Hulk colocam mobilidade, magia e força bruta frente a frente. Cada herói se destaca quando consegue ditar o ritmo do duelo.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/51128.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-brains-and-brawn",
+          "gallery": {
+            "players": "2 a 3",
+            "minutes": 40,
+            "photos": [
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/56ceb_321959.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/731e0_321958.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/0fd0a_321957.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/4bd7c_321956.png"
+            ]
+          }
+        },
+        {
+          "id": "unmatched-redemption-row",
+          "name": "Unmatched: Redemption Row",
+          "description": "Cavaleiro da Lua, Luke Cage e Motoqueiro Fantasma protagonizam esta caixa da Marvel. Mudanças de identidade, resistência e fogo infernal dão a cada lutador uma forma própria de pressionar o rival.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/27902.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-redemption-row",
+          "gallery": {
+            "players": "2 a 3",
+            "minutes": 40,
+            "photos": [
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/3b9bf_321941.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/c9dc9_321940.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/96876_321939.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/52823_321938.png"
+            ]
+          }
+        },
+        {
+          "id": "unmatched-jurassic-park-dr-sattler-vs-t-rex",
+          "name": "Unmatched: Jurassic Park – Dr. Sattler vs. T. Rex",
+          "description": "A Dra. Ellie Sattler e Ian Malcolm enfrentam o T. Rex em um duelo para dois. Os cientistas ganham opções ao coletar fichas de percepção, enquanto o dinossauro usa seu tamanho para ameaçar vários espaços.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/35919.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-jurassic-park-dr-sattler-vs-t-rex",
+          "gallery": {
+            "players": "2",
+            "minutes": 40,
+            "photos": [
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/dc5d4_349398.jpg",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/2b170_349397.jpg",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/02365_349396.jpg",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/82a9e_321924.png"
+            ]
+          }
+        },
+        {
+          "id": "unmatched-hell-s-kitchen",
+          "name": "Unmatched: Hell's Kitchen",
+          "description": "Demolidor, Elektra e Mercenário disputam Hell’s Kitchen. A caixa combina o jogo agressivo com poucas cartas, a volta de Elektra após cair e os disparos de longa distância do Mercenário.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/27890.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-hell-s-kitchen",
+          "gallery": {
+            "players": "2 a 3",
+            "minutes": 40,
+            "photos": [
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/6a6e4_321934.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/a9074_321933.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/34dce_321932.png",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/cb066_321931.png"
+            ]
+          }
+        },
+        {
+          "id": "unmatched-slings-and-arrows",
+          "name": "Unmatched: Fundas e Flechas",
+          "description": "Shakespeare, Hamlet, Titânia e as Três Bruxas levam o teatro ao campo de batalha. Cada lutador transforma sua história em mecânica, com versos, escolhas dramáticas, glamour e feitiços.",
+          "image": "https://storage.googleapis.com/ludopedia-capas/66730.jpg",
+          "source": "https://ludopedia.com.br/jogo/unmatched-slings-and-arrows",
+          "gallery": {
+            "players": "2 a 4",
+            "minutes": 40,
+            "photos": [
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/7aa2b_344949.jpg",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/e47e5_344948.jpg",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/bb837_344947.jpg",
+              "https://storage.googleapis.com/ludopedia-imagens-jogo/e6f1a_344946.jpg"
+            ]
+          }
         }
       ]
     }
