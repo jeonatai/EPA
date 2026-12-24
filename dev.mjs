@@ -1,6 +1,6 @@
 import './build.mjs';
 import { createServer } from 'node:http';
-import { mkdir, readFile, writeFile, open } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, open, unlink } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import { DatabaseSync } from 'node:sqlite';
 import { randomBytes } from 'node:crypto';
@@ -46,6 +46,7 @@ const DB = {
 const mime={jpg:'image/jpeg',png:'image/png',webp:'image/webp',avif:'image/avif'};
 const IMAGES = {
   put:(key,buffer)=>writeFile('.local/images/'+key,Buffer.from(buffer)),
+  delete:key=>unlink('.local/images/'+key),
   async get(key){
     try{
       const file=await open('.local/images/'+key);

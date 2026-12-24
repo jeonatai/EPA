@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const labels={closed:'Votação fechada',open:'Votação aberta',published:'Resultados publicados'};
-const adminLabels={closed:'Em preparação',open:'Abrir votação agora',scheduled:'Agendar votação',published:'Encerrar e publicar resultados'};
+const labels={closed:'Votação fechada',open:'Votação aberta',awaiting:'Resultados em contagem regressiva',published:'Resultados publicados'};
+const adminLabels={closed:'Fechar votação',open:'Abrir votação agora',scheduled:'Agendar votação',published:'Encerrar e publicar resultados'};
 const timezoneOffset=3*60*60*1000;
 const dateInput=value=>value?new Date(value-timezoneOffset).toISOString().slice(0,16):'';
 const voteCount=value=>value+' '+(value===1?'voto':'votos');
@@ -10,13 +10,15 @@ const formatDate=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',d
 const dialog=$('dialog');
 const photoDialog=$('photo-dialog');
 const filePreview=location.protocol==='file:';
-const linkedYear=Number(new URLSearchParams(location.search).get('edicao'));
-let data,selectedYear=linkedYear,draft,mode='login',observer,noticeTimer,transitionTimer;
+const yearFromUrl=()=>Number(location.pathname.split('/')[1])||Number(new URLSearchParams(location.search).get('edicao'))||2026;
+let data,selectedYear=yearFromUrl(),draft,mode='login',observer,noticeTimer,transitionTimer,countdownTimer,clockSync;
 let pendingVote=null,voting=false,dirty=false,uploading=false,saving=false;
 let usersRequest=0;
 let dragged=null;
 let gallery=null;
 const edition=()=>data.editions.find(doc=>doc.year===selectedYear);
+const music=$('background-music');
+const musicToggle=$('music-toggle');
 const feedback=message=>{$('dialog-feedback').textContent=message||'';};
 function notice(message){
   $('notice').textContent=message;
@@ -32,6 +34,7 @@ async function request(path,body){
 }
 async function refresh(){
   data=await request('state');
+  clockSync=performance.now();
   if(!edition()){
     selectedYear=(data.editions.find(doc=>doc.viewStatus==='open') ??
       data.editions.find(doc=>doc.year===2026 && doc.categories.length) ??
@@ -44,6 +47,47 @@ async function refresh(){
     transitionTimer=setTimeout(()=>refresh().catch(error=>notice(error.message)),delay);
   }
 }
+function showCountdown(doc){
+  clearInterval(countdownTimer);
+  const end=doc.releaseAt;
+  const clock=$('result-clock');
+  clock.hidden=!end||doc.viewStatus==='published';
+  if(clock.hidden) return;
+  const date=$('release-time');
+  date.dateTime=new Date(end).toISOString();
+  date.textContent=formatDate.format(end)+' (UTC−03)';
+  const tick=()=>{
+    const remaining=Math.max(0,Math.ceil((end-data.serverTime-performance.now()+clockSync)/1000));
+    const days=Math.floor(remaining/86400);
+    const hours=Math.floor(remaining/3600)%24;
+    const minutes=Math.floor(remaining/60)%60;
+    const seconds=remaining%60;
+    const time=[hours,minutes,seconds].map(value=>String(value).padStart(2,'0')).join(':');
+    $('release-remaining').textContent=(days?days+'d ':'')+time;
+    if(!remaining) clearInterval(countdownTimer);
+  };
+  tick();
+  if(end>data.serverTime) countdownTimer=setInterval(tick,1000);
+}
+function updateMusic(){
+  const track=data.music;
+  musicToggle.hidden=!track;
+  if((music.getAttribute('src')||null)===track) return;
+  music.pause();
+  if(track) music.src=track;
+  else music.removeAttribute('src');
+  music.load();
+}
+function musicStatus(){
+  musicToggle.textContent=music.paused?'Tocar música':'Pausar música';
+  musicToggle.setAttribute('aria-pressed',String(!music.paused));
+}
+music.addEventListener('play',musicStatus);
+music.addEventListener('pause',musicStatus);
+musicToggle.addEventListener('click',async()=>{
+  if(!music.paused){music.pause();return;}
+  try{await music.play();}catch{notice('A música não pôde ser carregada. Tente novamente.');}
+});
 function renderResult(result){
   if(result?.historical){
     const score=game=>percentLabel(game.percent)+(result.counted?' · '+voteCount(game.votes):'');
@@ -156,11 +200,12 @@ function render(){
   $('title').classList.toggle('custom-title',!standardTitle);
   $('title').innerHTML=standardTitle?'EPA <em>'+doc.year+'</em>':esc(doc.title);
   document.title=doc.title+' | Jogos de Tabuleiro';
-  $('intro').textContent=nominees?doc.intro:published?'Confira os resultados desta edição.':'Veja os resultados das edições publicadas.';
-  $('status').textContent=labels[status];
+  $('hero-eyebrow').textContent=doc.heroEyebrow||'Prêmio de jogos de tabuleiro';
+  $('intro').textContent=doc.intro||(published?'Confira os resultados desta edição.':'Veja os resultados das edições publicadas.');
+  $('status').textContent=doc.heroStatus||labels[status];
   $('status').dataset.status=status;
   $('edition-link').textContent=open?'Votação':nominees?'Indicados':'Resultados';
-  $('edition-action').textContent=open?'Ir para votação':nominees?'Ver indicados':'Ver resultados';
+  $('edition-action').textContent=doc.heroAction||(open?'Ir para votação':nominees?'Ver indicados':'Ver resultados');
   $('category-title').textContent=open?'Categorias de votação':nominees?'Jogos indicados':'Resultados';
   $('account').textContent=data.user?'Minha conta':'Entrar';
   $('account').disabled=filePreview;
@@ -170,8 +215,8 @@ function render(){
   const archiveEditions=data.editions.filter(e=>e.year!==selectedYear);
   $('archives').innerHTML=archiveEditions.map(e=>{
     const detail=e.viewStatus==='closed'&&e.year<newestYear?'Resultados em preparação':labels[e.viewStatus];
-    return '<button class="archive-card" type="button" data-year="'+e.year+'"><strong>'+esc(e.title)+'</strong><p>'+detail+
-      '</p><span>'+(e.viewStatus==='published'?'Ver resultados':e.viewStatus==='open'?'Ir para votação':'Ver edição')+'</span></button>';
+    return '<a class="archive-card" href="/'+e.year+'" data-year="'+e.year+'"><strong>'+esc(e.title)+'</strong><p>'+detail+
+      '</p><span>'+(e.viewStatus==='published'?'Ver resultados':e.viewStatus==='open'?'Ir para votação':'Ver edição')+'</span></a>';
   }).join('');
   const results=new Map((data.results[doc.year]??[]).map(result=>[result.category,result]));
   const choices=new Map(data.votes.filter(v=>v.year===doc.year).map(v=>[v.category,v.game]));
@@ -200,13 +245,13 @@ function render(){
   const categoryIndex=$('category-index');
   categoryIndex.hidden=(!nominees&&!published)||!doc.categories.length;
   $('category-links').innerHTML=categoryIndex.hidden?'':doc.categories.map(category=>'<a href="#categoria-'+esc(category.id)+'">'+esc(category.name)+'</a>').join('');
+  showCountdown(doc);
+  updateMusic();
   animateSections();
 }
 function choose(year,scroll=false){
   selectedYear=year;
-  const url=new URL(location.href);
-  url.searchParams.set('edicao',String(year));
-  history.replaceState(null,'',url);
+  if(location.pathname!=='/'+year||location.search) history.pushState(null,'','/'+year);
   render();
   if(scroll){
     $('category-title').setAttribute('tabindex','-1');
@@ -310,8 +355,10 @@ async function loadRegisteredUsers(search='',after=''){
       const label=user.owner?'Titular':user.admin?'Admin':'Votante';
       const promote=user.admin?'':button('promote-user','Tornar admin',
         'aria-label="Tornar '+esc(user.username)+' admin" data-username="'+esc(user.username)+'"');
+      const remove=user.canDelete?button('delete-user','Excluir',
+        'aria-label="Excluir '+esc(user.username)+'" data-username="'+esc(user.username)+'"','danger'):'';
       return '<li><div><strong>'+esc(user.username)+'</strong><span class="user-role muted" tabindex="-1">'+label+
-        '</span></div>'+promote+'</li>';
+        '</span></div><div class="user-actions">'+promote+remove+'</div></li>';
     });
     list.insertAdjacentHTML('beforeend',rows.join(''));
     status.textContent=list.childElementCount?'':'Nenhum usuário encontrado.';
@@ -346,6 +393,31 @@ async function promoteUser(target){
     }else notice(error.message);
   }
 }
+async function removeUser(target){
+  const username=target.dataset.username;
+  if(!confirm('Excluir a conta '+username+' e todos os votos dela?')) return;
+  target.disabled=true;
+  try{
+    await request('admin/delete-user',{username});
+    const list=$('registered-users');
+    if(list){
+      await loadRegisteredUsers($('user-search-form').elements.q.value);
+      feedback('Conta '+username+' excluída.');
+    }else notice('Conta '+username+' excluída.');
+  }catch(error){
+    feedback(error.message);
+    target.disabled=false;
+  }
+}
+function musicAdmin(){
+  const remove=data.music?button('remove-music','Remover música','','danger'):'';
+  show('Música de fundo',
+    '<form id="music-form" class="fields"><p class="muted">'+(data.music?'Há uma faixa ativa.':'Nenhuma faixa ativa.')+'</p>'+
+    '<label>Arquivo de áudio<input type="file" name="track" accept=".mp3,.m4a,.ogg,audio/mpeg,audio/mp4,audio/ogg" required></label>'+
+    '<p class="muted">Envie um MP3, M4A ou OGG de até 10 MB que você tenha autorização para usar no site.</p>'+
+    '<div class="form-actions"><button type="submit" class="primary">'+(data.music?'Trocar música':'Publicar música')+'</button>'+remove+
+    button('admin','Voltar ao painel','data-year="'+draft.year+'"')+'</div></form>');
+}
 function admin(year=data.editions[0].year){
   const {viewStatus,...source}=data.editions.find(e=>e.year===year)||{year,title:'EPA '+year,intro:'',status:'closed',categories:[],revision:0};
   draft=structuredClone(source);
@@ -358,7 +430,8 @@ function adminRender(focusPath,preserve=true){
   const openFor=key=>expanded.has(key)?' open':'';
   const options=data.editions.map(e=>'<option value="'+e.year+'" '+(e.year===draft.year?'selected':'')+'>'+esc(e.title)+'</option>').join('');
   const title='<div class="profile-actions"><label>Editar edição<select id="admin-year">'+options+(data.editions.some(e=>e.year===draft.year)?'':'<option selected>'+draft.year+'</option>')+'</select></label>'+button('new-year','Nova edição')+
-    (data.canManageUsers?button('registered-users','Usuários cadastrados'):'')+button('profile','Minha conta')+'</div>';
+    (data.canManageUsers?button('registered-users','Usuários cadastrados'):'')+
+    button('music-admin','Música de fundo')+button('profile','Minha conta')+'</div>';
   const groups=draft.categories.map((c,i)=>{
     const path='categories.'+i;
     const categoryKey=c.id;
@@ -389,14 +462,22 @@ function adminRender(focusPath,preserve=true){
       '<div class="form-actions">'+button('add-game','Adicionar jogo','data-c="'+i+'"')+
       button('remove-category','Remover categoria','data-c="'+i+'"','danger')+'</div></div></details>';
   }).join('');
-  show('Painel administrativo',title+'<form class="fields" id="edition-form">'+field('Nome da edição','title',draft.title,100,true)+
-    field('Apresentação','intro',draft.intro,400)+'<label>Situação da edição<select data-field="status">'+
+  show('Painel administrativo',title+'<form class="fields" id="edition-form">'+
+    '<fieldset class="fields"><legend>Textos da abertura</legend>'+field('Linha acima do título','heroEyebrow',draft.heroEyebrow)+
+    field('Título da edição','title',draft.title,100,true)+field('Texto de apresentação','intro',draft.intro,400)+
+    field('Texto do botão principal','heroAction',draft.heroAction)+field('Texto do status','heroStatus',draft.heroStatus)+
+    '<p class="muted">Com os campos opcionais vazios, o site usa os textos padrão da edição.</p></fieldset>'+
+    '<fieldset class="fields"><legend>Votação e resultados</legend><label>Situação da edição<select data-field="status">'+
     Object.entries(adminLabels).map(([v,label])=>'<option value="'+v+'" '+(draft.status===v?'selected':'')+'>'+label+'</option>').join('')+
     '</select></label><fieldset class="fields" id="voting-schedule" '+(draft.status==='scheduled'?'':'hidden disabled')+'>'+
     '<legend>Período de votação (UTC−03)</legend>'+
     '<label>Abre em<input type="datetime-local" data-field="opensAt" value="'+dateInput(draft.opensAt)+'" required></label>'+
     '<label>Encerra em<input type="datetime-local" data-field="closesAt" value="'+dateInput(draft.closesAt)+'" required></label>'+
-    '<p class="muted">A apuração aparece para todos no horário de encerramento.</p></fieldset>'+
+    '</fieldset>'+
+    '<label>Liberar resultados em (UTC−03)<input type="datetime-local" data-field="releaseAt" value="'+dateInput(draft.releaseAt)+'"></label>'+
+    '<p class="muted">Defina a data para mostrar a contagem regressiva. Ao zerar, a votação fecha e os vencedores são publicados. Para fechar a votação e aguardar o timer, escolha Fechar votação.</p>'+
+    (draft.revision>0?'<div class="form-actions">'+button('reset-votes','Apagar votos desta edição','','danger')+'</div>':'')+
+    '</fieldset>'+
     '<p class="muted">Arraste os nomes para reordenar. Pelo teclado, use Alt e as teclas para cima ou para baixo.</p>'+
     '<div class="admin-sort-list">'+groups+'</div>'+button('add-category','Adicionar categoria')+
     '<div class="admin-save"><button class="primary" type="submit">Salvar edição</button></div></form>');
@@ -485,7 +566,17 @@ $('account').addEventListener('click',()=>{
 $('year').addEventListener('change',event=>choose(Number(event.target.value)));
 $('archives').addEventListener('click',event=>{
   const target=event.target.closest('[data-year]');
-  if(target) choose(Number(target.dataset.year),true);
+  if(target&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
+    event.preventDefault();
+    choose(Number(target.dataset.year),true);
+  }
+});
+window.addEventListener('popstate',()=>{
+  if(data){
+    selectedYear=yearFromUrl();
+    if(edition()) render();
+    else refresh().catch(error=>notice(error.message));
+  }
 });
 $('categories').addEventListener('click',event=>{
   const target=event.target.closest('[data-game]');
@@ -504,7 +595,7 @@ dialog.addEventListener('input',event=>{
     const target=event.target;
     const path=target.dataset.field;
     let value=target.value;
-    if(target.type==='datetime-local'&&value) value=Date.parse(value+'-03:00');
+    if(target.type==='datetime-local') value=value?Date.parse(value+'-03:00'):null;
     if(target.type==='number') value=value===''?null:Number(value);
     if(target.type==='checkbox') value=target.checked;
     setField(path,value);
@@ -524,6 +615,10 @@ dialog.addEventListener('input',event=>{
     if(path==='status'){
       const schedule=$('voting-schedule');
       schedule.hidden=schedule.disabled=value!=='scheduled';
+      if(value==='open'&&draft.releaseAt&&draft.releaseAt<=data.serverTime){
+        draft.releaseAt=null;
+        dialog.querySelector('[data-field="releaseAt"]').value='';
+      }
     }
     dirty=true;
   }
@@ -572,6 +667,36 @@ dialog.addEventListener('click',async event=>{
     }
     if(action==='more-users'){await loadRegisteredUsers(target.dataset.search,target.dataset.after);return;}
     if(action==='promote-user'){await promoteUser(target);return;}
+    if(action==='delete-user'){await removeUser(target);return;}
+    if(action==='music-admin'){
+      if(mayLeaveDraft()){dirty=false;musicAdmin();}
+      return;
+    }
+    if(action==='remove-music'){
+      target.disabled=true;
+      try{
+        await request('admin/remove-music',{});
+        data.music=null;
+        updateMusic();
+        musicAdmin();
+        feedback('Música removida.');
+      }finally{target.disabled=false;}
+      return;
+    }
+    if(action==='reset-votes'){
+      const {year,revision}=draft;
+      const extra=dirty?' As alterações pendentes deste formulário também serão descartadas.':'';
+      if(!confirm('Apagar todos os votos registrados no EPA '+year+' e fechar a votação?'+extra)) return;
+      saving=true;
+      target.disabled=true;
+      try{
+        const result=await request('admin/reset-votes',{year,revision});
+        await refresh();
+        admin(year);
+        feedback(voteCount(result.deleted)+(result.deleted===1?' removido.':' removidos.')+' A votação está fechada.');
+      }finally{saving=false;target.disabled=false;}
+      return;
+    }
     if(action==='profile'){
       if(mayLeaveDraft()){dirty=false;account();}
       return;
@@ -618,6 +743,20 @@ dialog.addEventListener('submit',async event=>{
   const values=Object.fromEntries(new FormData(form));
   feedback('');
   try{
+    if(form.id==='music-form'){
+      if(!(values.track instanceof File)||!values.track.size) throw new Error('Selecione uma faixa de áudio.');
+      if(values.track.size>10*1024*1024) throw new Error('Escolha um arquivo de até 10 MB.');
+      uploading=true;
+      form.inert=true;
+      try{
+        const result=await request('admin/music',values.track);
+        data.music=result.url;
+        updateMusic();
+        musicAdmin();
+        feedback('Música de fundo publicada.');
+      }finally{uploading=false;}
+      return;
+    }
     if(form.id==='vote-form'){
       const selection=pendingVote;
       if(!selection||!data.user) return;

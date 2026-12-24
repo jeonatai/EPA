@@ -1,6 +1,11 @@
 const hour = 3600000;
 const photoTypes = {jpg:'image/jpeg',png:'image/png',webp:'image/webp',avif:'image/avif'};
 const photoExtensions = Object.fromEntries(Object.entries(photoTypes).map(([ext,mime])=>[mime,ext]));
+const audioTypes = {mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg'};
+const maxAudioSize = 10*1024*1024;
+const publicOrigin = 'https://epa.jeonatacarlos300.workers.dev';
+const googleFile = 'google4d4f405d2969e791.html';
+const statusLabels = {closed:'Votação fechada',open:'Votação aberta',awaiting:'Resultados em contagem regressiva',published:'Resultados publicados'};
 const archiveCoverSource = 'https://base44.app/api/apps/6952b47b32da99884b5d9012/files/public/6952b47b32da99884b5d9012/';
 const defaults = [
   {year:2026, title:'EPA 2026', intro:'Conheça os jogos indicados ao prêmio deste ano.', status:'closed', ballotVersion:ballot2026.version, categories:ballot2026.categories},
@@ -38,14 +43,21 @@ const timestamp = value => Number.isSafeInteger(value) && value>0 && value<=8640
 const editionStatusSql = "json_extract(e.document,'$.status')";
 const opensAtSql = "json_extract(e.document,'$.opensAt')";
 const closesAtSql = "json_extract(e.document,'$.closesAt')";
+const releaseAtSql = "json_extract(e.document,'$.releaseAt')";
 function publicStatus(edition,now){
-  if(edition.status!=='scheduled') return edition.status;
-  if(now<edition.opensAt) return 'closed';
-  return now<edition.closesAt ? 'open' : 'published';
+  if(edition.releaseAt&&now>=edition.releaseAt) return 'published';
+  if(edition.status==='scheduled'){
+    if(now<edition.opensAt) return 'closed';
+    if(now<edition.closesAt) return 'open';
+    return edition.releaseAt?'awaiting':'published';
+  }
+  return edition.releaseAt&&edition.status!=='open'?'awaiting':edition.status;
 }
 function validEdition(doc){
   return doc && Number.isInteger(doc.year) && doc.year>=2000 && doc.year<=2200 &&
     string(doc.title,100,true) && string(doc.intro,400) && ['closed','open','scheduled','published'].includes(doc.status) &&
+    ['heroEyebrow','heroAction','heroStatus'].every(key=>doc[key]===undefined||string(doc[key],100)) &&
+    (doc.releaseAt==null||(timestamp(doc.releaseAt)&&(doc.status!=='scheduled'||doc.releaseAt>=doc.closesAt))) &&
     (doc.status!=='scheduled' || (timestamp(doc.opensAt) && timestamp(doc.closesAt) && doc.opensAt<doc.closesAt)) &&
     Array.isArray(doc.categories) && doc.categories.length<=50 &&
     new Set(doc.categories.map(c=>c?.id)).size===doc.categories.length &&
@@ -124,12 +136,96 @@ function countResults(edition,totals){
   });
 }
 const cookie = (value,age) => 'epa_session='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+age;
+const escapeHtml = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const landingUrl = year => publicOrigin+'/'+year;
+const showNominees = (doc,status) => status==='open'||(doc.year===2026&&['closed','awaiting'].includes(status));
+async function loadEdition(q,year){
+  const saved=await q('SELECT revision,document FROM editions WHERE year=?',year).first();
+  if(!saved) return defaults.find(doc=>doc.year===year)??null;
+  const doc=withArchive(normalize(JSON.parse(saved.document)));
+  return year===2026&&doc.ballotVersion!==ballot2026.version?mergeBallot(doc):doc;
+}
+async function landing(q,year){
+  const doc=await loadEdition(q,year);
+  if(!doc) return fail('Edição não encontrada.',404);
+  const now=Date.now();
+  const status=publicStatus(doc,now);
+  const published=status==='published';
+  const nominees=showNominees(doc,status);
+  const title=doc.title+' | Jogos de Tabuleiro';
+  const intro=doc.intro||'Confira a edição '+year+' da premiação de jogos de tabuleiro do EPA.';
+  const canonical=landingUrl(year);
+  const section=published?'Resultados':nominees?'Jogos indicados':'Votação';
+  const tallies=published?(await q('SELECT category,game,count(*) AS total FROM votes WHERE year=? GROUP BY category,game',year).all()).results:[];
+  const results=new Map(published?countResults(doc,new Map(tallies.map(v=>[year+'/'+v.category+'/'+v.game,v.total])))
+    .map(result=>[result.category,result]):[]);
+  const content=published||nominees?doc.categories.map(category=>{
+    const result=results.get(category.id);
+    const names=published?result?.winners.map(game=>game.name):category.games.map(game=>game.name);
+    const pictures=published?result?.winners.filter(game=>game.image).map(game=>
+      '<img class="server-cover" src="'+escapeHtml(game.image)+'" alt="" loading="lazy">').join(''):'';
+    return '<section class="category"><h3>'+escapeHtml(category.name)+'</h3>'+
+      (category.description?'<p>'+escapeHtml(category.description)+'</p>':'')+(pictures||'')+
+      (names?.length?'<p>'+escapeHtml(names.join(' · '))+'</p>':'')+'</section>';
+  }).join(''):'';
+  const archive=defaults.filter(other=>other.year!==year).map(other=>
+    '<a class="archive-card" href="/'+other.year+'"><strong>'+escapeHtml(other.title)+'</strong></a>').join('');
+  const heading=doc.title==='EPA '+year?'EPA <em>'+year+'</em>':escapeHtml(doc.title);
+  const body=page
+    .replace(/<title>[^<]*<\/title>/,()=>'<title>'+escapeHtml(title)+'</title>')
+    .replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+escapeHtml(intro)+'">\n'+
+      '<link rel="canonical" href="'+canonical+'">\n<meta property="og:title" content="'+escapeHtml(title)+'">\n'+
+      '<meta property="og:description" content="'+escapeHtml(intro)+'">\n<meta property="og:url" content="'+canonical+'">')
+    .replace(/id="(brand-year|current-year)">2026/g,(_,id)=>'id="'+id+'">'+year)
+    .replace(/id="hero-eyebrow">[^<]*</,()=> 'id="hero-eyebrow">'+escapeHtml(doc.heroEyebrow||'Prêmio de jogos de tabuleiro')+'<')
+    .replace(/<h1 id="title">.*?<\/h1>/,()=>'<h1 id="title">'+heading+'</h1>')
+    .replace(/id="intro">[^<]*</,()=> 'id="intro">'+escapeHtml(intro)+'<')
+    .replace(/id="edition-action">[^<]*</,()=> 'id="edition-action">'+escapeHtml(doc.heroAction||(published?'Ver resultados':nominees?'Ver indicados':'Ver edição'))+'<')
+    .replace(/id="status">[^<]*</,()=> 'id="status">'+escapeHtml(doc.heroStatus||statusLabels[status])+'<')
+    .replace(/id="category-title">[^<]*</,()=> 'id="category-title">'+section+'<')
+    .replace(/<div id="categories" aria-busy="true">.*?<\/div>/,()=>'<div id="categories">'+(content||'<p class="empty">'+statusLabels[status]+'.</p>')+'</div>')
+    .replace('<div class="archive-grid" id="archives"></div>',()=>'<div class="archive-grid" id="archives">'+archive+'</div>');
+  return new Response(body,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache',
+    'Content-Security-Policy':`default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' ${ludopediaCoverSource} ${ludopediaGallerySource} ${archiveCoverSource} https://cf.geekdo-images.com; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'`,
+    'X-Content-Type-Options':'nosniff'}});
+}
+function audioExtension(buffer){
+  const bytes=new Uint8Array(buffer,0,Math.min(buffer.byteLength,12));
+  const header=new TextDecoder().decode(bytes);
+  if(header.startsWith('ID3')||(bytes[0]===255&&(bytes[1]&224)===224)) return 'mp3';
+  if(header.startsWith('OggS')) return 'ogg';
+  if(new TextDecoder().decode(bytes.subarray(4,8))==='ftyp') return 'm4a';
+  return null;
+}
+const musicSetting = q => q("SELECT value FROM settings WHERE key='background-music'").first();
+const writeMusic = (q,key) => q("INSERT INTO settings(key,value) VALUES('background-music',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",key).run();
+async function serveMusic(req,env,q,key){
+  const ext=/^[a-f0-9-]{36}\.(mp3|m4a|ogg)$/.exec(key)?.[1];
+  if(!ext||(await musicSetting(q))?.value!==key) return fail('Música não encontrada.',404);
+  const stored=env.IMAGES_KV ? await env.IMAGES_KV.get('audio-'+key,'arrayBuffer') : (await env.IMAGES.get('audio-'+key))?.body;
+  if(!stored) return fail('Música não encontrada.',404);
+  const data=stored instanceof ArrayBuffer?stored:await new Response(stored).arrayBuffer();
+  const headers={'Cache-Control':'public,max-age=300','Content-Type':audioTypes[ext],'Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff'};
+  const range=req.headers.get('Range');
+  if(!range) return new Response(data,{headers:{...headers,'Content-Length':data.byteLength}});
+  const match=/^bytes=(\d*)-(\d*)$/.exec(range);
+  const endOfFile=data.byteLength-1;
+  const low=match?.[1]?Number(match[1]):Math.max(0,data.byteLength-Number(match?.[2]));
+  const high=match?.[1]&&match[2]?Math.min(endOfFile,Number(match[2])):endOfFile;
+  if(!match||!Number.isSafeInteger(low)||!Number.isSafeInteger(high)||low>high) return new Response(null,{status:416,headers:{...headers,'Content-Range':'bytes */'+data.byteLength}});
+  return new Response(data.slice(low,high+1),{status:206,headers:{...headers,'Content-Length':high-low+1,'Content-Range':`bytes ${low}-${high}/${data.byteLength}`}});
+}
 async function handle(req,env){
   const url=new URL(req.url);
   const path=url.pathname;
   const db=env.DB;
   const q=(sql,...params)=>db.prepare(sql).bind(...params);
-  if(path==='/' && req.method==='GET') return new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':`default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' ${ludopediaCoverSource} ${ludopediaGallerySource} ${archiveCoverSource} https://cf.geekdo-images.com; connect-src 'self'; base-uri 'none'; form-action 'self'`,'X-Content-Type-Options':'nosniff'}});
+  if(path==='/robots.txt'&&req.method==='GET') return new Response('User-agent: *\nDisallow: /api/\nSitemap: '+publicOrigin+'/sitemap.xml\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}});
+  if(path==='/sitemap.xml'&&req.method==='GET') return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
+    defaults.map(doc=>'<url><loc>'+landingUrl(doc.year)+'</loc></url>').join('')+'</urlset>',{headers:{'Content-Type':'application/xml; charset=utf-8'}});
+  if(path==='/'+googleFile&&req.method==='GET') return new Response('google-site-verification: '+googleFile,{headers:{'Content-Type':'text/plain; charset=utf-8'}});
+  if((path==='/'||/^\/\d{4}\/?$/.test(path))&&req.method==='GET') return landing(q,Number(path.split('/')[1])||Number(url.searchParams.get('edicao'))||2026);
+  if(path.startsWith('/trilha/')&&req.method==='GET') return serveMusic(req,env,q,path.slice(8));
   if(path.startsWith('/fotos/') && req.method==='GET'){
     const key=path.slice(7);
     const extension=/^[a-f0-9]{64}\.(png|jpg|webp|avif)$/.exec(key)?.[1];
@@ -148,7 +244,7 @@ async function handle(req,env){
   const session=req.headers.get('Cookie')?.match(/(?:^|;\s*)epa_session=([a-f0-9]{64})(?:;|$)/)?.[1];
   const sessionHash=session ? await digest(session) : '';
   const user=session ? await q('SELECT u.id,u.username,u.is_admin FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token=? AND s.expires>?',sessionHash,Date.now()).first() : null;
-  const accountManagement=path==='/api/admin/users'||path==='/api/admin/promote';
+  const accountManagement=['/api/admin/users','/api/admin/promote','/api/admin/delete-user'].includes(path);
   const claim=user && (path==='/api/state'||accountManagement)
     ? await q("SELECT value FROM settings WHERE key='admin-claimed'").first()
     : null;
@@ -166,7 +262,8 @@ async function handle(req,env){
     const users=rows.slice(0,pageSize).map(row=>({
       username:row.username,
       admin:!!row.is_admin,
-      owner:row.id===claim?.value
+      owner:row.id===claim?.value,
+      canDelete:row.id!==user.id&&row.id!==claim?.value
     }));
     return json({users,nextCursor:rows.length>pageSize?users.at(-1).username:null});
   }
@@ -179,8 +276,8 @@ async function handle(req,env){
     const ordered=[...docs.values()].sort((a,b)=>b.year-a.year);
     const tallies=(await q(`SELECT v.year,v.category,v.game,count(*) AS total
       FROM votes v JOIN editions e ON e.year=v.year
-      WHERE ${editionStatusSql}='published' OR (${editionStatusSql}='scheduled' AND ${closesAtSql}<=?) OR ?=1
-      GROUP BY v.year,v.category,v.game`,now,user?.is_admin??0).all()).results
+      WHERE ${editionStatusSql}='published' OR (${editionStatusSql}='scheduled' AND ${closesAtSql}<=?) OR ${releaseAtSql}<=? OR ?=1
+      GROUP BY v.year,v.category,v.game`,now,now,user?.is_admin??0).all()).results
       .filter(v=>user?.is_admin || publicStatus(docs.get(v.year),now)==='published');
     const totals=new Map(tallies.map(v=>[v.year+'/'+v.category+'/'+v.game,v.total]));
     const results=Object.fromEntries(ordered
@@ -189,11 +286,11 @@ async function handle(req,env){
     const editions=ordered.map(doc=>{
       const viewStatus=publicStatus(doc,now);
       if(user?.is_admin) return {...doc,viewStatus};
-      const showNominees=viewStatus==='open'||(doc.year===2026&&viewStatus==='closed');
-      const categories=viewStatus==='closed'&&!showNominees?[]:doc.categories.map(c=>({
+      const nominees=showNominees(doc,viewStatus);
+      const categories=!nominees&&viewStatus!=='published'?[]:doc.categories.map(c=>({
         ...c,
         historicalResult:viewStatus==='published'?c.historicalResult:'',
-        games:showNominees?c.games:[]
+        games:nominees?c.games:[]
       }));
       return {...doc,viewStatus,categories};
     });
@@ -203,12 +300,28 @@ async function handle(req,env){
       const game=category?.games.find(g=>g.id===v.game);
       return {...v,categoryName:category?.name??v.category,gameName:game?.name??v.game};
     });
-    const upcoming=ordered.filter(doc=>doc.status==='scheduled')
-      .flatMap(doc=>[doc.opensAt,doc.closesAt]).filter(value=>value>now);
+    const upcoming=ordered.flatMap(doc=>doc.status==='scheduled'?[doc.opensAt,doc.closesAt,doc.releaseAt]:[doc.releaseAt])
+      .filter(value=>value>now);
     const nextTransitionAt=upcoming.length?Math.min(...upcoming):null;
-    return json({editions,tallies,results,votes,media2026,nextTransitionAt,serverTime:now,user:user?{username:user.username,admin:!!user.is_admin}:null,canClaim:!!user && !claim && !!env.EPA_ADMIN_CODE,canManageUsers});
+    const track=(await musicSetting(q))?.value;
+    return json({editions,tallies,results,votes,media2026,music:track?'/trilha/'+track:null,nextTransitionAt,serverTime:now,user:user?{username:user.username,admin:!!user.is_admin}:null,canClaim:!!user && !claim && !!env.EPA_ADMIN_CODE,canManageUsers});
   }
   if(req.method!=='POST') return fail('Página não encontrada.',404);
+  if(path==='/api/admin/music'){
+    if(!user?.is_admin) return fail('Acesso restrito à administração.',403);
+    const size=Number(req.headers.get('Content-Length'));
+    if(!Number.isSafeInteger(size)||size<12||size>maxAudioSize) return fail('Escolha um MP3, M4A ou OGG de até 10 MB.',413);
+    const data=await req.arrayBuffer();
+    const extension=audioExtension(data);
+    if(data.byteLength!==size||!extension) return fail('Arquivo de áudio inválido. Escolha um MP3, M4A ou OGG.');
+    const key=crypto.randomUUID()+'.'+extension;
+    const previous=(await musicSetting(q))?.value;
+    const storage=env.IMAGES_KV??env.IMAGES;
+    await storage.put('audio-'+key,data);
+    await writeMusic(q,key);
+    if(previous&&storage.delete) await storage.delete('audio-'+previous).catch(()=>{});
+    return json({url:'/trilha/'+key});
+  }
   if(path==='/api/photo'){
     if(!user?.is_admin) return fail('Acesso restrito à administração.',403);
     const type=req.headers.get('Content-Type');
@@ -261,6 +374,19 @@ async function handle(req,env){
     const updated=await q('UPDATE users SET is_admin=1 WHERE username=? RETURNING username',body.username).first();
     return updated ? json({username:updated.username,admin:true}) : fail('Usuário não encontrado.',404);
   }
+  if(path==='/api/admin/delete-user'){
+    if(!validUsername(body.username)) return fail('Informe um nome de usuário válido.');
+    const target=await q('SELECT id FROM users WHERE username=?',body.username).first();
+    if(!target) return fail('Usuário não encontrado.',404);
+    if(target.id===user.id||target.id===claim?.value) return fail('A conta ativa e a conta titular são protegidas.',409);
+    const authorization='EXISTS(SELECT 1 FROM users WHERE id=? AND is_admin=1)';
+    const [, ,result]=await db.batch([
+      q('DELETE FROM votes WHERE user_id=? AND '+authorization,target.id,user.id),
+      q('DELETE FROM sessions WHERE user_id=? AND '+authorization,target.id,user.id),
+      q('DELETE FROM users WHERE id=? AND '+authorization,target.id,user.id)
+    ]);
+    return result.meta.changes?json({ok:true}):fail('A conta já foi removida ou o acesso mudou.',409);
+  }
   if(path==='/api/claim'){
     if(!env.EPA_ADMIN_CODE || typeof body.code!=='string' || body.code.length>100 || !equal(body.code,env.EPA_ADMIN_CODE)) return fail('Código inválido.',403);
     const [claim]=await db.batch([
@@ -277,14 +403,38 @@ async function handle(req,env){
       SELECT ?,e.year,?,? FROM editions e, json_each(e.document,'$.categories') c, json_each(c.value,'$.games') g
       WHERE e.year=? AND (${editionStatusSql}='open' OR
         (${editionStatusSql}='scheduled' AND ${opensAtSql}<=? AND ${closesAtSql}>?))
+        AND (${releaseAtSql} IS NULL OR ${releaseAtSql}>?)
         AND json_extract(c.value,'$.id')=? AND json_extract(g.value,'$.id')=?
-      ON CONFLICT(user_id,year,category) DO UPDATE SET game=excluded.game`,user.id,category,game,year,now,now,category,game).run();
+      ON CONFLICT(user_id,year,category) DO UPDATE SET game=excluded.game`,user.id,category,game,year,now,now,now,category,game).run();
     return result.meta.changes ? json({ok:true}) : fail('A votação está fechada ou essa opção saiu da categoria.',409);
   }
   if(!user.is_admin) return fail('Acesso restrito à administração.',403);
+  if(path==='/api/admin/remove-music'){
+    const previous=(await musicSetting(q))?.value;
+    if(previous){
+      await q("DELETE FROM settings WHERE key='background-music' AND value=?",previous).run();
+      const storage=env.IMAGES_KV??env.IMAGES;
+      if(storage.delete) await storage.delete('audio-'+previous).catch(()=>{});
+    }
+    return json({ok:true});
+  }
+  if(path==='/api/admin/reset-votes'){
+    const {year,revision}=body;
+    if(!Number.isInteger(year)||!Number.isInteger(revision)||revision<1) return fail('Edição inválida.');
+    const saved=await q('SELECT document FROM editions WHERE year=? AND revision=?',year,revision).first();
+    if(!saved) return fail('A edição mudou. Reabra o painel e tente novamente.',409);
+    const {opensAt,closesAt,releaseAt,...doc}=JSON.parse(saved.document);
+    doc.status='closed';
+    const [votes,edition]=await db.batch([
+      q('DELETE FROM votes WHERE year=? AND EXISTS(SELECT 1 FROM editions WHERE year=? AND revision=?)',year,year,revision),
+      q('UPDATE editions SET revision=revision+1, document=? WHERE year=? AND revision=?',JSON.stringify(doc),year,revision)
+    ]);
+    return edition.meta.changes?json({deleted:votes.meta.changes}):fail('A edição mudou. Reabra o painel e tente novamente.',409);
+  }
   if(path==='/api/edition'){
     const {doc,revision}=body;
     if(doc?.status==='scheduled' && (!timestamp(doc.opensAt)||!timestamp(doc.closesAt)||doc.opensAt>=doc.closesAt)) return fail('Preencha as duas datas. O encerramento deve ser depois da abertura.');
+    if(doc?.status==='scheduled'&&doc.releaseAt!=null&&doc.releaseAt<doc.closesAt) return fail('Programe os resultados para depois do encerramento da votação.');
     if(!Number.isInteger(revision)||revision<0||!validEdition(doc)) return fail('Preencha os dados da edição e mantenha nomes únicos por item.');
     if(['open','scheduled'].includes(doc.status) && (!doc.categories.length || doc.categories.some(c=>c.games.length<2))) return fail('Para abrir a votação, cadastre pelo menos dois jogos em cada categoria.');
     if(doc.year===2026) doc.ballotVersion=ballot2026.version;

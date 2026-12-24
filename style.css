@@ -53,6 +53,11 @@ nav a:hover { color: var(--text); }
 .status::before { content: ""; flex: 0 0 .46rem; height: .46rem; border-radius: 50%; background: #b9a8c4; }
 .status[data-status="open"]::before { background: var(--success); }
 .status[data-status="published"]::before { background: var(--accent); }
+.status[data-status="awaiting"]::before { background: var(--accent); }
+.result-clock { display: grid; gap: .15rem; margin-top: 1.25rem; color: var(--text); }
+.result-clock [role="timer"] { font-size: clamp(1.45rem, 3.5vw, 2.4rem); font-weight: 820; color: var(--accent); font-variant-numeric: tabular-nums; }
+.result-clock time { color: var(--muted); font-size: .9rem; }
+.server-cover { width: 5rem; height: 5rem; object-fit: contain; margin: .4rem .4rem .4rem 0; }
 
 .art { position: relative; width: min(100%, 32rem); justify-self: center; aspect-ratio: 1; }
 .art-orbit { position: absolute; inset: 8% 7%; border: 1px solid #dfbdfc37; border-radius: 50%; box-shadow: 0 0 0 2rem #d4afe509, 0 0 0 4rem #d4afe508; }
@@ -199,6 +204,7 @@ dialog::backdrop { background: #100b17bc; backdrop-filter: blur(5px); }
 .registered-users strong { overflow-wrap: anywhere; }
 .registered-users .user-role { display: block; font-size: .9rem; }
 .registered-users button { flex-shrink: 0; }
+.user-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: .4rem; }
 #users-more:not(:empty) { margin-top: .75rem; }
 #claim-form { margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid var(--line); }
 #notice { position: fixed; z-index: 4; bottom: 1rem; right: 1rem; max-width: calc(100% - 2rem); padding: .7rem 1rem; color: var(--ink); background: var(--accent); border: 1px solid #ffe687; border-radius: .55rem; box-shadow: 0 5px 20px #0a0714a0; }
