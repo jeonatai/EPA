@@ -142,6 +142,7 @@ dialog:has(.game-review) { width: min(calc(100% - 1.25rem), 44rem); }
 .game-facts { display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; margin: 0; }
 .game-facts dt { color: var(--muted); font-size: .9rem; }
 .game-facts dd { margin: 0; font-weight: 720; }
+.game-range { color: var(--muted); font-size: .85rem; font-weight: 500; }
 .gallery { position: relative; min-width: 0; }
 .gallery-frame { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--line); border-radius: .65rem; background: #1a1622; }
 .gallery-frame img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }

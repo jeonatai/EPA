@@ -233,13 +233,16 @@ function reviewGame(selection){
   const photos=[...new Set([nominee.image,...(media?.photos??[])].filter(Boolean))];
   gallery=photos.length?{photos,index:0,name:nominee.name,hasCover:Boolean(nominee.image)}:null;
   const imageArea=gallery?'<div id="game-carousel">'+galleryMarkup()+'</div>':coverFrame(nominee,true);
+  const duration=media?.durationRange;
+  const time=duration?Math.round((duration[0]+duration[1])/2):media?.minutes;
   const stats=media?'<dl class="game-facts"><div><dt>Jogadores</dt><dd>'+esc(media.players)+'</dd></div>'+
-    '<div><dt>Duração estimada</dt><dd>'+esc(media.minutes)+' min</dd></div></dl>':'';
+    '<div><dt>Duração estimada</dt><dd>'+(duration?'≈ ':'')+esc(time)+' min'+
+    (duration?' <span class="game-range">('+esc(duration.join('–'))+' min no BGG)</span>':'')+'</dd></div></dl>':'';
   const chosen=data.votes.some(v=>v.year===year&&v.category===category&&v.game===game);
   const canVote=doc.viewStatus==='open'&&!chosen;
   const source=nominee.source?'<div class="game-sources"><a class="game-source" href="'+esc(nominee.source)+'" target="_blank" rel="noopener noreferrer">'+
     (nominee.source.includes('ludopedia.com.br')?'Ludopedia':'BoardGameGeek')+'</a>'+
-    (media?.photoSource?'<a class="game-source" href="'+esc(media.photoSource)+'" target="_blank" rel="noopener noreferrer">Fotos no BGG</a>':'')+'</div>':'';
+    (media?.photoSource?'<a class="game-source" href="'+esc(media.photoSource)+'" target="_blank" rel="noopener noreferrer">BoardGameGeek</a>':'')+'</div>':'';
   const action=canVote?(data.user?
     '<form id="vote-form"><button class="primary" type="submit">Confirmar voto</button></form>':
     '<button type="button" class="primary" data-action="vote-login">Entrar para votar</button>'):

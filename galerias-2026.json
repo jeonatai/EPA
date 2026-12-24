@@ -372,7 +372,11 @@
       "https://cf.geekdo-images.com/j2Z55b8O8Jk2h9tj_kxaUA__original/img/13XqhwXpNpETcSbRy6JGtBassGA=/0x0/filters:format(jpeg)/pic7864989.jpg",
       "https://cf.geekdo-images.com/zZSiNlS6ITz77to7Xtehog__original/img/5JYhF-tyKJ_oipR-xKjWl0wzaNg=/0x0/filters:format(png)/pic6649428.png"
     ],
-    "photoSource": "https://boardgamegeek.com/boardgame/355735"
+    "photoSource": "https://boardgamegeek.com/boardgame/355735",
+    "durationRange": [
+      15,
+      30
+    ]
   },
   "in-the-year-of-the-dragon": {
     "players": "2 a 5",
@@ -542,7 +546,11 @@
       "https://storage.googleapis.com/ludopedia-imagens-jogo/51681_318509.jpg",
       "https://cf.geekdo-images.com/lg-hJA2WXlxw5bGDSHFJrQ__original/img/wzngWRNjIRiYYUmRcjle7RwERt4=/0x0/filters:format(jpeg)/pic8319339.jpg"
     ],
-    "photoSource": "https://boardgamegeek.com/boardgame/398996"
+    "photoSource": "https://boardgamegeek.com/boardgame/398996",
+    "durationRange": [
+      20,
+      30
+    ]
   },
   "paper-tales": {
     "players": "2 a 5",
@@ -582,7 +590,11 @@
       "https://cf.geekdo-images.com/SNttKXOjGZdDjdodBFKkJQ__original/img/rQzomoQnVTNobXAllstZVlV0en8=/0x0/filters:format(jpeg)/pic7782059.jpg",
       "https://cf.geekdo-images.com/T40qvjin9F8OxKH8V1ITQA__original/img/FNbKNVAOk8wCfLLkqPXdBlXjR04=/0x0/filters:format(png)/pic8161006.png"
     ],
-    "photoSource": "https://boardgamegeek.com/boardgame/234260"
+    "photoSource": "https://boardgamegeek.com/boardgame/234260",
+    "durationRange": [
+      15,
+      20
+    ]
   },
   "quadropolis": {
     "players": "2 a 4",
@@ -622,7 +634,11 @@
       "https://cf.geekdo-images.com/Fv_skYQrtWWw6cvEDtCOJQ__original/img/Y-imUhvQVEcvysJtny8WCBdHxFk=/0x0/filters:format(jpeg)/pic8503838.jpg",
       "https://cf.geekdo-images.com/B0tlbnNNch03Fja-vtK7Bw__original/img/2pRLtKjogqcTZPAq5D_BoJrP0Uk=/0x0/filters:format(jpeg)/pic8637775.jpg"
     ],
-    "photoSource": "https://boardgamegeek.com/boardgame/415090"
+    "photoSource": "https://boardgamegeek.com/boardgame/415090",
+    "durationRange": [
+      10,
+      20
+    ]
   },
   "ratjack": {
     "players": "2 a 4",
@@ -732,7 +748,11 @@
       "https://cf.geekdo-images.com/sMjYXPGI8e2HwI79v_n3KQ__original/img/WLceRskloIUb5s48a4lJeH8aoBU=/0x0/filters:format(jpeg)/pic7504562.jpg",
       "https://cf.geekdo-images.com/5P9MCGwMr6VLpdmfqbc_XQ__original/img/OK5JAe43XoMRkC96HgbAQAjye8o=/0x0/filters:format(jpeg)/pic7504561.jpg"
     ],
-    "photoSource": "https://boardgamegeek.com/boardgame/381510"
+    "photoSource": "https://boardgamegeek.com/boardgame/381510",
+    "durationRange": [
+      15,
+      30
+    ]
   },
   "splurt": {
     "players": "2 a 99",
@@ -742,7 +762,11 @@
       "https://cf.geekdo-images.com/yM7dTe-BefaWXO_EJSiqNA__original/img/qqwTN7mbjfaMR4asL3verJC13hE=/0x0/filters:format(jpeg)/pic6527293.jpg",
       "https://cf.geekdo-images.com/ngazmthwsH8lVKtBWUmSnA__original/img/uGcd5SZzT70qkm95phBWvcT129U=/0x0/filters:format(jpeg)/pic5268086.jpg"
     ],
-    "photoSource": "https://boardgamegeek.com/boardgame/251697"
+    "photoSource": "https://boardgamegeek.com/boardgame/251697",
+    "durationRange": [
+      5,
+      15
+    ]
   },
   "survive-the-island": {
     "players": "2 a 5",
