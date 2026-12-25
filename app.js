@@ -106,6 +106,7 @@ function showCountdown(doc){
 function updateMusic(){
   const track=data.music;
   musicToggle.hidden=!track;
+  music.loop=true;
   if((music.getAttribute('src')||null)===track) return;
   music.pause();
   if(track) music.src=track;
@@ -116,9 +117,10 @@ function updateMusic(){
 function tryAutoplay(){
   if(!musicPaused&&music.paused&&music.hasAttribute('src')) music.play().catch(()=>{});
 }
-for(const event of ['pointerdown','keydown'])document.addEventListener(event,gesture=>{
-  if(!gesture.target.closest?.('#music-toggle')) tryAutoplay();
-},{passive:true});
+// A click also covers touch input, where pointerdown may not unlock audio.
+for(const event of ['click','keydown'])document.addEventListener(event,gesture=>{
+  if(gesture.isTrusted&&!gesture.target.closest?.('#music-toggle')) tryAutoplay();
+},{capture:true,passive:true});
 function musicStatus(){
   musicToggle.textContent=music.paused?'Tocar música':'Pausar música';
   musicToggle.setAttribute('aria-pressed',String(!music.paused));
