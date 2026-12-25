@@ -411,7 +411,8 @@ async function loadRegisteredUsers(search='',after=''){
         'aria-label="Tornar '+esc(user.username)+' admin" data-username="'+esc(user.username)+'"');
       const remove=user.canDelete?button('delete-user','Excluir',
         'aria-label="Excluir '+esc(user.username)+'" data-username="'+esc(user.username)+'"','danger'):'';
-      const votes=button('user-votes','Ver votos','data-username="'+esc(user.username)+'" aria-label="Ver votos de '+esc(user.username)+'"');
+      const votes=page.canManageIndividualVotes?button('user-votes','Ver votos',
+        'data-username="'+esc(user.username)+'" aria-label="Ver votos de '+esc(user.username)+'"'):'';
       return '<li><div><strong>'+esc(user.username)+'</strong><span class="user-role muted" tabindex="-1">'+label+
         '</span></div><div class="user-actions">'+votes+promote+remove+'</div></li>';
     });
