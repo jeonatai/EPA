@@ -287,10 +287,13 @@ async function handle(req,env){
   const sessionHash=session ? await digest(session) : '';
   const user=session ? await q('SELECT u.id,u.username,u.is_admin FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token=? AND s.expires>?',sessionHash,Date.now()).first() : null;
   const accountManagement=['/api/admin/users','/api/admin/promote','/api/admin/delete-user'].includes(path);
-  const claim=user && (path==='/api/state'||accountManagement)
+  const voteManagement=['/api/admin/user-votes','/api/admin/delete-vote'].includes(path);
+  const claim=user && (path==='/api/state'||accountManagement||voteManagement)
     ? await q("SELECT value FROM settings WHERE key='admin-claimed'").first()
     : null;
   const canManageUsers=Boolean(user?.is_admin);
+  const canManageIndividualVotes=canManageUsers&&user.id===claim?.value;
+  if(voteManagement&&!canManageIndividualVotes) return fail('Acesso restrito à conta titular.',403);
   if(accountManagement){
     if(!user) return fail('Entre na sua conta para continuar.',401);
     if(!canManageUsers) return fail('Acesso restrito à administração.',403);
@@ -307,10 +310,9 @@ async function handle(req,env){
       owner:row.id===claim?.value,
       canDelete:row.id!==user.id&&row.id!==claim?.value
     }));
-    return json({users,nextCursor:rows.length>pageSize?users.at(-1).username:null});
+    return json({users,canManageIndividualVotes,nextCursor:rows.length>pageSize?users.at(-1).username:null});
   }
   if(path==='/api/admin/user-votes'&&req.method==='GET'){
-    if(!user?.is_admin) return fail('Acesso restrito à administração.',403);
     const username=url.searchParams.get('username');
     if(!validUsername(username)) return fail('Informe um nome de usuário válido.');
     const rows=(await q(`SELECT v.year,v.category,v.game,e.document FROM votes v JOIN users u ON u.id=v.user_id
@@ -330,8 +332,8 @@ async function handle(req,env){
     const tallies=(await q(`SELECT v.year,v.category,v.game,count(*) AS total
       FROM votes v JOIN editions e ON e.year=v.year
       WHERE ${editionStatusSql}='published' OR (${editionStatusSql}='scheduled' AND ${closesAtSql}<=?) OR ${releaseAtSql}<=? OR ?=1
-      GROUP BY v.year,v.category,v.game`,now,now,user?.is_admin??0).all()).results
-      .filter(v=>user?.is_admin || publicStatus(docs.get(v.year),now)==='published');
+      GROUP BY v.year,v.category,v.game`,now,now,Number(canManageIndividualVotes)).all()).results
+      .filter(v=>canManageIndividualVotes || publicStatus(docs.get(v.year),now)==='published');
     const totals=new Map(tallies.map(v=>[v.year+'/'+v.category+'/'+v.game,v.total]));
     const results=Object.fromEntries(ordered
       .filter(doc=>publicStatus(doc,now)==='published')
