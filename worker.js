@@ -152,7 +152,10 @@ async function landing(q,year){
   const status=publicStatus(doc,now);
   const published=status==='published';
   const nominees=showNominees(doc,status);
-  const title=doc.title+' | Jogos de Tabuleiro';
+  const title='EPA '+year+' | Estação Plus Awards';
+  const searchDescription=year===2026
+    ? 'Conheça os jogos de tabuleiro indicados ao EPA 2026, o Estação Plus Awards, e acompanhe a votação e os resultados.'
+    : 'Confira os vencedores e resultados do EPA '+year+', a edição de '+year+' do Estação Plus Awards de jogos de tabuleiro.';
   const intro=doc.intro||'Confira a edição '+year+' da premiação de jogos de tabuleiro do EPA.';
   const canonical=landingUrl(year);
   const section=published?'Resultados':nominees?'Jogos indicados':'Votação';
@@ -173,9 +176,10 @@ async function landing(q,year){
   const heading=doc.title==='EPA '+year?'EPA <em>'+year+'</em>':escapeHtml(doc.title);
   const body=page
     .replace(/<title>[^<]*<\/title>/,()=>'<title>'+escapeHtml(title)+'</title>')
-    .replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+escapeHtml(intro)+'">\n'+
-      '<link rel="canonical" href="'+canonical+'">\n<meta property="og:title" content="'+escapeHtml(title)+'">\n'+
-      '<meta property="og:description" content="'+escapeHtml(intro)+'">\n<meta property="og:url" content="'+canonical+'">')
+    .replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+escapeHtml(searchDescription)+'">\n'+
+      '<meta property="og:site_name" content="Estação Plus Awards">\n<link rel="canonical" href="'+canonical+'">\n<meta property="og:title" content="'+escapeHtml(title)+'">\n'+
+      '<meta property="og:description" content="'+escapeHtml(searchDescription)+'">\n<meta property="og:url" content="'+canonical+'">')
+    .replace('<span>Prêmio de Jogos de Tabuleiro</span>', '<span>Estação Plus Awards · Prêmio de jogos de tabuleiro</span>')
     .replace(/id="(brand-year|current-year)">2026/g,(_,id)=>'id="'+id+'">'+year)
     .replace(/id="hero-eyebrow">[^<]*</,()=> 'id="hero-eyebrow">'+escapeHtml(doc.heroEyebrow||'Prêmio de jogos de tabuleiro')+'<')
     .replace(/<h1 id="title">.*?<\/h1>/,()=>'<h1 id="title">'+heading+'</h1>')
